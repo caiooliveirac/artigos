@@ -45,8 +45,8 @@ export default {
     const [nome, tipo] = arquivo;
 
     const cache = caches.default;
-    const chaveFresca = new Request(`${url.origin}/__copia/fresca/${nome}`);
-    const chaveReserva = new Request(`${url.origin}/__copia/reserva/${nome}`);
+    const chaveFresca = new Request(url.origin + "/__copia/fresca/" + nome);
+    const chaveReserva = new Request(url.origin + "/__copia/reserva/" + nome);
 
     let corpo;
     const fresca = await cache.match(chaveFresca);
@@ -62,7 +62,7 @@ export default {
       if (resposta && resposta.ok) {
         corpo = await resposta.arrayBuffer();
         const copia = (segundos) =>
-          new Response(corpo, { headers: { "Content-Type": tipo, "Cache-Control": `public, max-age=${segundos}` } });
+          new Response(corpo, { headers: { "Content-Type": tipo, "Cache-Control": "public, max-age=" + segundos } });
         ctx.waitUntil(Promise.all([cache.put(chaveFresca, copia(FRESCO_S)), cache.put(chaveReserva, copia(RESERVA_S))]));
       } else {
         if (resposta) console.log(JSON.stringify({ evento: "origem_com_erro", arquivo: nome, status: resposta.status }));
