@@ -247,7 +247,7 @@ td:first-child { font-weight: 600; }
     var errata = (f.avisos || []).length ? " Há errata publicada, ainda não conferida." : "";
     var origem = f.leitura === "integra" ? "Escrito a partir do artigo completo." : "Escrito a partir do resumo do artigo no PubMed; falta conferir no PDF.";
     return '<p class="fonte">' + origem + errata +
-      (comLink ? ' <a href="https://doi.org/' + esc(f.doi) + '" rel="noopener">Abrir o artigo</a>' : "") + "</p>";
+      (comLink ? ' <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a>' : "") + "</p>";
   }
   function htmlDecisao(d) {
     var itens = d.estudos.map(function (e) {
@@ -268,7 +268,7 @@ td:first-child { font-weight: 600; }
   }
   function marcaNav(ativo) {
     var links = [{ id: "", titulo: "Início", href: "#/" }].concat(D.temas.map(function (t) {
-      return { id: t.id, titulo: t.titulo, href: "#/t/" + t.id, preparo: t.status === "planejado" };
+      return { id: t.id, titulo: t.curto || t.titulo, href: "#/t/" + t.id, preparo: t.status === "planejado" };
     }));
     nav.innerHTML = links.map(function (l) {
       return '<a href="' + esc(l.href) + '"' + (l.id === ativo ? ' aria-current="page"' : "") + ">" + esc(l.titulo) +
@@ -353,7 +353,7 @@ td:first-child { font-weight: 600; }
     tela.innerHTML =
       '<a class="voltar" href="#/' + (d ? "t/" + esc(f.tema) + "/" + esc(d.id) : "") + '">Voltar para ' + (d ? "“" + esc(d.pergunta) + "”" : "o início") + "</a>" +
       '<h1 class="apelido">' + esc(f.apelido) + ' <span class="ano">' + f.ano + "</span></h1>" +
-      '<p class="ref">' + esc(f.nome_completo || f.titulo_artigo || "") + ". " + esc(f.referencia || "") + '. <a href="https://doi.org/' + esc(f.doi) + '" rel="noopener">Abrir o artigo</a></p>' +
+      '<p class="ref">' + esc(f.nome_completo || f.titulo_artigo || "") + ". " + esc(f.referencia || "") + '. <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a></p>' +
       selo + avisos +
       '<label class="modo"><input type="checkbox" id="modo"' + (discussao ? " checked" : "") + "><span>Modo discussão: esconder o resumo e os resultados até eu revelar</span></label>" +
       (temOculto ? '<button class="revelar" id="revelar" type="button">Revelar resultados</button>' : "") +

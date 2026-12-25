@@ -1,6 +1,7 @@
 ---
 id: avc-isquemico
 titulo: AVC isquêmico
+curto: AVC
 status: rascunho
 ordem: 1
 ---

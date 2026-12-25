@@ -138,7 +138,7 @@ def ler_fichas():
     fichas = {}
     for caminho in sorted((RAIZ / "fichas").glob("*/*.md")):
         meta, corpo = ler_frontmatter(caminho.read_text(encoding="utf-8"), caminho)
-        for campo in ("id", "apelido", "ano", "tema", "tipo_evidencia", "status", "doi"):
+        for campo in ("id", "apelido", "ano", "tema", "tipo_evidencia", "status", "pmid"):
             if campo not in meta:
                 sys.exit(f"{caminho}: falta o campo obrigatório '{campo}'")
         if meta["id"] != caminho.stem:
@@ -153,6 +153,12 @@ def ler_fichas():
         meta["resumo"] = next(s["html"] for s in secoes if s["titulo"] == "Resumo")
         # ficha completa = já tem PICO, resultados etc.; senão é só o parágrafo-resumo
         meta["completa"] = "PICO" in titulos
+        # artigo antigo sem DOI no PubMed: o link vai para a página do PubMed
+        doi = str(meta.get("doi") or "")
+        meta["link"] = ("https://doi.org/" + doi.replace("(", "%28").replace(")", "%29").replace("<", "%3C").replace(">", "%3E")
+                        if doi else f"https://pubmed.ncbi.nlm.nih.gov/{meta['pmid']}/")
+        if meta["id"] in fichas:
+            sys.exit(f"{caminho}: id '{meta['id']}' repetido; o id da ficha tem de ser único entre todos os temas")
         fichas[meta["id"]] = meta
     return fichas
 
@@ -161,7 +167,8 @@ def ler_temas(fichas):
     temas = []
     for caminho in sorted((RAIZ / "temas").glob("*.md")):
         meta, corpo = ler_frontmatter(caminho.read_text(encoding="utf-8"), caminho)
-        tema = {"id": meta["id"], "titulo": meta["titulo"], "status": meta.get("status", "rascunho"),
+        tema = {"id": meta["id"], "titulo": meta["titulo"], "curto": meta.get("curto", meta["titulo"]),
+                "status": meta.get("status", "rascunho"),
                 "ordem": meta.get("ordem", 99), "decisoes": [], "planejadas": []}
         decisao = None
         for linha in corpo.splitlines():
@@ -191,9 +198,9 @@ def ler_temas(fichas):
                 if len(c) != 9:
                     sys.exit(f"{caminho}: linha de estudo com {len(c)} colunas, esperava 9: {linha[:60]}")
                 ficha = re.search(r"/([a-z0-9-]+)\.md\)", c[4])
-                doi = re.match(r"^\[([^\]]+)\]\((https://doi\.org/[^)]+)\)$", c[7])
+                doi = re.match(r"^\[([^\]]+)\]\((https://(?:doi\.org|pubmed\.ncbi\.nlm\.nih\.gov)/[^)]+)\)$", c[7])
                 if not doi:
-                    sys.exit(f"{caminho}: DOI fora do formato [doi](https://doi.org/...): {c[7]}")
+                    sys.exit(f"{caminho}: coluna DOI fora do formato [doi](https://doi.org/...) ou [PubMed](https://pubmed...): {c[7]}")
                 if not ficha:
                     sys.exit(f"{caminho}: estudo '{c[0]}' sem link para a ficha")
                 ficha_id = ficha.group(1)
