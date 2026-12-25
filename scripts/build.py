@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Gera o site estático a partir de temas/ e fichas/.
+
+Uso:  python3 scripts/build.py
+Saída: site/index.html (página única, com os dados embutidos) e site/sw.js.
+Só biblioteca padrão do Python, de propósito: qualquer agente consegue rodar.
+"""
+import datetime
+import html
+import json
+import pathlib
+import re
+import sys
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+SAIDA = RAIZ / "site"
+
+
+# ---------- frontmatter (subconjunto de YAML usado nas fichas) ----------
+
+def _escalar(v):
+    v = v.strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+        return v[1:-1]
+    v = re.sub(r"\s+#.*$", "", v)
+    if re.fullmatch(r"\d+", v):
+        return int(v)
+    return v
+
+
+def ler_frontmatter(texto, origem):
+    if not texto.startswith("---\n"):
+        sys.exit(f"{origem}: falta o cabeçalho entre linhas '---'")
+    _, cab, corpo = texto.split("---\n", 2)
+    dados, chave_lista = {}, None
+    for linha in cab.splitlines():
+        if not linha.strip() or linha.lstrip().startswith("#"):
+            continue
+        item = re.match(r"^\s+-\s+(.*)$", linha)
+        if item and chave_lista:
+            dados[chave_lista].append(_escalar(item.group(1)))
+            continue
+        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", linha)
+        if not m:
+            sys.exit(f"{origem}: linha de cabeçalho que não entendi: {linha!r}")
+        chave, valor = m.group(1), m.group(2).strip()
+        chave_lista = None
+        lista = re.match(r"^\[(.*)\]", valor)
+        if lista:
+            dentro = lista.group(1).strip()
+            dados[chave] = [_escalar(x) for x in dentro.split(",")] if dentro else []
+        elif valor == "":
+            dados[chave] = []
+            chave_lista = chave
+        else:
+            dados[chave] = _escalar(valor)
+    return dados, corpo
+
+
+# ---------- markdown (subconjunto usado nas fichas) ----------
+
+def inline(t):
+    t = html.escape(t, quote=True)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2" rel="noopener">\1</a>', t)
+    return t
+
+
+def celulas(linha):
+    return [c.strip() for c in linha.strip().strip("|").split("|")]
+
+
+def bloco_html(linhas):
+    primeira = linhas[0]
+    if primeira.startswith("|"):
+        cab = celulas(linhas[0])
+        corpo = [celulas(l) for l in linhas[2:]]
+        th = "".join(f"<th>{inline(c)}</th>" for c in cab)
+        trs = "".join(
+            "<tr>" + "".join(f'<td data-rotulo="{html.escape(cab[i], quote=True)}">{inline(c)}</td>'
+                             for i, c in enumerate(l)) + "</tr>"
+            for l in corpo)
+        return f'<div class="tabela"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+    marcador = re.compile(r"^(?:- |\d+\. )")
+    if marcador.match(primeira):
+        ordenada = primeira[0].isdigit()
+        itens = []
+        for l in linhas:
+            if marcador.match(l):
+                itens.append(marcador.sub("", l, count=1).strip())
+            else:
+                itens[-1] += " " + l.strip()
+        lis = []
+        for it in itens:
+            pend = re.match(r"^\[( |x)\]\s+(.*)$", it)
+            if pend:
+                classe = "feito" if pend.group(1) == "x" else "pendente"
+                lis.append(f'<li class="{classe}">{inline(pend.group(2))}</li>')
+            else:
+                lis.append(f"<li>{inline(it)}</li>")
+        tag = "ol" if ordenada else "ul"
+        return f"<{tag}>{''.join(lis)}</{tag}>"
+    return f"<p>{inline(' '.join(l.strip() for l in linhas))}</p>"
+
+
+def secoes_html(corpo):
+    """Divide o corpo em seções '## Título' e converte cada uma em HTML."""
+    secoes, atual, bloco = [], None, []
+
+    def fecha_bloco():
+        if bloco and atual is not None:
+            atual["html"] += bloco_html(bloco)
+        bloco.clear()
+
+    for linha in corpo.splitlines():
+        if linha.startswith("## "):
+            fecha_bloco()
+            atual = {"titulo": linha[3:].strip(), "html": "", "texto": ""}
+            secoes.append(atual)
+        elif linha.startswith("# "):
+            continue
+        elif not linha.strip():
+            fecha_bloco()
+        else:
+            if atual is not None:
+                atual["texto"] += linha.strip() + " "
+            bloco.append(linha)
+    fecha_bloco()
+    for s in secoes:
+        s["texto"] = s["texto"].strip()
+    return secoes
+
+
+# ---------- leitura do repositório ----------
+
+def ler_fichas():
+    fichas = {}
+    for caminho in sorted((RAIZ / "fichas").glob("*/*.md")):
+        meta, corpo = ler_frontmatter(caminho.read_text(encoding="utf-8"), caminho)
+        for campo in ("id", "apelido", "ano", "tema", "tipo_evidencia", "status", "doi"):
+            if campo not in meta:
+                sys.exit(f"{caminho}: falta o campo obrigatório '{campo}'")
+        if meta["id"] != caminho.stem:
+            sys.exit(f"{caminho}: o id '{meta['id']}' não bate com o nome do arquivo")
+        if meta["status"] not in ("rascunho", "validado"):
+            sys.exit(f"{caminho}: status inválido '{meta['status']}'")
+        secoes = secoes_html(corpo)
+        frase = next((s["texto"] for s in secoes if s["titulo"] == "Frase de plantão"), "")
+        meta["secoes"] = [{"titulo": s["titulo"], "html": s["html"]} for s in secoes]
+        meta["frase"] = frase
+        fichas[meta["id"]] = meta
+    return fichas
+
+
+def ler_temas(fichas):
+    temas = []
+    for caminho in sorted((RAIZ / "temas").glob("*.md")):
+        meta, corpo = ler_frontmatter(caminho.read_text(encoding="utf-8"), caminho)
+        tema = {"id": meta["id"], "titulo": meta["titulo"], "status": meta.get("status", "rascunho"), "decisoes": []}
+        decisao = None
+        for linha in corpo.splitlines():
+            m = re.match(r"^## \d+\. (.+)$", linha)
+            if m:
+                decisao = {"id": "", "pergunta": m.group(1).strip(), "conduta": "", "estudos": []}
+                tema["decisoes"].append(decisao)
+                continue
+            if linha.startswith("## "):
+                decisao = None
+                continue
+            if decisao is None:
+                continue
+            m = re.match(r"^`([a-z0-9-]+)`$", linha.strip())
+            if m and not decisao["id"]:
+                decisao["id"] = m.group(1)
+                continue
+            m = re.match(r"^\*\*Conduta[^*]*\*\*\s*(.+)$", linha.strip())
+            if m:
+                decisao["conduta"] = m.group(1).strip()
+                continue
+            if linha.startswith("|") and not linha.startswith("|---") and not linha.startswith("| Estudo"):
+                c = celulas(linha)
+                if len(c) != 9:
+                    sys.exit(f"{caminho}: linha de estudo com {len(c)} colunas, esperava 9: {linha[:60]}")
+                ficha = re.search(r"/([a-z0-9-]+)\.md\)", c[4])
+                doi = re.match(r"^\[([^\]]+)\]\((https://doi\.org/[^)]+)\)$", c[7])
+                if not doi:
+                    sys.exit(f"{caminho}: DOI fora do formato [doi](https://doi.org/...): {c[7]}")
+                ficha_id = ficha.group(1) if ficha else None
+                if ficha_id and ficha_id not in fichas:
+                    sys.exit(f"{caminho}: aponta para a ficha '{ficha_id}', que não existe")
+                decisao["estudos"].append({
+                    "apelido": c[0], "ano": int(c[1]), "revista": c[2], "papel": c[3],
+                    "ficha": ficha_id, "acesso": c[5], "avisos": "" if c[6] == "—" else c[6],
+                    "doi": doi.group(1), "doi_url": doi.group(2), "pmid": c[8],
+                })
+        for d in tema["decisoes"]:
+            if not d["id"] or not d["estudos"]:
+                sys.exit(f"{caminho}: decisão '{d['pergunta']}' sem id ou sem estudos")
+        temas.append(tema)
+    return temas
+
+
+def main():
+    fichas = ler_fichas()
+    temas = ler_temas(fichas)
+    dados = {
+        "gerado_em": datetime.date.today().isoformat(),
+        "temas": temas,
+        "fichas": fichas,
+    }
+    embutido = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    modelo = (RAIZ / "scripts" / "modelo.html").read_text(encoding="utf-8")
+    if modelo.count("/*__DADOS__*/") != 1:
+        sys.exit("scripts/modelo.html: esperava exatamente um marcador /*__DADOS__*/")
+    SAIDA.mkdir(exist_ok=True)
+    (SAIDA / "index.html").write_text(modelo.replace("/*__DADOS__*/", embutido), encoding="utf-8")
+    (SAIDA / "sw.js").write_text((RAIZ / "scripts" / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
+    n_estudos = len({e["pmid"] for t in temas for d in t["decisoes"] for e in d["estudos"]})
+    n_dec = sum(len(t["decisoes"]) for t in temas)
+    tamanho = (SAIDA / "index.html").stat().st_size
+    print(f"temas={len(temas)} decisoes={n_dec} estudos={n_estudos} fichas={len(fichas)} index.html={tamanho} bytes")
+
+
+if __name__ == "__main__":
+    main()

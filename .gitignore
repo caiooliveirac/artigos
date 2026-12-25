@@ -1,0 +1,6 @@
+# Acervo: PDFs e recortes de figuras originais nunca entram no git (ver CLAUDE.md)
+acervo/
+*.pdf
+
+# Sistema
+.DS_Store

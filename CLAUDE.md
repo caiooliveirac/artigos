@@ -1,0 +1,119 @@
+# artigos — os estudos que guiam a medicina de emergência
+
+Instruções para qualquer agente (Claude ou outro) que trabalhe neste repositório.
+Leia inteiro antes de criar ou alterar qualquer arquivo.
+
+## O que é
+
+Acervo pessoal do Caio (médico emergencista, preceptor de internos) para discutir,
+no plantão, os estudos que definiram condutas em medicina de emergência.
+Ferramenta dele, não é produto. O repositório e o site
+(https://artigos.mnrs.com.br) são públicos por decisão do Caio; o acervo de PDFs
+e figuras continua privado e fora daqui.
+
+A unidade do sistema é a **decisão clínica**, não o artigo:
+
+```
+Tema  →  Decisão  →  linha do tempo de estudos  →  Ficha de cada estudo
+(AVC isquêmico)  ("até quando trombolisar?")  (NINDS → ECASS III → ...)  (NINDS)
+```
+
+## Estrutura
+
+```
+CLAUDE.md                     este arquivo
+temas/<tema>.md               decisões do tema, conduta atual e linha do tempo
+fichas/_modelo.md             modelo de ficha (copiar, nunca editar no lugar)
+fichas/<tema>/<id>.md         uma ficha por estudo
+scripts/build.py              gera o site a partir de temas/ e fichas/
+scripts/modelo.html           página (HTML, CSS e JS) onde o build embute os dados
+scripts/sw.js                 guarda a página para abrir sem rede
+site/                         saída do build — NUNCA editar à mão
+infra/worker.js               Worker do Cloudflare que serve o site
+acervo/                       PDFs e recortes de figuras — NUNCA versionado (.gitignore)
+```
+
+O build lê os arquivos por formato. Em `temas/<tema>.md`, cada decisão é um
+`## N. Pergunta`, seguido do id entre crases, de uma linha `**Conduta (...):**`
+e de uma tabela de nove colunas (Estudo, Ano, Revista, Papel, Ficha, Acesso,
+Avisos, DOI, PMID). Mudou o formato, mude o `scripts/build.py` junto.
+
+Convenções: nomes de arquivo e `id` em minúsculas, sem acento, com hífen
+(`mr-clean`, `avc-isquemico`). Todo o conteúdo em português.
+
+## As duas camadas
+
+| Camada | O que contém | Onde fica |
+|---|---|---|
+| **Fichas** | Texto do Caio/Claude, números, perguntas de ensino, link para o original | Neste repositório |
+| **Acervo** | PDFs dos artigos e recortes das figuras originais | Pasta `acervo/`, fora do git |
+
+Regra dura: **nenhum PDF, figura original ou trecho longo de artigo entra no git.**
+A ficha descreve a figura e aponta a página do PDF; o recorte vive só no acervo.
+
+## Regras de validação (guardrails)
+
+1. **Todo número tem fonte.** Na tabela de resultados, a coluna `Fonte` aceita só:
+   `resumo` (resumo no PubMed), `pdf p.N` (página do PDF no acervo) ou
+   `calculado` (dizendo de quais números).
+2. **Número de memória não entra na tabela de resultados.** Vai para a seção
+   "Pendente do PDF", marcado como valor de memória, até ser conferido.
+3. **`status: validado` só o Caio define.** Agente cria e edita em `rascunho`.
+   Uma ficha só pode ser validada depois de conferida contra o PDF.
+4. **NNT e NNH são calculados por código**, a partir da diferença absoluta de risco,
+   arredondados para cima, e só para desfechos com diferença estatisticamente
+   significativa. Nunca estimar de cabeça.
+5. **Tipo de evidência é obrigatório**: `ecr`, `metanalise`, `observacional`,
+   `regra-de-decisao` ou `diretriz`. Quando não existe ECR sobre a decisão,
+   isso é dito no tema, com o porquê.
+6. **Identidade do artigo conferida**: DOI e PMID vêm do PubMed/Crossref, nunca
+   digitados de memória. Errata ou retratação aparece no campo `avisos`.
+7. **Texto próprio.** Resumir com as próprias palavras; no máximo uma citação
+   curta por artigo. Nunca copiar parágrafos.
+8. **Na dúvida, escrever `pendente`.** Campo vazio honesto vale mais que
+   campo preenchido errado: estas fichas são usadas para ensinar.
+
+## Fluxo de trabalho (checkpoints)
+
+Um tema por vez, uma decisão por lote. Cada lote vira um pull request; o Caio
+revisa e aprova antes do próximo. Agentes não trabalham em paralelo nas fichas.
+
+1. **Lista** — propor as decisões do tema e os estudos candidatos, com DOI e PMID
+   conferidos. Checkpoint: Caio corta e acrescenta.
+2. **Rascunho** — ficha a partir do resumo do PubMed. Só números do resumo.
+3. **Ingestão** — com o PDF em `acervo/<tema>/<id>.pdf`: preencher a seção
+   "Pendente do PDF", trocar fontes `resumo` por `pdf p.N`, localizar a
+   figura-chave e salvar o recorte em `acervo/<tema>/<id>-fig<N>.png`.
+4. **Validação** — Caio confere número por número e muda `status` para `validado`.
+
+## Produção
+
+O site é uma página única (`site/index.html`) com todos os dados embutidos.
+
+- **Publicar** = rodar `python3 scripts/build.py`, commitar `site/` junto com a
+  mudança e dar push em `main`. Entra no ar em até uns 7 minutos (cache do
+  GitHub e da borda). Não há passo de deploy no Cloudflare.
+- **Como funciona**: o Worker `artigos` (conta Cloudflare do Caio, domínio
+  `artigos.mnrs.com.br`) busca `site/` do branch `main` no GitHub e entrega.
+  Se o GitHub falhar, serve a última cópia boa.
+- **Mudou `infra/worker.js`**: reenviar o Worker ao Cloudflare (API
+  `PUT /accounts/{conta}/workers/scripts/artigos`, módulo `worker.js`).
+- Antes de qualquer push, o build tem de passar. Ele para com erro se uma ficha
+  estiver sem campo obrigatório ou se o tema apontar para ficha inexistente.
+- O site sai com `noindex` (não aparece em buscadores). Não tem login.
+- Todo conteúdo com `status: rascunho` aparece marcado como rascunho no site.
+
+## Fases do projeto
+
+- [x] Fase 1 — este arquivo e o modelo de ficha
+- [ ] Fase 2 — piloto de AVC isquêmico (lista + NINDS, MR CLEAN, CHANCE):
+      rascunhos publicados, **falta a validação do Caio**
+- [x] Fase 3 — site mínimo no ar: busca por apelido, decisões, fichas, modo
+      discussão, abre sem rede
+- [ ] Fase 4 — escala por tema (trauma, sepse, PCR, SCA, TEP, via aérea...)
+
+Fora de escopo por enquanto: chat com o PDF dentro do app, login, banco de dados.
+
+## Rastro
+
+Commits feitos por agente dizem isso na mensagem (ex.: "Gerado por Claude").

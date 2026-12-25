@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1A21" media="(prefers-color-scheme: dark)">
+<title>Estudos da emergência</title>
+<style>
+:root {
+  --fundo: #F2F5F4; --papel: #FFFFFF; --tinta: #14232E; --suave: #56646E; --fio: #C9D3D6;
+  --acento: #0B5D6B; --rasc: #8A4300; --rasc-fundo: #FBEBD3; --ok: #1E6B3A; --ok-fundo: #DDF0E3;
+  --serifa: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sem: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0F1A21; --papel: #16242D; --tinta: #E6EDF0; --suave: #9FB0B8; --fio: #2B3C46;
+    --acento: #7CCBD8; --rasc: #F2B36B; --rasc-fundo: #3A2A12; --ok: #8FD3A6; --ok-fundo: #16321F;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fundo); color: var(--tinta);
+  font: 1rem/1.5 var(--sem); font-variant-numeric: tabular-nums;
+}
+a { color: var(--acento); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 2px; }
+.coluna { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+
+.topo { position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: 1px solid var(--fio); }
+.topo .coluna { padding-top: 0.6rem; padding-bottom: 0.7rem; }
+.marca { font: 600 1.05rem/1.2 var(--serifa); color: var(--tinta); text-decoration: none; display: inline-block; margin-bottom: 0.45rem; }
+#q {
+  width: 100%; font: 1.1rem/1.3 var(--sem); padding: 0.65rem 0.8rem; color: var(--tinta);
+  background: var(--papel); border: 1.5px solid var(--tinta); border-radius: 4px;
+}
+#q::placeholder { color: var(--suave); }
+
+main { padding-top: 1.25rem; padding-bottom: 3rem; }
+h1.tema { font: 600 1rem/1.3 var(--sem); color: var(--suave); margin: 0 0 0.4rem; }
+.nota { color: var(--rasc); background: var(--rasc-fundo); padding: 0.5rem 0.7rem; border-radius: 4px; font-size: 0.92rem; margin: 0 0 1.5rem; }
+
+.decisao { border-top: 2px solid var(--tinta); padding: 0.9rem 0 1.6rem; scroll-margin-top: 7rem; }
+.decisao h2 { font: 600 1.55rem/1.2 var(--serifa); margin: 0 0 0.5rem; letter-spacing: -0.005em; }
+.conduta { margin: 0 0 1rem; max-width: 40rem; }
+.linha { list-style: none; margin: 0; padding: 0; }
+.linha li { display: grid; grid-template-columns: 3.1rem 1fr; }
+.linha .ano { color: var(--suave); font-size: 0.92rem; padding-top: 0.42rem; }
+.linha .item { border-left: 1.5px solid var(--fio); padding: 0.3rem 0 0.75rem 1rem; position: relative; }
+.linha li:last-child .item { padding-bottom: 0.2rem; }
+.linha .item::before {
+  content: ""; position: absolute; left: -0.36rem; top: 0.82rem; width: 0.6rem; height: 0.6rem;
+  border-radius: 50%; background: var(--fundo); border: 1.5px solid var(--suave);
+}
+.linha li.tem .item::before { background: var(--acento); border-color: var(--acento); }
+.estudo { font: 600 1.12rem/1.3 var(--serifa); color: var(--tinta); }
+a.estudo { color: var(--acento); }
+.papel { display: block; color: var(--suave); font-size: 0.94rem; }
+.papel a { font-size: 0.9rem; white-space: nowrap; }
+
+.achados { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
+.achados li { border-bottom: 1px solid var(--fio); }
+.achados a { display: block; padding: 0.75rem 0; text-decoration: none; color: var(--tinta); }
+.achados .nome { font: 600 1.2rem/1.25 var(--serifa); color: var(--acento); }
+.achados .onde { display: block; color: var(--suave); font-size: 0.94rem; }
+.vazio { color: var(--suave); max-width: 34rem; }
+
+.voltar { display: inline-block; margin-bottom: 0.8rem; }
+.apelido { font: 600 2.5rem/1.05 var(--serifa); margin: 0 0 0.3rem; letter-spacing: -0.01em; }
+.apelido .ano { font-weight: 400; color: var(--suave); }
+.ref { margin: 0 0 0.9rem; color: var(--suave); }
+.selo { display: inline-block; margin: 0 0 0.6rem; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.92rem; font-weight: 600; }
+.selo.rascunho { color: var(--rasc); background: var(--rasc-fundo); border: 1px solid currentColor; }
+.selo.validado { color: var(--ok); background: var(--ok-fundo); border: 1px solid currentColor; }
+.avisos { margin: 0 0 0.8rem; padding-left: 1.1rem; color: var(--rasc); font-size: 0.94rem; }
+.modo { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.4rem 0 1.2rem; font-size: 0.95rem; }
+.modo input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--acento); }
+
+.secao { border-top: 1px solid var(--fio); padding: 0.9rem 0 0.4rem; }
+.secao h2 { font: 700 0.98rem/1.3 var(--sem); margin: 0 0 0.5rem; }
+.secao p, .secao li { max-width: 40rem; }
+.secao ul, .secao ol { padding-left: 1.2rem; margin: 0 0 0.8rem; }
+.secao li { margin-bottom: 0.4rem; }
+.secao.frase p { font: 400 1.3rem/1.4 var(--serifa); max-width: 36rem; margin-top: 0; }
+.secao li.pendente { list-style: "\25A1  "; color: var(--suave); }
+.secao li.feito { list-style: "\25A0  "; }
+.revelar {
+  font: 600 1rem/1.2 var(--sem); padding: 0.7rem 1rem; border-radius: 4px; cursor: pointer;
+  color: var(--papel); background: var(--tinta); border: 0; margin: 0.2rem 0 1rem;
+}
+.oculto { display: none; }
+
+.tabela { overflow-x: auto; margin: 0 0 0.9rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th { text-align: left; font-weight: 600; color: var(--suave); font-size: 0.88rem; border-bottom: 1.5px solid var(--tinta); padding: 0.35rem 0.6rem 0.35rem 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--fio); padding: 0.5rem 0.6rem 0.5rem 0; vertical-align: top; }
+td:first-child { font-weight: 600; }
+@media (max-width: 34rem) {
+  .apelido { font-size: 2.1rem; }
+  thead { display: none; }
+  tr { display: block; border-bottom: 1.5px solid var(--fio); padding: 0.5rem 0; }
+  td { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.6rem; border: 0; padding: 0.15rem 0; }
+  td::before { content: attr(data-rotulo); color: var(--suave); font-weight: 400; font-size: 0.88rem; }
+  td:first-child { display: block; font-size: 1rem; padding-bottom: 0.25rem; }
+  td:first-child::before { content: none; }
+}
+.rodape { border-top: 1px solid var(--fio); color: var(--suave); font-size: 0.88rem; padding-top: 0.8rem; padding-bottom: 2rem; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="coluna">
+    <a class="marca" href="#/">Estudos da emergência</a>
+    <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="Apelido, droga ou tema" aria-label="Buscar estudo ou decisão">
+  </div>
+</header>
+<main class="coluna" id="tela" tabindex="-1"></main>
+<footer class="coluna rodape" id="rodape"></footer>
+
+<script type="application/json" id="dados">{"gerado_em":"2026-12-25","temas":[{"id":"avc-isquemico","titulo":"AVC isquêmico","status":"rascunho","decisoes":[{"id":"trombolise-janela","pergunta":"Até quando trombolisar?","conduta":"Trombólise IV até 4,5 horas do início; depois disso, ou com início desconhecido, só com seleção por imagem avançada (mismatch DWI-FLAIR ou perfusão).","estudos":[{"apelido":"NINDS","ano":1995,"revista":"N Engl J Med","papel":"Estabeleceu a trombólise em até 3 h","ficha":"ninds","acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJM199512143332401","doi_url":"https://doi.org/10.1056/NEJM199512143332401","pmid":"7477192"},{"apelido":"ECASS III","ano":2008,"revista":"N Engl J Med","papel":"Ampliou a janela para 3 a 4,5 h","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa0804656","doi_url":"https://doi.org/10.1056/NEJMoa0804656","pmid":"18815396"},{"apelido":"IST-3","ano":2012,"revista":"Lancet","papel":"Estudo pragmático até 6 h; trouxe os idosos","ficha":null,"acesso":"livre no PubMed Central (PMC3386495)","avisos":"errata","doi":"10.1016/S0140-6736(12)60768-5","doi_url":"https://doi.org/10.1016/S0140-6736%2812%2960768-5","pmid":"22632908"},{"apelido":"Emberson (metanálise)","ano":2014,"revista":"Lancet","papel":"Dados individuais: o benefício cai com o tempo","ficha":null,"acesso":"livre no PubMed Central (PMC4441266)","avisos":"","doi":"10.1016/S0140-6736(14)60584-5","doi_url":"https://doi.org/10.1016/S0140-6736%2814%2960584-5","pmid":"25106063"},{"apelido":"WAKE-UP","ano":2018,"revista":"N Engl J Med","papel":"Início desconhecido, seleção por ressonância","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1804355","doi_url":"https://doi.org/10.1056/NEJMoa1804355","pmid":"29766770"},{"apelido":"EXTEND","ano":2019,"revista":"N Engl J Med","papel":"4,5 a 9 h ou ao despertar, seleção por perfusão","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"errata","doi":"10.1056/NEJMoa1813046","doi_url":"https://doi.org/10.1056/NEJMoa1813046","pmid":"31067369"}]},{"id":"trombolitico-escolha","pergunta":"Alteplase ou tenecteplase?","conduta":"Tenecteplase em bolo único é alternativa à alteplase.","estudos":[{"apelido":"EXTEND-IA TNK","ano":2018,"revista":"N Engl J Med","papel":"Tenecteplase antes da trombectomia","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1716405","doi_url":"https://doi.org/10.1056/NEJMoa1716405","pmid":"29694815"},{"apelido":"AcT","ano":2022,"revista":"Lancet","papel":"Não inferioridade da tenecteplase na prática real","ficha":null,"acesso":"verificar","avisos":"","doi":"10.1016/S0140-6736(22)01054-6","doi_url":"https://doi.org/10.1016/S0140-6736%2822%2901054-6","pmid":"35779553"}]},{"id":"trombectomia-indicacao","pergunta":"Quem vai para trombectomia nas primeiras 6 horas?","conduta":"Oclusão de grande vaso da circulação anterior confirmada por imagem: trombectomia, sem deixar de trombolisar quem tem indicação.","estudos":[{"apelido":"IMS III","ano":2013,"revista":"N Engl J Med","papel":"Neutro; o contexto que antecede a virada","ficha":null,"acesso":"livre no PubMed Central (PMC3651875)","avisos":"errata","doi":"10.1056/NEJMoa1214300","doi_url":"https://doi.org/10.1056/NEJMoa1214300","pmid":"23390923"},{"apelido":"MR CLEAN","ano":2015,"revista":"N Engl J Med","papel":"Primeiro estudo positivo","ficha":"mr-clean","acesso":"NEJM: livre após 6 meses (conferir)","avisos":"errata","doi":"10.1056/NEJMoa1411587","doi_url":"https://doi.org/10.1056/NEJMoa1411587","pmid":"25517348"},{"apelido":"ESCAPE","ano":2015,"revista":"N Engl J Med","papel":"Confirmou; seleção por colaterais e fluxo rápido","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1414905","doi_url":"https://doi.org/10.1056/NEJMoa1414905","pmid":"25671798"},{"apelido":"EXTEND-IA","ano":2015,"revista":"N Engl J Med","papel":"Confirmou; seleção por perfusão","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1414792","doi_url":"https://doi.org/10.1056/NEJMoa1414792","pmid":"25671797"},{"apelido":"SWIFT PRIME","ano":2015,"revista":"N Engl J Med","papel":"Confirmou; stent retriever após t-PA","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1415061","doi_url":"https://doi.org/10.1056/NEJMoa1415061","pmid":"25882376"},{"apelido":"REVASCAT","ano":2015,"revista":"N Engl J Med","papel":"Confirmou; até 8 h","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1503780","doi_url":"https://doi.org/10.1056/NEJMoa1503780","pmid":"25882510"},{"apelido":"HERMES (metanálise)","ano":2016,"revista":"Lancet","papel":"Reuniu os cinco estudos em dados individuais","ficha":null,"acesso":"verificar","avisos":"","doi":"10.1016/S0140-6736(16)00163-X","doi_url":"https://doi.org/10.1016/S0140-6736%2816%2900163-X","pmid":"26898852"}]},{"id":"trombectomia-janela-estendida","pergunta":"E depois de 6 horas?","conduta":"De 6 a 24 horas, trombectomia quando a imagem mostra tecido salvável (mismatch clínico-core ou de perfusão).","estudos":[{"apelido":"DAWN","ano":2018,"revista":"N Engl J Med","papel":"6 a 24 h, mismatch entre déficit e infarto","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1706442","doi_url":"https://doi.org/10.1056/NEJMoa1706442","pmid":"29129157"},{"apelido":"DEFUSE 3","ano":2018,"revista":"N Engl J Med","papel":"6 a 16 h, seleção por perfusão","ficha":null,"acesso":"livre no PubMed Central (PMC6590673)","avisos":"","doi":"10.1056/NEJMoa1713973","doi_url":"https://doi.org/10.1056/NEJMoa1713973","pmid":"29364767"}]},{"id":"trombectomia-core-grande","pergunta":"Infarto já extenso: ainda vale trombectomia?","conduta":"Mesmo com core grande, a trombectomia melhorou o desfecho funcional nos estudos recentes.","estudos":[{"apelido":"RESCUE-Japan LIMIT","ano":2022,"revista":"N Engl J Med","papel":"Primeiro estudo em core grande","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2118191","doi_url":"https://doi.org/10.1056/NEJMoa2118191","pmid":"35138767"},{"apelido":"SELECT2","ano":2023,"revista":"N Engl J Med","papel":"Confirmou em core grande","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"errata","doi":"10.1056/NEJMoa2214403","doi_url":"https://doi.org/10.1056/NEJMoa2214403","pmid":"36762865"},{"apelido":"ANGEL-ASPECT","ano":2023,"revista":"N Engl J Med","papel":"Confirmou em core grande","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2213379","doi_url":"https://doi.org/10.1056/NEJMoa2213379","pmid":"36762852"}]},{"id":"trombectomia-basilar","pergunta":"Oclusão de basilar: trombectomia?","conduta":"Trombectomia superior ao tratamento clínico na oclusão de basilar.","estudos":[{"apelido":"ATTENTION","ano":2022,"revista":"N Engl J Med","papel":"Benefício nas primeiras 12 h","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2206317","doi_url":"https://doi.org/10.1056/NEJMoa2206317","pmid":"36239644"},{"apelido":"BAOCHE","ano":2022,"revista":"N Engl J Med","papel":"Benefício entre 6 e 24 h","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2207576","doi_url":"https://doi.org/10.1056/NEJMoa2207576","pmid":"36239645"}]},{"id":"trombolise-antes-da-trombectomia","pergunta":"Indo para trombectomia, ainda trombolisa?","conduta":"Quem é elegível recebe trombólise mesmo a caminho da trombectomia.","estudos":[{"apelido":"DIRECT-MT","ano":2020,"revista":"N Engl J Med","papel":"Testou pular a trombólise","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2001123","doi_url":"https://doi.org/10.1056/NEJMoa2001123","pmid":"32374959"}]},{"id":"antiagregacao-aguda","pergunta":"Qual antiagregação nas primeiras horas?","conduta":"AAS precoce em todo AVC isquêmico não trombolisado; no AVC menor ou AIT de alto risco, dupla antiagregação curta iniciada cedo.","estudos":[{"apelido":"IST","ano":1997,"revista":"Lancet","papel":"AAS precoce em larga escala","ficha":null,"acesso":"verificar","avisos":"","doi":"10.1016/S0140-6736(97)04011-7","doi_url":"https://doi.org/10.1016/S0140-6736%2897%2904011-7","pmid":"9174558"},{"apelido":"CAST","ano":1997,"revista":"Lancet","papel":"AAS precoce em larga escala","ficha":null,"acesso":"verificar","avisos":"","doi":"10.1016/S0140-6736(97)04010-5","doi_url":"https://doi.org/10.1016/S0140-6736%2897%2904010-5","pmid":"9186381"},{"apelido":"CHANCE","ano":2013,"revista":"N Engl J Med","papel":"Dupla antiagregação por 21 dias no AVC menor/AIT","ficha":"chance","acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1215340","doi_url":"https://doi.org/10.1056/NEJMoa1215340","pmid":"23803136"},{"apelido":"POINT","ano":2018,"revista":"N Engl J Med","papel":"Confirmou fora da China; mais sangramento com 90 dias","ficha":null,"acesso":"livre no PubMed Central (PMC6193486)","avisos":"","doi":"10.1056/NEJMoa1800410","doi_url":"https://doi.org/10.1056/NEJMoa1800410","pmid":"29766750"},{"apelido":"THALES","ano":2020,"revista":"N Engl J Med","papel":"Ticagrelor com AAS","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1916870","doi_url":"https://doi.org/10.1056/NEJMoa1916870","pmid":"32668111"},{"apelido":"CHANCE-2","ano":2021,"revista":"N Engl J Med","papel":"Ticagrelor em portadores de perda de função do CYP2C19","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2111749","doi_url":"https://doi.org/10.1056/NEJMoa2111749","pmid":"34708996"},{"apelido":"INSPIRES","ano":2023,"revista":"N Engl J Med","papel":"Estendeu o início para até 72 h","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2309137","doi_url":"https://doi.org/10.1056/NEJMoa2309137","pmid":"38157499"}]},{"id":"anticoagulacao-fa-timing","pergunta":"FA e AVC isquêmico: quando começar o anticoagulante?","conduta":"Início precoce do anticoagulante oral direto, ajustado ao tamanho do infarto.","estudos":[{"apelido":"TIMING","ano":2022,"revista":"Circulation","papel":"Precoce não inferior ao tardio","ficha":null,"acesso":"livre no PubMed Central (PMC9648987)","avisos":"errata","doi":"10.1161/CIRCULATIONAHA.122.060666","doi_url":"https://doi.org/10.1161/CIRCULATIONAHA.122.060666","pmid":"36065821"},{"apelido":"ELAN","ano":2023,"revista":"N Engl J Med","papel":"Precoce contra tardio, conforme o tamanho do infarto","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa2303048","doi_url":"https://doi.org/10.1056/NEJMoa2303048","pmid":"37222476"},{"apelido":"OPTIMAS","ano":2024,"revista":"Lancet","papel":"Precoce não inferior ao tardio","ficha":null,"acesso":"verificar","avisos":"errata","doi":"10.1016/S0140-6736(24)02197-4","doi_url":"https://doi.org/10.1016/S0140-6736%2824%2902197-4","pmid":"39491870"}]},{"id":"estatina","pergunta":"Estatina depois do AVC?","conduta":"Estatina de alta potência após AVC isquêmico ou AIT, com meta de LDL baixa.","estudos":[{"apelido":"SPARCL","ano":2006,"revista":"N Engl J Med","papel":"Atorvastatina em dose alta reduziu novo AVC","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"errata","doi":"10.1056/NEJMoa061894","doi_url":"https://doi.org/10.1056/NEJMoa061894","pmid":"16899775"},{"apelido":"Treat Stroke to Target","ano":2020,"revista":"N Engl J Med","papel":"Meta de LDL mais baixa foi melhor","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1910355","doi_url":"https://doi.org/10.1056/NEJMoa1910355","pmid":"31738483"}]},{"id":"pressao-arterial-pos-trombolise","pergunta":"Quanto baixar a pressão depois da trombólise?","conduta":"Manter o alvo convencional; redução intensiva não melhorou o desfecho funcional.","estudos":[{"apelido":"ENCHANTED (braço de pressão)","ano":2019,"revista":"Lancet","papel":"Controle intensivo contra o convencional","ficha":null,"acesso":"verificar","avisos":"","doi":"10.1016/S0140-6736(19)30038-8","doi_url":"https://doi.org/10.1016/S0140-6736%2819%2930038-8","pmid":"30739745"}]},{"id":"craniectomia-avc-maligno","pergunta":"Infarto maligno de cerebral média: craniectomia?","conduta":"Hemicraniectomia precoce reduz mortalidade; acima de 60 anos, ao custo de mais sobreviventes com incapacidade grave.","estudos":[{"apelido":"DECIMAL, DESTINY e HAMLET (análise conjunta)","ano":2007,"revista":"Lancet Neurol","papel":"Estabeleceu o benefício até 60 anos","ficha":null,"acesso":"verificar","avisos":"","doi":"10.1016/S1474-4422(07)70036-4","doi_url":"https://doi.org/10.1016/S1474-4422%2807%2970036-4","pmid":"17303527"},{"apelido":"DESTINY II","ano":2014,"revista":"N Engl J Med","papel":"Estendeu aos maiores de 60 anos","ficha":null,"acesso":"NEJM: livre após 6 meses (conferir)","avisos":"","doi":"10.1056/NEJMoa1311367","doi_url":"https://doi.org/10.1056/NEJMoa1311367","pmid":"24645942"}]}]}],"fichas":{"chance":{"id":"chance","apelido":"CHANCE","nome_completo":"Clopidogrel in High-Risk Patients with Acute Nondisabling Cerebrovascular Events","ano":2013,"revista":"N Engl J Med","referencia":"N Engl J Med 2013;369:11-9","doi":"10.1056/NEJMoa1215340","pmid":"23803136","tema":"avc-isquemico","decisoes":["antiagregacao-aguda"],"tipo_evidencia":"ecr","status":"rascunho","leitura":"resumo","acesso":"revista-livre","avisos":[],"busca":["chance","dupla antiagregacao","dapt","clopidogrel","aas","aspirina","avc menor","ait","ait alto risco"],"antes":["ist","cast"],"depois":["point","thales","chance2","inspires"],"secoes":[{"titulo":"Frase de plantão","html":"<p>No AVC menor ou AIT de alto risco, começar clopidogrel com AAS nas primeiras 24 horas evita um novo AVC a cada 29 pacientes tratados em 90 dias, sem aumentar sangramento.<\/p>"},{"titulo":"PICO","html":"<ul><li><strong>P<\/strong> — AVC isquêmico menor ou AIT de alto risco, até 24 horas do início; 5170 pacientes em 114 centros na China<\/li><li><strong>I<\/strong> — clopidogrel (300 mg de ataque, depois 75 mg/dia por 90 dias) mais AAS 75 mg/dia nos primeiros 21 dias<\/li><li><strong>C<\/strong> — placebo mais AAS 75 mg/dia por 90 dias (todos receberam AAS aberto, 75 a 300 mg, no dia 1)<\/li><li><strong>O<\/strong> — AVC isquêmico ou hemorrágico em 90 dias, por intenção de tratar<\/li><\/ul>"},{"titulo":"Resultados","html":"<div class=\"tabela\"><table><thead><tr><th>Desfecho<\/th><th>Intervenção<\/th><th>Controle<\/th><th>Efeito<\/th><th>Fonte<\/th><\/tr><\/thead><tbody><tr><td data-rotulo=\"Desfecho\">Primário: AVC em 90 dias<\/td><td data-rotulo=\"Intervenção\">8,2%<\/td><td data-rotulo=\"Controle\">11,7%<\/td><td data-rotulo=\"Efeito\">HR 0,68 (IC 95% 0,57 a 0,81); P &lt; 0,001; diferença absoluta 3,5 pontos percentuais; NNT 29<\/td><td data-rotulo=\"Fonte\">resumo; NNT calculado de 8,2% e 11,7%<\/td><\/tr><\/tbody><\/table><\/div>"},{"titulo":"Segurança","html":"<div class=\"tabela\"><table><thead><tr><th>Evento<\/th><th>Intervenção<\/th><th>Controle<\/th><th>Efeito<\/th><th>Fonte<\/th><\/tr><\/thead><tbody><tr><td data-rotulo=\"Evento\">Hemorragia moderada ou grave<\/td><td data-rotulo=\"Intervenção\">0,3% (7 pacientes)<\/td><td data-rotulo=\"Controle\">0,3% (8 pacientes)<\/td><td data-rotulo=\"Efeito\">P = 0,73<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><tr><td data-rotulo=\"Evento\">AVC hemorrágico<\/td><td data-rotulo=\"Intervenção\">0,3%<\/td><td data-rotulo=\"Controle\">0,3%<\/td><td data-rotulo=\"Efeito\">sem diferença<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><\/tbody><\/table><\/div>"},{"titulo":"Figura-chave","html":"<ul><li><strong>Qual<\/strong>: pendente (provável: curva de sobrevida livre de AVC em 90 dias)<\/li><li><strong>Página do PDF<\/strong>: pendente<\/li><li><strong>Recorte no acervo<\/strong>: pendente<\/li><li><strong>O que mostrar nela<\/strong>: as curvas se separam nos primeiros dias e depois correm paralelas; o benefício é precoce, o que justifica dupla terapia curta<\/li><\/ul>"},{"titulo":"Leitura crítica","html":"<ul><li>População exclusivamente chinesa, com perfil diferente de aterosclerose intracraniana e de metabolismo do clopidogrel. A pergunta de aplicabilidade ao Ocidente só foi respondida depois, pelo POINT.<\/li><li>Vale para AVC menor e AIT de alto risco. Não autoriza dupla antiagregação em AVC moderado ou grave, onde o risco de transformação hemorrágica é outro.<\/li><li>A dupla terapia durou só 21 dias. É a duração, não só a combinação, que explica o sangramento baixo.<\/li><\/ul>"},{"titulo":"Perguntas para o interno","html":"<ol><li>Duas drogas antiagregantes em vez de uma logo após um AVC: o que você espera que aconteça com o sangramento? E o que o estudo mostrou?<\/li><li>Por que 21 dias de dupla terapia e não 90? O que a forma da curva sugere?<\/li><li>Paciente com NIHSS 9 e 6 horas de sintomas, fora de janela para trombólise: o CHANCE se aplica?<\/li><\/ol>"},{"titulo":"Pendente do PDF","html":"<p>Valores abaixo são de memória e não valem como dado até serem conferidos.<\/p><ul><li class=\"pendente\">Definição de AVC menor (memória: NIHSS de 3 ou menos) e de AIT de alto risco (memória: ABCD2 de 4 ou mais)<\/li><li class=\"pendente\">Números absolutos de eventos por grupo no desfecho primário<\/li><li class=\"pendente\">Desfechos secundários (AVC isquêmico isolado, eventos vasculares combinados)<\/li><li class=\"pendente\">Qualquer sangramento por grupo<\/li><li class=\"pendente\">Critérios de exclusão relevantes para o plantão (memória: trombolisados ficaram de fora)<\/li><li class=\"pendente\">Número e página da figura-chave<\/li><\/ul>"}],"frase":"No AVC menor ou AIT de alto risco, começar clopidogrel com AAS nas primeiras 24 horas evita um novo AVC a cada 29 pacientes tratados em 90 dias, sem aumentar sangramento."},"mr-clean":{"id":"mr-clean","apelido":"MR CLEAN","nome_completo":"Multicenter Randomized Clinical Trial of Endovascular Treatment for Acute Ischemic Stroke in the Netherlands","ano":2015,"revista":"N Engl J Med","referencia":"N Engl J Med 2015;372:11-20","doi":"10.1056/NEJMoa1411587","pmid":"25517348","tema":"avc-isquemico","decisoes":["trombectomia-indicacao"],"tipo_evidencia":"ecr","status":"rascunho","leitura":"resumo","acesso":"revista-livre","avisos":["Errata publicada: N Engl J Med 2015;372(4):394. Conferir se altera algum número."],"busca":["mr clean","mrclean","mr-clean","trombectomia","stent retriever","intra-arterial","endovascular","holanda"],"antes":["ims3"],"depois":["escape","extendia","swiftprime","revascat","hermes","dawn","defuse3"],"secoes":[{"titulo":"Frase de plantão","html":"<p>Primeiro estudo positivo de trombectomia: em oclusão proximal da circulação anterior tratada em até 6 horas, somar o tratamento endovascular ao cuidado usual faz com que, a cada 8 pacientes tratados, um a mais fique funcionalmente independente aos 90 dias.<\/p>"},{"titulo":"PICO","html":"<ul><li><strong>P<\/strong> — AVC isquêmico com oclusão arterial proximal da circulação anterior confirmada em imagem de vasos, tratável por via intra-arterial em até 6 horas; 500 pacientes em 16 centros na Holanda; idade média 65 anos; 89,0% receberam alteplase IV antes da randomização<\/li><li><strong>I<\/strong> — tratamento intra-arterial mais cuidado usual (n = 233); stent retriever em 81,5% deles<\/li><li><strong>C<\/strong> — cuidado usual isolado (n = 267)<\/li><li><strong>O<\/strong> — escore de Rankin modificado aos 90 dias, analisado como desvio de toda a escala (shift), por odds ratio comum ajustado<\/li><\/ul>"},{"titulo":"Resultados","html":"<div class=\"tabela\"><table><thead><tr><th>Desfecho<\/th><th>Intervenção<\/th><th>Controle<\/th><th>Efeito<\/th><th>Fonte<\/th><\/tr><\/thead><tbody><tr><td data-rotulo=\"Desfecho\">Primário: Rankin aos 90 dias (shift)<\/td><td data-rotulo=\"Intervenção\">—<\/td><td data-rotulo=\"Controle\">—<\/td><td data-rotulo=\"Efeito\">OR comum ajustado 1,67 (IC 95% 1,21 a 2,30)<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><tr><td data-rotulo=\"Desfecho\">Independência funcional (Rankin 0–2) aos 90 dias<\/td><td data-rotulo=\"Intervenção\">32,6%<\/td><td data-rotulo=\"Controle\">19,1%<\/td><td data-rotulo=\"Efeito\">diferença absoluta 13,5 pontos percentuais (IC 95% 5,9 a 21,2); NNT 8<\/td><td data-rotulo=\"Fonte\">resumo; NNT calculado de 13,5 pontos<\/td><\/tr><\/tbody><\/table><\/div>"},{"titulo":"Segurança","html":"<div class=\"tabela\"><table><thead><tr><th>Evento<\/th><th>Intervenção<\/th><th>Controle<\/th><th>Efeito<\/th><th>Fonte<\/th><\/tr><\/thead><tbody><tr><td data-rotulo=\"Evento\">Mortalidade<\/td><td data-rotulo=\"Intervenção\">pendente<\/td><td data-rotulo=\"Controle\">pendente<\/td><td data-rotulo=\"Efeito\">sem diferença significativa<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><tr><td data-rotulo=\"Evento\">Hemorragia intracraniana sintomática<\/td><td data-rotulo=\"Intervenção\">pendente<\/td><td data-rotulo=\"Controle\">pendente<\/td><td data-rotulo=\"Efeito\">sem diferença significativa<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><\/tbody><\/table><\/div>"},{"titulo":"Figura-chave","html":"<ul><li><strong>Qual<\/strong>: pendente (provável: barras empilhadas com a distribuição do Rankin aos 90 dias nos dois grupos)<\/li><li><strong>Página do PDF<\/strong>: pendente<\/li><li><strong>Recorte no acervo<\/strong>: pendente<\/li><li><strong>O que mostrar nela<\/strong>: a barra inteira desloca para a esquerda; é a melhor figura para ensinar o que é análise de shift do Rankin<\/li><\/ul>"},{"titulo":"Leitura crítica","html":"<ul><li>Veio depois de estudos neutros de 2013 (como o IMS III). O que mudou: oclusão comprovada em imagem antes de randomizar e stent retrievers na maioria.<\/li><li>Desenho aberto com avaliação cega do desfecho: o paciente e a equipe sabiam do tratamento.<\/li><li>Quase todos já tinham recebido alteplase: o estudo testa trombectomia somada à trombólise, não no lugar dela.<\/li><li>Só 19,1% de independência no controle mostra a gravidade natural da oclusão de grande vaso mesmo com trombólise.<\/li><li>A publicação fez outros estudos em andamento serem interrompidos cedo, o que afeta a leitura dos que vieram em seguida.<\/li><\/ul>"},{"titulo":"Perguntas para o interno","html":"<ol><li>Três estudos de 2013 não mostraram benefício do tratamento endovascular. O que você mudaria no desenho para dar uma chance justa à técnica?<\/li><li>O desfecho primário é um odds ratio de &quot;shift&quot; no Rankin. Como você explicaria isso à família em uma frase?<\/li><li>Paciente com NIHSS 16 e hemiplegia, sem imagem de vasos disponível: este estudo autoriza encaminhar para trombectomia?<\/li><\/ol>"},{"titulo":"Pendente do PDF","html":"<p>Valores abaixo são de memória e não valem como dado até serem conferidos.<\/p><ul><li class=\"pendente\">Critérios de inclusão completos (memória: 18 anos ou mais, NIHSS de 2 ou mais; sítios de oclusão elegíveis)<\/li><li class=\"pendente\">Mortalidade por grupo aos 7, 30 e 90 dias<\/li><li class=\"pendente\">Hemorragia intracraniana sintomática por grupo (memória: cerca de 7,7% contra 6,4%)<\/li><li class=\"pendente\">Novo AVC isquêmico em outro território por grupo<\/li><li class=\"pendente\">Tempo do início dos sintomas até a punção (memória: mediana em torno de 260 minutos)<\/li><li class=\"pendente\">Taxa de reperfusão (TICI 2b/3) no grupo intervenção<\/li><li class=\"pendente\">Proporção com anestesia geral<\/li><li class=\"pendente\">Conteúdo da errata (N Engl J Med 2015;372:394)<\/li><li class=\"pendente\">Número e página da figura-chave<\/li><\/ul>"}],"frase":"Primeiro estudo positivo de trombectomia: em oclusão proximal da circulação anterior tratada em até 6 horas, somar o tratamento endovascular ao cuidado usual faz com que, a cada 8 pacientes tratados, um a mais fique funcionalmente independente aos 90 dias."},"ninds":{"id":"ninds","apelido":"NINDS","nome_completo":"NINDS rt-PA Stroke Study","ano":1995,"revista":"N Engl J Med","referencia":"N Engl J Med 1995;333:1581-7","doi":"10.1056/NEJM199512143332401","pmid":"7477192","tema":"avc-isquemico","decisoes":["trombolise-janela"],"tipo_evidencia":"ecr","status":"rascunho","leitura":"resumo","acesso":"verificar","avisos":[],"busca":["ninds","rtpa","rt-pa","tpa","t-pa","alteplase","trombolise 3h","tres horas"],"antes":[],"depois":["ecass3","ist3","emberson","wakeup","extend"],"secoes":[{"titulo":"Frase de plantão","html":"<p>Foi o estudo que criou a trombólise no AVC isquêmico: alteplase IV iniciada em até 3 horas melhora o desfecho funcional aos 3 meses, ao preço de mais hemorragia intracraniana sintomática.<\/p>"},{"titulo":"PICO","html":"<ul><li><strong>P<\/strong> — AVC isquêmico com tratamento iniciado em até 3 horas do início dos sintomas; 624 pacientes em duas partes (291 na parte 1, 333 na parte 2)<\/li><li><strong>I<\/strong> — t-PA recombinante (alteplase) intravenoso<\/li><li><strong>C<\/strong> — placebo, duplo-cego<\/li><li><strong>O<\/strong> — parte 1: melhora de 4 pontos no NIHSS ou resolução do déficit em 24 h; parte 2: teste global de desfecho favorável aos 3 meses (Barthel, Rankin modificado, Glasgow Outcome Scale e NIHSS)<\/li><\/ul>"},{"titulo":"Resultados","html":"<div class=\"tabela\"><table><thead><tr><th>Desfecho<\/th><th>Intervenção<\/th><th>Controle<\/th><th>Efeito<\/th><th>Fonte<\/th><\/tr><\/thead><tbody><tr><td data-rotulo=\"Desfecho\">Parte 1: melhora neurológica em 24 h<\/td><td data-rotulo=\"Intervenção\">pendente<\/td><td data-rotulo=\"Controle\">pendente<\/td><td data-rotulo=\"Efeito\">sem diferença significativa<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><tr><td data-rotulo=\"Desfecho\">Parte 2: desfecho favorável global aos 3 meses<\/td><td data-rotulo=\"Intervenção\">pendente<\/td><td data-rotulo=\"Controle\">pendente<\/td><td data-rotulo=\"Efeito\">OR global 1,7 (IC 95% 1,2 a 2,6)<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><tr><td data-rotulo=\"Desfecho\">Incapacidade mínima ou nenhuma aos 3 meses<\/td><td data-rotulo=\"Intervenção\">pendente<\/td><td data-rotulo=\"Controle\">pendente<\/td><td data-rotulo=\"Efeito\">pelo menos 30% mais provável com t-PA (relativo)<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><tr><td data-rotulo=\"Desfecho\">Mortalidade aos 3 meses<\/td><td data-rotulo=\"Intervenção\">17%<\/td><td data-rotulo=\"Controle\">21%<\/td><td data-rotulo=\"Efeito\">P = 0,30 (sem diferença significativa)<\/td><td data-rotulo=\"Fonte\">resumo<\/td><\/tr><\/tbody><\/table><\/div>"},{"titulo":"Segurança","html":"<div class=\"tabela\"><table><thead><tr><th>Evento<\/th><th>Intervenção<\/th><th>Controle<\/th><th>Efeito<\/th><th>Fonte<\/th><\/tr><\/thead><tbody><tr><td data-rotulo=\"Evento\">Hemorragia intracraniana sintomática em 36 h<\/td><td data-rotulo=\"Intervenção\">6,4%<\/td><td data-rotulo=\"Controle\">0,6%<\/td><td data-rotulo=\"Efeito\">P &lt; 0,001; diferença absoluta 5,8 pontos percentuais; NNH 18<\/td><td data-rotulo=\"Fonte\">resumo; NNH calculado de 6,4% e 0,6%<\/td><\/tr><\/tbody><\/table><\/div><p>Sem NNT para o benefício por enquanto: o resumo não traz os percentuais absolutos de desfecho favorável por grupo. Entra na ingestão do PDF.<\/p>"},{"titulo":"Figura-chave","html":"<ul><li><strong>Qual<\/strong>: pendente (provável: gráfico de barras com a distribuição dos desfechos aos 3 meses nas quatro escalas, t-PA contra placebo)<\/li><li><strong>Página do PDF<\/strong>: pendente<\/li><li><strong>Recorte no acervo<\/strong>: pendente<\/li><li><strong>O que mostrar nela<\/strong>: o ganho aparece nas faixas de &quot;sem incapacidade&quot; e a mortalidade não piora, apesar do sangramento<\/li><\/ul>"},{"titulo":"Leitura crítica","html":"<ul><li>O benefício em 24 horas (parte 1) não apareceu; o que sustenta o estudo é o desfecho funcional aos 3 meses. Bom gancho para discutir escolha de desfecho.<\/li><li>Amostra pequena para o peso que o estudo tem: toda uma linha de cuidado foi construída sobre 624 pacientes.<\/li><li>A janela de 3 horas é a do protocolo, não um limite biológico: os estudos seguintes mostraram que o benefício cai com o tempo, não que acaba às 3 h.<\/li><li>O risco de sangramento é real e cerca de dez vezes maior que no placebo; a mortalidade não aumentou, o que é a essência da discussão risco-benefício com a família.<\/li><\/ul>"},{"titulo":"Perguntas para o interno","html":"<ol><li>Antes de ver o resultado: se a trombólise aumenta cerca de dez vezes o sangramento intracraniano, o que você espera que aconteça com a mortalidade?<\/li><li>A parte 1 foi negativa em 24 horas e a parte 2 positiva em 3 meses. O que isso ensina sobre quando medir o efeito de um tratamento?<\/li><li>Paciente com 2h50 de sintomas e tomografia ainda não feita: o que este estudo diz sobre a pressa?<\/li><\/ol>"},{"titulo":"Pendente do PDF","html":"<p>Valores abaixo são de memória e não valem como dado até serem conferidos.<\/p><ul><li class=\"pendente\">Percentual com Rankin 0–1 por grupo na parte 2 (memória: cerca de 39% contra 26%), para calcular o NNT<\/li><li class=\"pendente\">Dose e forma de infusão (memória: 0,9 mg/kg, máximo 90 mg, 10% em bolo)<\/li><li class=\"pendente\">Critérios de pressão arterial para inclusão e manejo após a infusão<\/li><li class=\"pendente\">Estratificação por tempo (memória: metade tratada em até 90 minutos)<\/li><li class=\"pendente\">NIHSS basal por grupo (há crítica clássica de desbalanço de gravidade)<\/li><li class=\"pendente\">Número e página da figura-chave<\/li><\/ul>"}],"frase":"Foi o estudo que criou a trombólise no AVC isquêmico: alteplase IV iniciada em até 3 horas melhora o desfecho funcional aos 3 meses, ao preço de mais hemorragia intracraniana sintomática."}}}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("dados").textContent);
+  var tela = document.getElementById("tela");
+  var campo = document.getElementById("q");
+  var OCULTAVEIS = ["Frase de plantão", "Resultados", "Segurança"];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function norm(s) {
+    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  }
+  function pref(chave, valor) {
+    try {
+      if (valor === undefined) return localStorage.getItem(chave);
+      localStorage.setItem(chave, valor);
+    } catch (e) { return null; }
+  }
+
+  // Índice de busca: um registro por estudo e um por decisão.
+  var indice = [], vistos = {}, decisaoDaFicha = {};
+  D.temas.forEach(function (t) {
+    t.decisoes.forEach(function (d) {
+      var nomes = [];
+      d.estudos.forEach(function (e) {
+        nomes.push(e.apelido);
+        if (e.ficha && !decisaoDaFicha[e.ficha]) decisaoDaFicha[e.ficha] = d;
+        if (vistos[e.pmid]) return;
+        vistos[e.pmid] = true;
+        var chaves = [norm(e.apelido)];
+        var f = e.ficha && D.fichas[e.ficha];
+        if (f) (f.busca || []).forEach(function (b) { chaves.push(norm(b)); });
+        indice.push({ tipo: "estudo", e: e, d: d, t: t, chaves: chaves, apelido: chaves[0] });
+      });
+      indice.push({ tipo: "decisao", d: d, t: t, palheiro: norm(d.pergunta + " " + d.conduta + " " + nomes.join(" ")) });
+    });
+  });
+
+  function distancia(a, b, limite) {
+    if (Math.abs(a.length - b.length) > limite) return limite + 1;
+    var ant = [], i, j;
+    for (j = 0; j <= b.length; j++) ant[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var atual = [i], menor = i;
+      for (j = 1; j <= b.length; j++) {
+        atual[j] = Math.min(ant[j] + 1, atual[j - 1] + 1, ant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (atual[j] < menor) menor = atual[j];
+      }
+      if (menor > limite) return limite + 1;
+      ant = atual;
+    }
+    return ant[b.length];
+  }
+  function notaEstudo(reg, tk) {
+    var melhor = 0, lim = tk.length >= 7 ? 2 : tk.length >= 4 ? 1 : 0;
+    reg.chaves.forEach(function (k, i) {
+      var n = 0;
+      if (k === tk) n = 100;
+      else if (k.indexOf(tk) === 0) n = 80;
+      else if (k.indexOf(tk) > 0) n = 60;
+      else if (lim && distancia(tk, k, lim) <= lim) n = 45;
+      else if (lim && k.length > tk.length && distancia(tk, k.slice(0, tk.length), lim) <= lim) n = 35;
+      if (n && i > 0) n -= 10;
+      if (n > melhor) melhor = n;
+    });
+    return melhor;
+  }
+  function buscar(texto) {
+    var tks = texto.split(/\s+/).map(norm).filter(Boolean);
+    if (!tks.length) return null;
+    var achados = [];
+    function notaToken(reg, tk) {
+      if (reg.tipo === "decisao") return reg.palheiro.indexOf(tk) >= 0 ? 20 : 0;
+      var n = notaEstudo(reg, tk);
+      if (!n && norm(reg.d.pergunta + " " + reg.e.papel).indexOf(tk) >= 0) n = 15;
+      return n;
+    }
+    indice.forEach(function (reg) {
+      var nota = 100;
+      for (var i = 0; i < tks.length; i++) {
+        var n = notaToken(reg, tks[i]);
+        if (!n) { nota = 0; break; }
+        if (n < nota) nota = n;
+      }
+      // "mr clen" também vale como uma palavra só ("mrclen")
+      if (tks.length > 1) nota = Math.max(nota, notaToken(reg, tks.join("")));
+      if (nota) achados.push({ reg: reg, nota: nota });
+    });
+    achados.sort(function (a, b) { return b.nota - a.nota || (a.reg.tipo === "estudo" ? -1 : 1); });
+    return achados.slice(0, 30).map(function (a) { return a.reg; });
+  }
+
+  function linkEstudo(e) {
+    if (e.ficha) return '<a class="estudo" href="#/f/' + esc(e.ficha) + '">' + esc(e.apelido) + "</a>";
+    return '<span class="estudo">' + esc(e.apelido) + "</span>";
+  }
+  function htmlDecisao(d) {
+    var itens = d.estudos.map(function (e) {
+      var extra = e.ficha ? "" : ' <a href="' + esc(e.doi_url) + '" rel="noopener">abrir o artigo</a>';
+      return '<li class="' + (e.ficha ? "tem" : "sem") + '"><span class="ano">' + e.ano + '</span><div class="item">' +
+        linkEstudo(e) + '<span class="papel">' + esc(e.papel) + "." + extra + "</span></div></li>";
+    }).join("");
+    return '<article class="decisao" id="d-' + esc(d.id) + '"><h2>' + esc(d.pergunta) + '</h2><p class="conduta">' +
+      esc(d.conduta) + '</p><ol class="linha">' + itens + "</ol></article>";
+  }
+  function telaInicio(ancora) {
+    document.title = "Estudos da emergência";
+    tela.innerHTML = D.temas.map(function (t) {
+      var nota = t.status === "validado" ? "" :
+        '<p class="nota">Rascunho. As condutas e o papel de cada estudo ainda não foram validados contra os artigos. ' +
+        "O ponto cheio marca os estudos que já têm ficha.</p>";
+      return '<section><h1 class="tema">' + esc(t.titulo) + "</h1>" + nota + t.decisoes.map(htmlDecisao).join("") + "</section>";
+    }).join("");
+    if (ancora) {
+      var alvo = document.getElementById("d-" + ancora);
+      if (alvo) alvo.scrollIntoView();
+    } else { window.scrollTo(0, 0); }
+  }
+  function telaBusca(regs) {
+    document.title = "Busca: " + campo.value;
+    if (!regs.length) {
+      tela.innerHTML = '<p class="vazio">Nenhum estudo ou decisão com esse nome. Tente o apelido (ninds), a droga (clopidogrel) ou o tema (basilar).</p>';
+      return;
+    }
+    tela.innerHTML = '<ul class="achados">' + regs.map(function (r) {
+      if (r.tipo === "decisao") {
+        return '<li><a href="#/d/' + esc(r.d.id) + '"><span class="nome">' + esc(r.d.pergunta) + '</span><span class="onde">Decisão em ' +
+          esc(r.t.titulo) + ", " + r.d.estudos.length + " estudos</span></a></li>";
+      }
+      var destino = r.e.ficha ? "#/f/" + esc(r.e.ficha) : "#/d/" + esc(r.d.id);
+      var situacao = r.e.ficha ? "" : " Ainda sem ficha.";
+      return '<li><a href="' + destino + '"><span class="nome">' + esc(r.e.apelido) + " (" + r.e.ano + ')</span><span class="onde">' +
+        esc(r.d.pergunta) + " " + esc(r.e.papel) + "." + situacao + "</span></a></li>";
+    }).join("") + "</ul>";
+  }
+  function telaFicha(id) {
+    var f = D.fichas[id];
+    if (!f) { telaInicio(); return; }
+    document.title = f.apelido + " (" + f.ano + ")";
+    var discussao = pref("discussao") === "1";
+    var d = decisaoDaFicha[id];
+    var selo = f.status === "validado"
+      ? '<p class="selo validado">Validado contra o artigo</p>'
+      : '<p class="selo rascunho">Rascunho: ' + (f.leitura === "integra" ? "aguarda a validação do Caio" : "números só do resumo, falta conferir no PDF") + "</p>";
+    var avisos = (f.avisos || []).length ? '<ul class="avisos">' + f.avisos.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : "";
+    var temOculto = false;
+    var secoes = f.secoes.map(function (s) {
+      var esconder = discussao && OCULTAVEIS.indexOf(s.titulo) >= 0;
+      if (esconder) temOculto = true;
+      var classe = "secao" + (s.titulo === "Frase de plantão" ? " frase" : "") + (esconder ? " oculto resultado" : "");
+      return '<section class="' + classe + '"><h2>' + esc(s.titulo) + "</h2>" + s.html + "</section>";
+    }).join("");
+    tela.innerHTML =
+      '<a class="voltar" href="#/' + (d ? "d/" + esc(d.id) : "") + '">Voltar para ' + (d ? "“" + esc(d.pergunta) + "”" : "as decisões") + "</a>" +
+      '<h1 class="apelido">' + esc(f.apelido) + ' <span class="ano">' + f.ano + "</span></h1>" +
+      '<p class="ref">' + esc(f.nome_completo || "") + ". " + esc(f.referencia || "") + '. <a href="https://doi.org/' + esc(f.doi) + '" rel="noopener">Abrir o artigo</a></p>' +
+      selo + avisos +
+      '<label class="modo"><input type="checkbox" id="modo"' + (discussao ? " checked" : "") + "><span>Modo discussão: esconder a frase de plantão e os resultados até eu revelar</span></label>" +
+      (temOculto ? '<button class="revelar" id="revelar" type="button">Revelar resultados</button>' : "") +
+      secoes;
+    document.getElementById("modo").addEventListener("change", function (ev) {
+      pref("discussao", ev.target.checked ? "1" : "0");
+      telaFicha(id);
+    });
+    var botao = document.getElementById("revelar");
+    if (botao) botao.addEventListener("click", function () {
+      Array.prototype.forEach.call(tela.querySelectorAll(".resultado"), function (el) { el.classList.remove("oculto"); });
+      botao.remove();
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function rota() {
+    var h = location.hash.replace(/^#\/?/, "");
+    var partes = h.split("/");
+    if (campo.value.trim() && partes[0] !== "f") {
+      var regs = buscar(campo.value);
+      if (regs) { telaBusca(regs); return; }
+    }
+    if (partes[0] === "f" && partes[1]) telaFicha(decodeURIComponent(partes[1]));
+    else if (partes[0] === "d" && partes[1]) telaInicio(decodeURIComponent(partes[1]));
+    else telaInicio();
+  }
+
+  campo.addEventListener("input", function () {
+    if (location.hash.indexOf("#/f/") === 0) history.replaceState(null, "", "#/");
+    rota();
+    window.scrollTo(0, 0);
+  });
+  campo.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") {
+      var primeiro = tela.querySelector(".achados a");
+      if (primeiro) { campo.value = ""; location.hash = primeiro.getAttribute("href"); campo.blur(); }
+    } else if (ev.key === "Escape") { campo.value = ""; rota(); }
+  });
+  tela.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest(".achados a");
+    if (a) campo.value = "";
+  });
+  window.addEventListener("hashchange", rota);
+
+  document.getElementById("rodape").textContent =
+    "Acervo pessoal para ensino no plantão. Não substitui a leitura dos artigos nem os protocolos do serviço. Gerado em " +
+    D.gerado_em.split("-").reverse().join("/") + ".";
+  rota();
+
+  if (location.protocol === "https:" && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
