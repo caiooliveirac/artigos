@@ -27,6 +27,10 @@ Foi o estudo que criou a trombólise no AVC isquêmico: alteplase IV iniciada em
 até 3 horas melhora o desfecho funcional aos 3 meses, ao preço de mais
 hemorragia intracraniana sintomática.
 
+## Resumo
+
+624 pacientes com AVC isquêmico tratados em até 3 horas, em duas partes (291 e 333), receberam t-PA intravenoso ou placebo, em duplo-cego. Na parte 1, a melhora neurológica em 24 horas não diferiu entre os grupos. Na parte 2, o desfecho favorável aos 3 meses, medido por quatro escalas em conjunto, foi mais provável com t-PA (OR global 1,7; IC 95% 1,2 a 2,6). A hemorragia intracraniana sintomática em 36 horas ocorreu em 6,4% com t-PA contra 0,6% com placebo (P < 0,001), e a mortalidade aos 3 meses não diferiu (17% contra 21%; P = 0,30).
+
 ## PICO
 
 - **P** — AVC isquêmico com tratamento iniciado em até 3 horas do início dos

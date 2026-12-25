@@ -32,18 +32,45 @@ a { color: var(--acento); text-underline-offset: 0.15em; }
 
 .topo { position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: 1px solid var(--fio); }
 .topo .coluna { padding-top: 0.6rem; padding-bottom: 0.7rem; }
-.marca { font: 600 1.05rem/1.2 var(--serifa); color: var(--tinta); text-decoration: none; display: inline-block; margin-bottom: 0.45rem; }
+.faixa { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.55rem; }
+.marca { font: 600 1.05rem/1.2 var(--serifa); color: var(--tinta); text-decoration: none; white-space: nowrap; }
+/* Celular: uma linha que rola de lado, com a ponta direita esmaecida para mostrar que há mais. Tela larga: quebra em linhas. */
+.temas {
+  display: flex; gap: 0.35rem 1.1rem; overflow-x: auto; padding: 0 2.2rem 2px 0; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
+}
+@media (min-width: 48rem) {
+  .temas { flex-wrap: wrap; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+}
+.temas::-webkit-scrollbar { display: none; }
+.temas a { color: var(--suave); text-decoration: none; white-space: nowrap; font-size: 0.97rem; padding-bottom: 1px; border-bottom: 2px solid transparent; }
+.temas a[aria-current="page"] { color: var(--tinta); font-weight: 600; border-bottom-color: var(--tinta); }
+.temas small { font-size: 0.82rem; font-weight: 400; }
 #q {
-  width: 100%; font: 1.1rem/1.3 var(--sem); padding: 0.65rem 0.8rem; color: var(--tinta);
+  flex: 1; min-width: 0; width: 100%; font: 1.05rem/1.3 var(--sem); padding: 0.5rem 0.75rem; color: var(--tinta);
   background: var(--papel); border: 1.5px solid var(--tinta); border-radius: 4px;
 }
 #q::placeholder { color: var(--suave); }
 
-main { padding-top: 1.25rem; padding-bottom: 3rem; }
-h1.tema { font: 600 1rem/1.3 var(--sem); color: var(--suave); margin: 0 0 0.4rem; }
+main.coluna { padding-top: 1.25rem; padding-bottom: 3rem; }
+h1.tema { font: 600 2.1rem/1.1 var(--serifa); margin: 0 0 0.7rem; letter-spacing: -0.01em; }
+.atalhos ul { list-style: none; margin: 0 0 1.5rem; padding: 0; columns: 2; column-gap: 1.5rem; }
+.atalhos li { break-inside: avoid; padding: 0.22rem 0; }
+.atalhos span { color: var(--suave); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) { .atalhos ul { columns: 3; } }
+.capa { border-top: 2px solid var(--tinta); padding: 0.9rem 0 1.4rem; }
+.capa h2 { font: 600 1.7rem/1.15 var(--serifa); margin: 0 0 0.2rem; }
+.capa h2 a { color: var(--tinta); text-decoration: none; }
+.capa .conta { color: var(--suave); margin: 0 0 0.7rem; font-size: 0.95rem; }
+.perguntas { margin: 0; padding-left: 1.5rem; }
+.perguntas li { margin-bottom: 0.35rem; padding-left: 0.2rem; }
+.perguntas li::marker { color: var(--suave); font-size: 0.9rem; }
+.indice { margin: 0 0 1.6rem; }
+.indice h2 { font: 700 0.98rem/1.3 var(--sem); margin: 0 0 0.45rem; }
 .nota { color: var(--rasc); background: var(--rasc-fundo); padding: 0.5rem 0.7rem; border-radius: 4px; font-size: 0.92rem; margin: 0 0 1.5rem; }
 
-.decisao { border-top: 2px solid var(--tinta); padding: 0.9rem 0 1.6rem; scroll-margin-top: 7rem; }
+.decisao { border-top: 2px solid var(--tinta); padding: 0.9rem 0 1.6rem; scroll-margin-top: 7.5rem; }
 .decisao h2 { font: 600 1.55rem/1.2 var(--serifa); margin: 0 0 0.5rem; letter-spacing: -0.005em; }
 .conduta { margin: 0 0 1rem; max-width: 40rem; }
 .linha { list-style: none; margin: 0; padding: 0; }
@@ -59,7 +86,11 @@ h1.tema { font: 600 1rem/1.3 var(--sem); color: var(--suave); margin: 0 0 0.4rem
 .estudo { font: 600 1.12rem/1.3 var(--serifa); color: var(--tinta); }
 a.estudo { color: var(--acento); }
 .papel { display: block; color: var(--suave); font-size: 0.94rem; }
-.papel a { font-size: 0.9rem; white-space: nowrap; }
+.mais { margin-top: 0.3rem; }
+.mais summary { cursor: pointer; color: var(--acento); font-size: 0.93rem; width: fit-content; padding: 0.1rem 0; }
+.mais[open] summary { margin-bottom: 0.35rem; }
+.mais .resumo p { margin: 0 0 0.5rem; max-width: 38rem; }
+.mais .fonte, .secao .fonte { color: var(--suave); font-size: 0.88rem; margin: 0 0 0.3rem; max-width: 38rem; }
 
 .achados { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
 .achados li { border-bottom: 1px solid var(--fio); }
@@ -113,9 +144,12 @@ td:first-child { font-weight: 600; }
 <body>
 <header class="topo">
   <div class="coluna">
-    <a class="marca" href="#/">Estudos da emergência</a>
-    <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-           placeholder="Apelido, droga ou tema" aria-label="Buscar estudo ou decisão">
+    <div class="faixa">
+      <a class="marca" href="#/">Estudos da emergência</a>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Buscar estudo" aria-label="Buscar estudo ou decisão">
+    </div>
+    <nav class="temas" id="nav" aria-label="Temas"></nav>
   </div>
 </header>
 <main class="coluna" id="tela" tabindex="-1"></main>
@@ -128,7 +162,8 @@ td:first-child { font-weight: 600; }
   var D = JSON.parse(document.getElementById("dados").textContent);
   var tela = document.getElementById("tela");
   var campo = document.getElementById("q");
-  var OCULTAVEIS = ["Frase de plantão", "Resultados", "Segurança"];
+  var nav = document.getElementById("nav");
+  var OCULTAVEIS = ["Frase de plantão", "Resumo", "Resultados", "Segurança"];
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -146,13 +181,15 @@ td:first-child { font-weight: 600; }
   }
 
   // Índice de busca: um registro por estudo e um por decisão.
-  var indice = [], vistos = {}, decisaoDaFicha = {};
+  var indice = [], vistos = {}, decisaoDaFicha = {}, temaDaDecisao = {}, temaPorId = {};
   D.temas.forEach(function (t) {
+    temaPorId[t.id] = t;
     t.decisoes.forEach(function (d) {
+      temaDaDecisao[d.id] = t;
       var nomes = [];
       d.estudos.forEach(function (e) {
         nomes.push(e.apelido);
-        if (e.ficha && !decisaoDaFicha[e.ficha]) decisaoDaFicha[e.ficha] = d;
+        if (!decisaoDaFicha[e.ficha]) decisaoDaFicha[e.ficha] = d;
         if (vistos[e.pmid]) return;
         vistos[e.pmid] = true;
         var chaves = [norm(e.apelido)];
@@ -218,72 +255,126 @@ td:first-child { font-weight: 600; }
     return achados.slice(0, 30).map(function (a) { return a.reg; });
   }
 
-  function linkEstudo(e) {
-    if (e.ficha) return '<a class="estudo" href="#/f/' + esc(e.ficha) + '">' + esc(e.apelido) + "</a>";
-    return '<span class="estudo">' + esc(e.apelido) + "</span>";
+  function fonteResumo(f, comLink) {
+    var errata = (f.avisos || []).length ? " Há errata publicada, ainda não conferida." : "";
+    var origem = f.leitura === "integra" ? "Escrito a partir do artigo completo." :
+      f.leitura === "pendente" ? "O PubMed não traz resumo deste artigo; o parágrafo depende do PDF." :
+      "Escrito a partir do resumo do artigo no PubMed; falta conferir no PDF.";
+    return '<p class="fonte">' + origem + errata +
+      (comLink ? ' <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a>' : "") + "</p>";
   }
   function htmlDecisao(d) {
     var itens = d.estudos.map(function (e) {
-      var extra = e.ficha ? "" : ' <a href="' + esc(e.doi_url) + '" rel="noopener">abrir o artigo</a>';
-      return '<li class="' + (e.ficha ? "tem" : "sem") + '"><span class="ano">' + e.ano + '</span><div class="item">' +
-        linkEstudo(e) + '<span class="papel">' + esc(e.papel) + "." + extra + "</span></div></li>";
+      var f = D.fichas[e.ficha];
+      return '<li class="' + (f.completa ? "tem" : "sem") + '"><span class="ano">' + e.ano + '</span><div class="item">' +
+        '<a class="estudo" href="#/f/' + esc(e.ficha) + '">' + esc(e.apelido) + "</a>" +
+        '<span class="papel">' + esc(e.papel) + ".</span>" +
+        '<details class="mais"><summary>Como o estudo chegou a isso</summary><div class="resumo">' + f.resumo + "</div>" +
+        fonteResumo(f, true) + "</details></div></li>";
     }).join("");
     return '<article class="decisao" id="d-' + esc(d.id) + '"><h2>' + esc(d.pergunta) + '</h2><p class="conduta">' +
       esc(d.conduta) + '</p><ol class="linha">' + itens + "</ol></article>";
   }
-  function telaInicio(ancora) {
-    document.title = "Estudos da emergência";
-    tela.innerHTML = D.temas.map(function (t) {
-      var nota = t.status === "validado" ? "" :
-        '<p class="nota">Rascunho. As condutas e o papel de cada estudo ainda não foram validados contra os artigos. ' +
-        "O ponto cheio marca os estudos que já têm ficha.</p>";
-      return '<section><h1 class="tema">' + esc(t.titulo) + "</h1>" + nota + t.decisoes.map(htmlDecisao).join("") + "</section>";
+  function contagem(t) {
+    var n = 0;
+    t.decisoes.forEach(function (d) { n += d.estudos.length; });
+    return t.decisoes.length + " decisões, " + n + " estudos";
+  }
+  function marcaNav(ativo) {
+    var links = [{ id: "", titulo: "Início", href: "#/" }].concat(D.temas.map(function (t) {
+      return { id: t.id, titulo: t.curto || t.titulo, href: "#/t/" + t.id, preparo: t.status === "planejado" };
+    }));
+    nav.innerHTML = links.map(function (l) {
+      return '<a href="' + esc(l.href) + '"' + (l.id === ativo ? ' aria-current="page"' : "") + ">" + esc(l.titulo) +
+        (l.preparo ? " <small>(em preparo)</small>" : "") + "</a>";
     }).join("");
-    if (ancora) {
-      var alvo = document.getElementById("d-" + ancora);
-      if (alvo) alvo.scrollIntoView();
-    } else { window.scrollTo(0, 0); }
+    var atual = nav.querySelector('[aria-current="page"]');
+    if (atual) nav.scrollLeft = Math.max(0, atual.offsetLeft - nav.offsetLeft - (nav.clientWidth - atual.offsetWidth) / 2);
+  }
+  function htmlPlanejado(t) {
+    return '<p class="conta">Em preparo. Decisões previstas:</p><ul class="perguntas">' +
+      t.planejadas.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  }
+  function telaInicio() {
+    document.title = "Estudos da emergência";
+    marcaNav("");
+    var atalhos = '<nav class="atalhos" aria-label="Todos os temas"><ul>' + D.temas.map(function (t) {
+      var n = 0;
+      t.decisoes.forEach(function (d) { n += d.estudos.length; });
+      return '<li><a href="#/t/' + esc(t.id) + '">' + esc(t.titulo) + "</a> <span>" + (t.status === "planejado" ? "em preparo" : n) + "</span></li>";
+    }).join("") + "</ul></nav>";
+    tela.innerHTML = atalhos + D.temas.map(function (t) {
+      var corpo = t.status === "planejado" ? htmlPlanejado(t) :
+        '<p class="conta">' + contagem(t) + '</p><ol class="perguntas">' + t.decisoes.map(function (d) {
+          return '<li><a href="#/t/' + esc(t.id) + "/" + esc(d.id) + '">' + esc(d.pergunta) + "</a></li>";
+        }).join("") + "</ol>";
+      return '<section class="capa"><h2><a href="#/t/' + esc(t.id) + '">' + esc(t.titulo) + "</a></h2>" + corpo + "</section>";
+    }).join("");
+    window.scrollTo(0, 0);
+  }
+  function telaTema(id, ancora) {
+    var t = temaPorId[id];
+    if (!t) { telaInicio(); return; }
+    document.title = t.titulo;
+    marcaNav(t.id);
+    if (t.status === "planejado") {
+      tela.innerHTML = '<h1 class="tema">' + esc(t.titulo) + "</h1>" + htmlPlanejado(t);
+      window.scrollTo(0, 0);
+      return;
+    }
+    var nota = t.status === "validado" ? "" :
+      '<p class="nota">Rascunho. As condutas e o papel de cada estudo ainda não foram validados contra os artigos. ' +
+      "O ponto cheio marca os estudos com ficha completa; os outros têm só o resumo.</p>";
+    var sumario = '<nav class="indice" aria-label="Decisões deste tema"><h2>Decisões</h2><ol class="perguntas">' +
+      t.decisoes.map(function (d) {
+        return '<li><a href="#/t/' + esc(t.id) + "/" + esc(d.id) + '">' + esc(d.pergunta) + "</a></li>";
+      }).join("") + "</ol></nav>";
+    tela.innerHTML = '<h1 class="tema">' + esc(t.titulo) + "</h1>" + nota + sumario + t.decisoes.map(htmlDecisao).join("");
+    var alvo = ancora && document.getElementById("d-" + ancora);
+    if (alvo) alvo.scrollIntoView(); else window.scrollTo(0, 0);
   }
   function telaBusca(regs) {
     document.title = "Busca: " + campo.value;
+    marcaNav(null);
     if (!regs.length) {
       tela.innerHTML = '<p class="vazio">Nenhum estudo ou decisão com esse nome. Tente o apelido (ninds), a droga (clopidogrel) ou o tema (basilar).</p>';
       return;
     }
     tela.innerHTML = '<ul class="achados">' + regs.map(function (r) {
       if (r.tipo === "decisao") {
-        return '<li><a href="#/d/' + esc(r.d.id) + '"><span class="nome">' + esc(r.d.pergunta) + '</span><span class="onde">Decisão em ' +
+        return '<li><a href="#/t/' + esc(r.t.id) + "/" + esc(r.d.id) + '"><span class="nome">' + esc(r.d.pergunta) + '</span><span class="onde">Decisão em ' +
           esc(r.t.titulo) + ", " + r.d.estudos.length + " estudos</span></a></li>";
       }
-      var destino = r.e.ficha ? "#/f/" + esc(r.e.ficha) : "#/d/" + esc(r.d.id);
-      var situacao = r.e.ficha ? "" : " Ainda sem ficha.";
-      return '<li><a href="' + destino + '"><span class="nome">' + esc(r.e.apelido) + " (" + r.e.ano + ')</span><span class="onde">' +
-        esc(r.d.pergunta) + " " + esc(r.e.papel) + "." + situacao + "</span></a></li>";
+      return '<li><a href="#/f/' + esc(r.e.ficha) + '"><span class="nome">' + esc(r.e.apelido) + " (" + r.e.ano + ')</span><span class="onde">' +
+        esc(r.d.pergunta) + " " + esc(r.e.papel) + ".</span></a></li>";
     }).join("") + "</ul>";
   }
   function telaFicha(id) {
     var f = D.fichas[id];
     if (!f) { telaInicio(); return; }
     document.title = f.apelido + " (" + f.ano + ")";
+    marcaNav(f.tema);
     var discussao = pref("discussao") === "1";
     var d = decisaoDaFicha[id];
     var selo = f.status === "validado"
       ? '<p class="selo validado">Validado contra o artigo</p>'
-      : '<p class="selo rascunho">Rascunho: ' + (f.leitura === "integra" ? "aguarda a validação do Caio" : "números só do resumo, falta conferir no PDF") + "</p>";
+      : '<p class="selo rascunho">' + (!f.completa ? "Só o resumo por enquanto: a ficha completa ainda não foi escrita" :
+          "Rascunho: " + (f.leitura === "integra" ? "aguarda a validação do Caio" : f.leitura === "pendente" ? "sem resumo no PubMed, depende do PDF" : "números só do resumo, falta conferir no PDF")) + "</p>";
     var avisos = (f.avisos || []).length ? '<ul class="avisos">' + f.avisos.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : "";
     var temOculto = false;
     var secoes = f.secoes.map(function (s) {
       var esconder = discussao && OCULTAVEIS.indexOf(s.titulo) >= 0;
       if (esconder) temOculto = true;
       var classe = "secao" + (s.titulo === "Frase de plantão" ? " frase" : "") + (esconder ? " oculto resultado" : "");
-      return '<section class="' + classe + '"><h2>' + esc(s.titulo) + "</h2>" + s.html + "</section>";
+      return '<section class="' + classe + '"><h2>' + esc(s.titulo) + "</h2>" + s.html +
+        (s.titulo === "Resumo" ? fonteResumo(f, false) : "") + "</section>";
     }).join("");
     tela.innerHTML =
-      '<a class="voltar" href="#/' + (d ? "d/" + esc(d.id) : "") + '">Voltar para ' + (d ? "“" + esc(d.pergunta) + "”" : "as decisões") + "</a>" +
+      '<a class="voltar" href="#/' + (d ? "t/" + esc(f.tema) + "/" + esc(d.id) : "") + '">Voltar para ' + (d ? "“" + esc(d.pergunta) + "”" : "o início") + "</a>" +
       '<h1 class="apelido">' + esc(f.apelido) + ' <span class="ano">' + f.ano + "</span></h1>" +
-      '<p class="ref">' + esc(f.nome_completo || "") + ". " + esc(f.referencia || "") + '. <a href="https://doi.org/' + esc(f.doi) + '" rel="noopener">Abrir o artigo</a></p>' +
+      '<p class="ref">' + esc(f.nome_completo || f.titulo_artigo || "") + ". " + esc(f.referencia || "") + '. <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a></p>' +
       selo + avisos +
-      '<label class="modo"><input type="checkbox" id="modo"' + (discussao ? " checked" : "") + "><span>Modo discussão: esconder a frase de plantão e os resultados até eu revelar</span></label>" +
+      '<label class="modo"><input type="checkbox" id="modo"' + (discussao ? " checked" : "") + "><span>Modo discussão: esconder o resumo e os resultados até eu revelar</span></label>" +
       (temOculto ? '<button class="revelar" id="revelar" type="button">Revelar resultados</button>' : "") +
       secoes;
     document.getElementById("modo").addEventListener("change", function (ev) {
@@ -306,7 +397,8 @@ td:first-child { font-weight: 600; }
       if (regs) { telaBusca(regs); return; }
     }
     if (partes[0] === "f" && partes[1]) telaFicha(decodeURIComponent(partes[1]));
-    else if (partes[0] === "d" && partes[1]) telaInicio(decodeURIComponent(partes[1]));
+    else if (partes[0] === "t" && partes[1]) telaTema(decodeURIComponent(partes[1]), partes[2] && decodeURIComponent(partes[2]));
+    else if (partes[0] === "d" && partes[1] && temaDaDecisao[partes[1]]) telaTema(temaDaDecisao[partes[1]].id, partes[1]);
     else telaInicio();
   }
 
@@ -324,6 +416,13 @@ td:first-child { font-weight: 600; }
   tela.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest(".achados a");
     if (a) campo.value = "";
+  });
+  // Clicar na marca ou numa aba de tema sai da busca, mesmo que o endereço não mude.
+  document.querySelector(".topo").addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a");
+    if (!a || !campo.value) return;
+    campo.value = "";
+    setTimeout(rota, 0);
   });
   window.addEventListener("hashchange", rota);
 
