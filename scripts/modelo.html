@@ -32,21 +32,33 @@ a { color: var(--acento); text-underline-offset: 0.15em; }
 
 .topo { position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: 1px solid var(--fio); }
 .topo .coluna { padding-top: 0.6rem; padding-bottom: 0.7rem; }
-.faixa { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 0.5rem; }
+.faixa { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.55rem; }
 .marca { font: 600 1.05rem/1.2 var(--serifa); color: var(--tinta); text-decoration: none; white-space: nowrap; }
-.temas { display: flex; gap: 1.1rem; overflow-x: auto; flex: 1; min-width: 0; padding-bottom: 2px; scrollbar-width: none; }
+/* Celular: uma linha que rola de lado, com a ponta direita esmaecida para mostrar que há mais. Tela larga: quebra em linhas. */
+.temas {
+  display: flex; gap: 0.35rem 1.1rem; overflow-x: auto; padding: 0 2.2rem 2px 0; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
+}
+@media (min-width: 48rem) {
+  .temas { flex-wrap: wrap; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+}
 .temas::-webkit-scrollbar { display: none; }
 .temas a { color: var(--suave); text-decoration: none; white-space: nowrap; font-size: 0.97rem; padding-bottom: 1px; border-bottom: 2px solid transparent; }
 .temas a[aria-current="page"] { color: var(--tinta); font-weight: 600; border-bottom-color: var(--tinta); }
 .temas small { font-size: 0.82rem; font-weight: 400; }
 #q {
-  width: 100%; font: 1.1rem/1.3 var(--sem); padding: 0.65rem 0.8rem; color: var(--tinta);
+  flex: 1; min-width: 0; width: 100%; font: 1.05rem/1.3 var(--sem); padding: 0.5rem 0.75rem; color: var(--tinta);
   background: var(--papel); border: 1.5px solid var(--tinta); border-radius: 4px;
 }
 #q::placeholder { color: var(--suave); }
 
 main.coluna { padding-top: 1.25rem; padding-bottom: 3rem; }
 h1.tema { font: 600 2.1rem/1.1 var(--serifa); margin: 0 0 0.7rem; letter-spacing: -0.01em; }
+.atalhos ul { list-style: none; margin: 0 0 1.5rem; padding: 0; columns: 2; column-gap: 1.5rem; }
+.atalhos li { break-inside: avoid; padding: 0.22rem 0; }
+.atalhos span { color: var(--suave); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) { .atalhos ul { columns: 3; } }
 .capa { border-top: 2px solid var(--tinta); padding: 0.9rem 0 1.4rem; }
 .capa h2 { font: 600 1.7rem/1.15 var(--serifa); margin: 0 0 0.2rem; }
 .capa h2 a { color: var(--tinta); text-decoration: none; }
@@ -134,10 +146,10 @@ td:first-child { font-weight: 600; }
   <div class="coluna">
     <div class="faixa">
       <a class="marca" href="#/">Estudos da emergência</a>
-      <nav class="temas" id="nav" aria-label="Temas"></nav>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Buscar estudo" aria-label="Buscar estudo ou decisão">
     </div>
-    <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-           placeholder="Apelido, droga ou tema" aria-label="Buscar estudo ou decisão">
+    <nav class="temas" id="nav" aria-label="Temas"></nav>
   </div>
 </header>
 <main class="coluna" id="tela" tabindex="-1"></main>
@@ -245,7 +257,9 @@ td:first-child { font-weight: 600; }
 
   function fonteResumo(f, comLink) {
     var errata = (f.avisos || []).length ? " Há errata publicada, ainda não conferida." : "";
-    var origem = f.leitura === "integra" ? "Escrito a partir do artigo completo." : "Escrito a partir do resumo do artigo no PubMed; falta conferir no PDF.";
+    var origem = f.leitura === "integra" ? "Escrito a partir do artigo completo." :
+      f.leitura === "pendente" ? "O PubMed não traz resumo deste artigo; o parágrafo depende do PDF." :
+      "Escrito a partir do resumo do artigo no PubMed; falta conferir no PDF.";
     return '<p class="fonte">' + origem + errata +
       (comLink ? ' <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a>' : "") + "</p>";
   }
@@ -275,7 +289,7 @@ td:first-child { font-weight: 600; }
         (l.preparo ? " <small>(em preparo)</small>" : "") + "</a>";
     }).join("");
     var atual = nav.querySelector('[aria-current="page"]');
-    if (atual && atual.scrollIntoView) atual.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (atual) nav.scrollLeft = Math.max(0, atual.offsetLeft - nav.offsetLeft - (nav.clientWidth - atual.offsetWidth) / 2);
   }
   function htmlPlanejado(t) {
     return '<p class="conta">Em preparo. Decisões previstas:</p><ul class="perguntas">' +
@@ -284,7 +298,12 @@ td:first-child { font-weight: 600; }
   function telaInicio() {
     document.title = "Estudos da emergência";
     marcaNav("");
-    tela.innerHTML = D.temas.map(function (t) {
+    var atalhos = '<nav class="atalhos" aria-label="Todos os temas"><ul>' + D.temas.map(function (t) {
+      var n = 0;
+      t.decisoes.forEach(function (d) { n += d.estudos.length; });
+      return '<li><a href="#/t/' + esc(t.id) + '">' + esc(t.titulo) + "</a> <span>" + (t.status === "planejado" ? "em preparo" : n) + "</span></li>";
+    }).join("") + "</ul></nav>";
+    tela.innerHTML = atalhos + D.temas.map(function (t) {
       var corpo = t.status === "planejado" ? htmlPlanejado(t) :
         '<p class="conta">' + contagem(t) + '</p><ol class="perguntas">' + t.decisoes.map(function (d) {
           return '<li><a href="#/t/' + esc(t.id) + "/" + esc(d.id) + '">' + esc(d.pergunta) + "</a></li>";
@@ -340,7 +359,7 @@ td:first-child { font-weight: 600; }
     var selo = f.status === "validado"
       ? '<p class="selo validado">Validado contra o artigo</p>'
       : '<p class="selo rascunho">' + (!f.completa ? "Só o resumo por enquanto: a ficha completa ainda não foi escrita" :
-          "Rascunho: " + (f.leitura === "integra" ? "aguarda a validação do Caio" : "números só do resumo, falta conferir no PDF")) + "</p>";
+          "Rascunho: " + (f.leitura === "integra" ? "aguarda a validação do Caio" : f.leitura === "pendente" ? "sem resumo no PubMed, depende do PDF" : "números só do resumo, falta conferir no PDF")) + "</p>";
     var avisos = (f.avisos || []).length ? '<ul class="avisos">' + f.avisos.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : "";
     var temOculto = false;
     var secoes = f.secoes.map(function (s) {

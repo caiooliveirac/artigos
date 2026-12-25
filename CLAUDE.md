@@ -39,9 +39,12 @@ com o efeito e o p, segurança). No site ele abre sob o nome do estudo. Uma fich
 só com o Resumo é uma ficha "só-resumo"; quando ganha PICO, Resultados e as
 demais seções do modelo, vira ficha completa.
 
+Quando o PubMed não traz resumo do artigo (caso do Rumack-Matthew), a ficha entra
+com `leitura: pendente` e o Resumo diz isso, sem número algum, até chegar o PDF.
+
 Um tema ainda sem estudos entra com `status: planejado` e uma lista simples das
 decisões previstas; aparece na barra de temas como "em preparo". O campo `ordem`
-define a posição do tema na barra.
+define a posição do tema na barra, e `curto` é o nome que aparece nela.
 
 O build lê os arquivos por formato. Em `temas/<tema>.md`, cada decisão é um
 `## N. Pergunta`, seguido do id entre crases, de uma linha `**Conduta (...):**`
@@ -123,7 +126,12 @@ O site é uma página única (`site/index.html`) com todos os dados embutidos.
       (NINDS, MR CLEAN, CHANCE), tudo em rascunho; **falta a validação do Caio**
 - [x] Fase 3 — site no ar: barra de temas, início com as decisões, busca por
       apelido, resumo que abre sob cada estudo, fichas, modo discussão, abre sem rede
-- [ ] Fase 4 — escala por tema (trauma, sepse, PCR, SCA, TEP, via aérea...)
+- [ ] Fase 4 — escala por tema. No ar em rascunho, só com resumo: TEP, sepse,
+      edema agudo de pulmão, IAM, dissecção aórtica, hemorragia digestiva,
+      cetoacidose diabética, status epilepticus e intoxicações (102 estudos).
+      Trauma está em preparo. Faltam PCR, via aérea e o que o Caio pedir.
+      As listas desses temas foram propostas pelo agente e ainda não passaram
+      pelo corte do Caio (checkpoint 1).
 
 Fora de escopo por enquanto: chat com o PDF dentro do app, login, banco de dados.
 
