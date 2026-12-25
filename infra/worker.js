@@ -20,8 +20,9 @@ const SEGURANCA = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "Content-Security-Policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; " +
-    "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; " +
+    "style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; " +
+    "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
 
 const FRESCO_S = 120; // tempo em que a borda reaproveita a cópia sem consultar o GitHub
