@@ -398,6 +398,13 @@ td:first-child { font-weight: 600; }
     var a = ev.target.closest && ev.target.closest(".achados a");
     if (a) campo.value = "";
   });
+  // Clicar na marca ou numa aba de tema sai da busca, mesmo que o endereço não mude.
+  document.querySelector(".topo").addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a");
+    if (!a || !campo.value) return;
+    campo.value = "";
+    setTimeout(rota, 0);
+  });
   window.addEventListener("hashchange", rota);
 
   document.getElementById("rodape").textContent =
