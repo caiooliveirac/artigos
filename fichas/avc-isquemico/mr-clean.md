@@ -29,6 +29,10 @@ anterior tratada em até 6 horas, somar o tratamento endovascular ao cuidado
 usual faz com que, a cada 8 pacientes tratados, um a mais fique funcionalmente
 independente aos 90 dias.
 
+## Resumo
+
+500 pacientes em 16 centros da Holanda, com oclusão proximal da circulação anterior confirmada por imagem de vasos e tratável em até 6 horas, foram randomizados para tratamento intra-arterial mais cuidado usual (233) ou cuidado usual (267). 89,0% já tinham recebido alteplase, e 81,5% do grupo intervenção usaram stent retriever. O Rankin aos 90 dias deslocou-se a favor da intervenção (OR comum ajustado 1,67; IC 95% 1,21 a 2,30), e a independência funcional (Rankin 0–2) foi de 32,6% contra 19,1% (diferença de 13,5 pontos percentuais; IC 95% 5,9 a 21,2). Mortalidade e hemorragia intracerebral sintomática não diferiram de forma significativa.
+
 ## PICO
 
 - **P** — AVC isquêmico com oclusão arterial proximal da circulação anterior
