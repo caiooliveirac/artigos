@@ -4,6 +4,7 @@ titulo: Hemorragia digestiva
 curto: HDA
 status: rascunho
 ordem: 7
+matiz: 85
 ---
 
 # Hemorragia digestiva

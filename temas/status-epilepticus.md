@@ -4,6 +4,7 @@ titulo: Status epilepticus
 curto: Status
 status: rascunho
 ordem: 9
+matiz: 335
 ---
 
 # Status epilepticus

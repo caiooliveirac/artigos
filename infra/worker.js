@@ -21,7 +21,7 @@ const SEGURANCA = {
   "Referrer-Policy": "no-referrer",
   "Content-Security-Policy":
     "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; " +
-    "style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; " +
+    "style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://cloudflareinsights.com; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
 

@@ -4,6 +4,7 @@ titulo: Cetoacidose diabética
 curto: CAD
 status: rascunho
 ordem: 8
+matiz: 175
 ---
 
 # Cetoacidose diabética

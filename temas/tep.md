@@ -4,6 +4,7 @@ titulo: Tromboembolismo pulmonar
 curto: TEP
 status: rascunho
 ordem: 2
+matiz: 240
 ---
 
 # Tromboembolismo pulmonar

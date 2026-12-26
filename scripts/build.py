@@ -5,6 +5,7 @@ Uso:  python3 scripts/build.py
 Saída: site/index.html (página única, com os dados embutidos) e site/sw.js.
 Só biblioteca padrão do Python, de propósito: qualquer agente consegue rodar.
 """
+import base64
 import datetime
 import html
 import json
@@ -170,6 +171,11 @@ def ler_temas(fichas):
         tema = {"id": meta["id"], "titulo": meta["titulo"], "curto": meta.get("curto", meta["titulo"]),
                 "status": meta.get("status", "rascunho"),
                 "ordem": meta.get("ordem", 99), "decisoes": [], "planejadas": []}
+        # matiz: cor do tema no site, em graus do círculo de cores (0 a 359); sem ele, o site escolhe um
+        if "matiz" in meta:
+            if not isinstance(meta["matiz"], int) or not 0 <= meta["matiz"] < 360:
+                sys.exit(f"{caminho}: matiz tem de ser um inteiro de 0 a 359")
+            tema["matiz"] = meta["matiz"]
         decisao = None
         for linha in corpo.splitlines():
             if decisao is None and linha.startswith("- "):
@@ -221,6 +227,23 @@ def ler_temas(fichas):
     return temas
 
 
+# Fontes embutidas na página (licença OFL, arquivos em scripts/fontes/): assim o site
+# continua sendo um arquivo só e abre sem rede com a tipografia certa.
+FONTES = [
+    ("Bricolage Grotesque Variable", "bricolage-grotesque.woff2", "font-weight: 200 800; font-stretch: 75% 100%;"),
+    ("Instrument Sans Variable", "instrument-sans.woff2", "font-weight: 400 700;"),
+]
+
+
+def css_fontes():
+    regras = []
+    for familia, arquivo, eixos in FONTES:
+        dados = base64.b64encode((RAIZ / "scripts" / "fontes" / arquivo).read_bytes()).decode("ascii")
+        regras.append(f'@font-face {{ font-family: "{familia}"; font-style: normal; font-display: swap; {eixos} '
+                      f'src: url(data:font/woff2;base64,{dados}) format("woff2"); }}')
+    return "\n".join(regras)
+
+
 def main():
     fichas = ler_fichas()
     temas = ler_temas(fichas)
@@ -231,10 +254,12 @@ def main():
     }
     embutido = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     modelo = (RAIZ / "scripts" / "modelo.html").read_text(encoding="utf-8")
-    if modelo.count("/*__DADOS__*/") != 1:
-        sys.exit("scripts/modelo.html: esperava exatamente um marcador /*__DADOS__*/")
+    for marcador in ("/*__DADOS__*/", "/*__FONTES__*/"):
+        if modelo.count(marcador) != 1:
+            sys.exit(f"scripts/modelo.html: esperava exatamente um marcador {marcador}")
     SAIDA.mkdir(exist_ok=True)
-    (SAIDA / "index.html").write_text(modelo.replace("/*__DADOS__*/", embutido), encoding="utf-8")
+    pagina = modelo.replace("/*__FONTES__*/", css_fontes()).replace("/*__DADOS__*/", embutido)
+    (SAIDA / "index.html").write_text(pagina, encoding="utf-8")
     (SAIDA / "sw.js").write_text((RAIZ / "scripts" / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
     n_estudos = len({e["pmid"] for t in temas for d in t["decisoes"] for e in d["estudos"]})
     n_dec = sum(len(t["decisoes"]) for t in temas)

@@ -4,6 +4,7 @@ titulo: Dissecção aórtica
 curto: Dissecção
 status: rascunho
 ordem: 6
+matiz: 270
 ---
 
 # Dissecção aórtica

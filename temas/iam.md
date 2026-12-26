@@ -4,6 +4,7 @@ titulo: Infarto agudo do miocárdio
 curto: IAM
 status: rascunho
 ordem: 5
+matiz: 25
 ---
 
 # Infarto agudo do miocárdio

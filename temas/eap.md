@@ -4,6 +4,7 @@ titulo: Edema agudo de pulmão
 curto: EAP
 status: rascunho
 ordem: 4
+matiz: 205
 ---
 
 # Edema agudo de pulmão

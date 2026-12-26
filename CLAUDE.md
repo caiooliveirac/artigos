@@ -27,6 +27,7 @@ fichas/_modelo.md             modelo de ficha (copiar, nunca editar no lugar)
 fichas/<tema>/<id>.md         uma ficha por estudo (todo estudo do tema tem a sua)
 scripts/build.py              gera o site a partir de temas/ e fichas/
 scripts/modelo.html           página (HTML, CSS e JS) onde o build embute os dados
+scripts/fontes/               as duas fontes do site (licença OFL), embutidas pelo build
 scripts/sw.js                 guarda a página para abrir sem rede
 site/                         saída do build — NUNCA editar à mão
 infra/worker.js               Worker do Cloudflare que serve o site
@@ -44,7 +45,8 @@ com `leitura: pendente` e o Resumo diz isso, sem número algum, até chegar o PD
 
 Um tema ainda sem estudos entra com `status: planejado` e uma lista simples das
 decisões previstas; aparece na barra de temas como "em preparo". O campo `ordem`
-define a posição do tema na barra, e `curto` é o nome que aparece nela.
+define a posição do tema na barra, `curto` é o nome que aparece nela e `matiz`
+(0 a 359, graus do círculo de cores) é a cor do tema no site.
 
 O build lê os arquivos por formato. Em `temas/<tema>.md`, cada decisão é um
 `## N. Pergunta`, seguido do id entre crases, de uma linha `**Conduta (...):**`
@@ -118,6 +120,26 @@ O site é uma página única (`site/index.html`) com todos os dados embutidos.
   estiver sem campo obrigatório ou se o tema apontar para ficha inexistente.
 - O site sai com `noindex` (não aparece em buscadores). Não tem login.
 - Todo conteúdo com `status: rascunho` aparece marcado como rascunho no site.
+
+## Aparência
+
+Regras do desenho, para qualquer mudança visual continuar parecendo o mesmo site:
+
+- **Cor por tema.** Cada tema tem um `matiz`; todas as cores saem dele em oklch,
+  com a luminosidade fixa, então o contraste é igual em qualquer tema. Não
+  escolher cores soltas em hexadecimal: usar as variáveis `--acento`, `--forte`
+  e `--tinge`. Claro e escuro seguem o sistema.
+- **Duas fontes.** Bricolage Grotesque (estreita e pesada) só para nomes de
+  estudo e títulos; Instrument Sans para todo o resto. Ficam em `scripts/fontes/`
+  e o build embute as duas na página, que continua sendo um arquivo só.
+- **A faixa dos anos** (cada ponto é um estudo, empilhado no ano de publicação)
+  é o elemento de identidade. Ela é dado, não enfeite: sai de `temas/`.
+- **Efeitos só onde mostram o que mudou**: o nome do estudo viaja da linha do
+  tempo até o título da ficha, o trilho se enche com a rolagem, o resumo abre com
+  altura animada. Todos somem com "reduzir movimento" ligado e todos têm
+  comportamento seco nos navegadores que não os suportam.
+- O cabeçalho de segurança do Worker precisa de `font-src data:` para as fontes
+  embutidas carregarem; sem isso o site cai nas fontes do sistema.
 
 ## Fases do projeto
 
