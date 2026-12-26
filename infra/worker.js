@@ -13,6 +13,10 @@ const ARQUIVOS = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/index.html": ["index.html", "text/html; charset=utf-8"],
   "/sw.js": ["sw.js", "text/javascript; charset=utf-8"],
+  "/app.webmanifest": ["app.webmanifest", "application/manifest+json; charset=utf-8"],
+  "/icone-180.png": ["icone-180.png", "image/png"],
+  "/icone-192.png": ["icone-192.png", "image/png"],
+  "/icone-512.png": ["icone-512.png", "image/png"],
 };
 
 const SEGURANCA = {

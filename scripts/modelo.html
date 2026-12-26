@@ -2,10 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F9FAFC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1119" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="cor-tema" content="#F9FAFC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudos">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<script>try{var e=localStorage.getItem("esquema");if(e==="claro"||e==="escuro")document.documentElement.setAttribute("data-esquema",e)}catch(_){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a26'/%3E%3Ccircle cx='8' cy='23' r='3.4' fill='%239b6bdf'/%3E%3Ccircle cx='16' cy='23' r='3.4' fill='%232f9be0'/%3E%3Ccircle cx='16' cy='15' r='3.4' fill='%23e06a4f'/%3E%3Ccircle cx='24' cy='23' r='3.4' fill='%232fae7a'/%3E%3Ccircle cx='24' cy='15' r='3.4' fill='%23d98a1f'/%3E%3Ccircle cx='24' cy='7' r='3.4' fill='%23d564b3'/%3E%3C/svg%3E">
 <title>Estudos da emergência</title>
 <style>
@@ -29,8 +34,9 @@
   --texto: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --topo-h: 6.4rem;
 }
+/* Escuro: pelo sistema, a menos que o botão de aparência tenha escolhido claro; ou escolhido no botão. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-esquema="claro"]) {
     --fundo: oklch(0.165 0.02 262); --papel: oklch(0.215 0.024 262); --tinta: oklch(0.94 0.008 262);
     --suave: oklch(0.72 0.02 262); --fio: oklch(0.31 0.025 262);
     --La: 0.82; --Lf: 0.72; --Lt: 0.25; --Ct: 0.3; --Lb: 0.36; --Cb: 0.6;
@@ -40,6 +46,17 @@
     --sombra: oklch(0 0 0 / 0.5);
   }
 }
+:root[data-esquema="escuro"] {
+  color-scheme: dark;
+  --fundo: oklch(0.165 0.02 262); --papel: oklch(0.215 0.024 262); --tinta: oklch(0.94 0.008 262);
+  --suave: oklch(0.72 0.02 262); --fio: oklch(0.31 0.025 262);
+  --La: 0.82; --Lf: 0.72; --Lt: 0.25; --Ct: 0.3; --Lb: 0.36; --Cb: 0.6;
+  --Lp: 0.74; --Cp: 0.14;
+  --rasc: oklch(0.83 0.11 75); --rasc-fundo: oklch(0.3 0.05 70);
+  --ok: oklch(0.83 0.1 152); --ok-fundo: oklch(0.28 0.05 152);
+  --sombra: oklch(0 0 0 / 0.5);
+}
+:root[data-esquema="claro"] { color-scheme: light; }
 /* As cores derivadas são recalculadas em qualquer bloco .tematico, que troca o matiz. */
 :root, .tematico {
   --acento: oklch(var(--La) var(--croma) var(--matiz));
@@ -84,33 +101,60 @@ a { color: var(--acento); text-underline-offset: 0.18em; text-decoration-thickne
   font: 760 1.18rem/1 var(--exibe); font-stretch: 84%; letter-spacing: -0.01em;
   color: var(--tinta); text-decoration: none; white-space: nowrap;
 }
-.busca { position: relative; flex: 1; min-width: 0; max-width: 30rem; margin-left: auto; display: block; }
-.busca::before {
-  content: ""; position: absolute; left: 0.85rem; top: 50%; width: 0.72rem; height: 0.72rem; translate: 0 -62%;
-  border: 2px solid var(--suave); border-radius: 50%; pointer-events: none; transition: border-color 0.2s;
+svg.ic { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+kbd {
+  font: 600 0.72rem/1 var(--texto); color: var(--suave); border: 1px solid var(--fio); border-radius: 5px;
+  padding: 0.2rem 0.38rem; white-space: nowrap;
 }
-.busca::after {
-  content: ""; position: absolute; left: 1.52rem; top: 50%; width: 0.42rem; height: 2px; translate: 0 0.3rem; rotate: 45deg;
-  background: var(--suave); border-radius: 2px; pointer-events: none; transition: background 0.2s;
+/* O campo de busca do cabeçalho é um botão: abre a paleta (Ctrl K ou /). */
+.busca {
+  flex: 1; min-width: 0; max-width: 30rem; margin-left: auto; display: flex; align-items: center; gap: 0.6rem;
+  font: 1rem/1.3 var(--texto); color: var(--suave); text-align: left; cursor: pointer;
+  padding: 0.5rem 0.7rem 0.5rem 0.85rem; border-radius: 99px; border: 1.5px solid var(--fio);
+  background: color-mix(in oklch, var(--papel) 82%, transparent); transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
-.busca:focus-within::before { border-color: var(--acento); }
-.busca:focus-within::after { background: var(--acento); }
-#q {
-  width: 100%; font: 1rem/1.3 var(--texto); padding: 0.52rem 0.9rem 0.52rem 2.35rem; color: var(--tinta);
-  background: color-mix(in oklch, var(--papel) 82%, transparent); border: 1.5px solid var(--fio); border-radius: 99px;
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; -webkit-appearance: none; appearance: none;
+.busca:hover { border-color: var(--suave); color: var(--tinta); }
+.busca span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.botao-icone {
+  position: relative; flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+  border-radius: 50%; border: 0; background: transparent; color: var(--suave); cursor: pointer; text-decoration: none;
+  transition: background 0.18s, color 0.18s, scale 0.15s;
 }
-#q::placeholder { color: var(--suave); }
-#q:hover { border-color: var(--suave); }
-#q:focus { outline: none; border-color: var(--forte); background: var(--papel); box-shadow: 0 0 0 4px oklch(var(--Lf) var(--croma) var(--matiz) / 0.22); }
-.busca kbd {
-  position: absolute; right: 0.7rem; top: 50%; translate: 0 -50%; font: 600 0.72rem/1 var(--texto); color: var(--suave);
-  border: 1px solid var(--fio); border-radius: 5px; padding: 0.18rem 0.36rem; pointer-events: none; display: none;
+.botao-icone:hover { background: color-mix(in oklch, var(--tinta) 8%, transparent); color: var(--tinta); }
+.botao-icone:active { scale: 0.9; }
+.conta-pauta {
+  position: absolute; top: 0.05rem; right: 0; min-width: 1.05rem; height: 1.05rem; padding: 0 0.25rem; border-radius: 99px;
+  background: var(--tinta); color: var(--fundo); font: 700 0.66rem/1.05rem var(--texto); text-align: center;
 }
-@media (max-width: 40rem) {
-  .faixa:has(#q:focus) .marca, .faixa:has(#q:not(:placeholder-shown)) .marca { display: none; }
+.conta-pauta[hidden] { display: none; }
+@media (max-width: 47.99rem) {
+  .topo .busca, .topo #vai-pauta { display: none; }
+  .topo #esquema { margin-left: auto; }
 }
-@media (hover: hover) and (min-width: 48rem) { .busca kbd { display: block; } .busca:focus-within kbd, .busca:has(#q:not(:placeholder-shown)) kbd { display: none; } }
+
+/* Celular: doca flutuante ao alcance do polegar. */
+.doca { display: none; }
+@media (max-width: 47.99rem) {
+  .doca {
+    position: fixed; z-index: 6; left: 50%; translate: -50% 0; bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    display: flex; gap: 0.1rem; padding: 0.3rem; border-radius: 99px; view-transition-name: doca;
+    background: color-mix(in oklch, var(--papel) 84%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: 0 12px 36px -10px var(--sombra), 0 0 0 1px var(--fio);
+  }
+  .doca a, .doca button {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.16rem; min-width: 4.2rem;
+    padding: 0.46rem 0.6rem 0.4rem; border: 0; border-radius: 99px; background: transparent; color: var(--suave);
+    font: 600 0.68rem/1 var(--texto); text-decoration: none; cursor: pointer; transition: background 0.18s, color 0.18s, scale 0.15s;
+  }
+  .doca [aria-current] { color: var(--tinta); }
+  .doca .destaque { background: var(--tinta); color: var(--fundo); }
+  .doca a:active, .doca button:active { scale: 0.92; }
+  .doca [hidden] { display: none; }
+  .doca .conta-pauta { top: 0.15rem; right: 0.75rem; }
+  main.coluna { padding-bottom: 7rem; }
+  .rodape { padding-bottom: 7rem; }
+}
 
 /* Celular: uma linha que rola de lado, com a ponta direita esmaecida. Tela larga: quebra em linhas. */
 .temas {
@@ -277,17 +321,60 @@ a.estudo:hover { background-size: 100% 2px; }
   .mais[open]::details-content { block-size: auto; opacity: 1; }
 }
 
-/* ---------- busca ---------- */
-.achados { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
-.achados li { border-bottom: 1px solid var(--fio); }
-.achados.novo li { animation: surge 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(min(var(--i), 12) * 22ms); }
-@keyframes surge { from { opacity: 0; translate: 0 0.6rem; } }
-.achados a { display: block; padding: 0.8rem 0.6rem; margin: 0 -0.6rem; text-decoration: none; color: var(--tinta); border-radius: 12px; transition: background 0.15s; }
-.achados a:hover { background: var(--tinge); }
-.achados .nome { display: inline-block; font: 750 1.4rem/1.1 var(--exibe); font-stretch: 80%; color: var(--acento); }
-.achados .nome small { font: 500 0.95rem/1 var(--texto); color: var(--suave); margin-left: 0.35rem; }
-.achados .onde { display: block; color: var(--suave); font-size: 0.94rem; margin-top: 0.15rem; }
-.vazio { color: var(--suave); max-width: 34rem; }
+/* ---------- paleta de busca e comandos ---------- */
+dialog { color: var(--tinta); }
+.painel {
+  border: 0; padding: 0; background: var(--papel); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 90px -20px var(--sombra), 0 0 0 1px var(--fio);
+}
+.painel::backdrop { background: oklch(0.18 0.03 262 / 0.42); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.painel[open] { animation: painel-abre 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.painel[open]::backdrop { animation: fundo-abre 0.24s ease-out; }
+@keyframes painel-abre { from { opacity: 0; translate: 0 -0.8rem; scale: 0.97; } }
+@keyframes fundo-abre { from { opacity: 0; } }
+#paleta { width: min(42rem, calc(100vw - 2rem)); max-height: min(37rem, 78vh); margin: 11vh auto auto; }
+#paleta[open] { display: flex; flex-direction: column; }
+.paleta-topo { display: flex; align-items: center; gap: 0.7rem; padding: 0.9rem 1rem; border-bottom: 1px solid var(--fio); color: var(--suave); }
+#q {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--tinta);
+  font: 1.12rem/1.3 var(--texto); padding: 0.2rem 0; -webkit-appearance: none; appearance: none;
+}
+#q::placeholder { color: var(--suave); }
+#q::-webkit-search-cancel-button { display: none; }
+.fecha {
+  flex: none; border: 0; background: color-mix(in oklch, var(--tinta) 8%, transparent); color: var(--suave);
+  font: 600 0.8rem/1 var(--texto); padding: 0.48rem 0.75rem; border-radius: 99px; cursor: pointer;
+}
+.achados:focus { outline: none; }
+.achados { list-style: none; margin: 0; padding: 0.3rem 0.5rem 0.6rem; overflow-y: auto; overscroll-behavior: contain; flex: 1; }
+.achados .grupo { font: 600 0.8rem/1 var(--texto); color: var(--suave); padding: 0.85rem 0.7rem 0.35rem; }
+.achados a, .achados button {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.1rem 0.7rem; width: 100%; text-align: left;
+  padding: 0.6rem 0.7rem; border: 0; background: transparent; border-radius: 12px; text-decoration: none;
+  color: var(--tinta); font: inherit; cursor: pointer; scroll-margin: 0.5rem;
+}
+.achados li[aria-selected="true"] > * { background: var(--tinge); }
+.achados .nome { font: 740 1.2rem/1.15 var(--exibe); font-stretch: 80%; color: var(--acento); }
+.achados .nome small { font: 500 0.88rem/1 var(--texto); color: var(--suave); margin-left: 0.25rem; }
+.achados .simples .nome { font: 600 1rem/1.25 var(--texto); font-stretch: 100%; color: var(--tinta); display: inline-flex; align-items: center; gap: 0.6rem; }
+.achados .simples svg.ic { width: 1.1rem; height: 1.1rem; color: var(--suave); }
+.achados .ponto { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: oklch(var(--Lp) var(--Cp) var(--m)); margin: 0 0.27rem; flex: none; }
+.achados .onde { flex: 1 1 14rem; color: var(--suave); font-size: 0.9rem; }
+.vazio { color: var(--suave); padding: 1.2rem 1.1rem; margin: 0; }
+.paleta-pe { margin: 0; padding: 0.6rem 1rem; border-top: 1px solid var(--fio); color: var(--suave); font-size: 0.8rem; display: flex; gap: 1.2rem; }
+.paleta-pe span { display: inline-flex; gap: 0.3rem; align-items: center; }
+@media (max-width: 40rem) {
+  #paleta { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .paleta-pe { display: none; }
+  .painel[open]#paleta { animation-name: folha-abre; }
+}
+@keyframes folha-abre { from { opacity: 0; translate: 0 1.6rem; } }
+#ajuda { width: min(31rem, calc(100vw - 2rem)); padding: 1.3rem 1.4rem 1.2rem; margin: auto; }
+#ajuda h2 { font: 740 1.5rem/1.1 var(--exibe); font-stretch: 84%; margin: 0 0 0.9rem; }
+#ajuda dl { margin: 0 0 1.1rem; display: grid; gap: 0.5rem; }
+#ajuda dl div { display: grid; grid-template-columns: 7.2rem 1fr; align-items: baseline; gap: 0.6rem; }
+#ajuda dt { display: flex; gap: 0.25rem; }
+#ajuda dd { margin: 0; font-size: 0.95rem; }
 
 /* ---------- ficha ---------- */
 .ficha { display: grid; gap: 0 3.5rem; }
@@ -332,8 +419,6 @@ a.estudo:hover { background-size: 100% 2px; }
 }
 .secao li.pendente { list-style: "\25A1  "; color: var(--suave); }
 .secao li.feito { list-style: "\25A0  "; }
-.secao.resultado { transition: opacity 0.4s, translate 0.4s; }
-@starting-style { .secao.resultado:not(.oculto) { opacity: 0; translate: 0 0.8rem; } }
 .revelar {
   font: 650 1rem/1.2 var(--texto); padding: 0.75rem 1.3rem; border-radius: 99px; cursor: pointer;
   color: var(--fundo); background: var(--tinta); border: 0; margin: 0.2rem 0 1.2rem;
@@ -358,6 +443,102 @@ td:first-child { font-weight: 650; }
 }
 .rodape { border-top: 1px solid var(--fio); color: var(--suave); font-size: 0.86rem; padding-top: 0.9rem; padding-bottom: 2.2rem; }
 
+/* ---------- botões de ação ---------- */
+.acoes { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.1rem; }
+.acao-b {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border-radius: 99px;
+  border: 1.5px solid var(--fio); background: transparent; color: var(--tinta); font: 600 0.88rem/1 var(--texto);
+  cursor: pointer; transition: border-color 0.18s, background 0.18s, color 0.18s, scale 0.15s;
+}
+.acao-b:hover { border-color: var(--suave); }
+.acao-b:active { scale: 0.96; }
+.acao-b svg.ic { width: 1.05rem; height: 1.05rem; }
+.acao-b[aria-pressed="true"] { background: var(--tinge); border-color: var(--forte); color: var(--acento); }
+.acao-b[aria-pressed="true"] svg.ic, .estrela[aria-pressed="true"] svg.ic { fill: currentColor; }
+.texto-b {
+  border: 0; background: transparent; color: var(--acento); font: 600 0.88rem/1 var(--texto); padding: 0.3rem 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: color-mix(in oklch, currentColor 35%, transparent); text-underline-offset: 0.18em;
+}
+.abre .acoes { margin-top: -1.2rem; margin-bottom: 2.2rem; }
+
+/* ---------- estrela, cursor do teclado e ferramentas da decisão ---------- */
+.linha .cab { display: flex; align-items: flex-start; gap: 0.4rem; }
+.linha .nomes { flex: 1; min-width: 0; }
+.estrela {
+  flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin: -0.2rem -0.4rem 0 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--fio); cursor: pointer;
+  transition: color 0.18s, background 0.18s, scale 0.22s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.estrela:hover { color: var(--suave); background: color-mix(in oklch, var(--tinta) 6%, transparent); }
+.estrela[aria-pressed="true"] { color: var(--forte); }
+.estrela:active { scale: 1.35; }
+.estrela svg.ic { width: 1.15rem; height: 1.15rem; }
+.linha li.cursor .item { background: linear-gradient(to right, var(--tinge), transparent 90%); border-radius: 0 14px 14px 0; }
+.ferramentas { margin: -0.7rem 0 1.1rem; }
+
+/* ---------- ficha: sequência de estudos, vizinhos e partes cobertas ---------- */
+.trilha { display: flex; gap: 0.35rem; overflow-x: auto; margin: 0 -1.1rem 1.2rem; padding: 2px 1.1rem; scrollbar-width: none; }
+.trilha::-webkit-scrollbar { display: none; }
+.trilha a {
+  flex: none; display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 99px;
+  text-decoration: none; font: 720 1rem/1.1 var(--exibe); font-stretch: 82%; color: var(--suave);
+  background: color-mix(in oklch, var(--tinta) 6%, transparent); transition: background 0.18s, color 0.18s;
+}
+.trilha a small { font: 500 0.76rem/1 var(--texto); }
+.trilha a:hover { color: var(--tinta); }
+.trilha a[aria-current] { background: var(--acento); color: var(--fundo); }
+@media (min-width: 48rem) { .trilha { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; } }
+.vizinhos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.8rem 0 0; }
+.vizinhos a {
+  display: flex; flex-direction: column; gap: 0.2rem; padding: 0.85rem 1rem; border-radius: 16px; text-decoration: none;
+  background: var(--tinge); color: var(--suave); font-size: 0.82rem; transition: translate 0.2s, background 0.2s;
+}
+.vizinhos b { font: 750 1.3rem/1.05 var(--exibe); font-stretch: 80%; color: var(--acento); }
+.vizinhos .prox { grid-column: 2; text-align: right; }
+.vizinhos .ant:hover { translate: -3px 0; }
+.vizinhos .prox:hover { translate: 3px 0; }
+.coberta > .conteudo { display: none; }
+.secao .conteudo { transition: opacity 0.4s, translate 0.4s; }
+@starting-style { .secao:not(.coberta) .conteudo { opacity: 0; translate: 0 0.7rem; } }
+.coberta .revela-um { margin-bottom: 0.9rem; }
+
+/* ---------- pauta ---------- */
+.pauta-lista { list-style: none; margin: 0; padding: 0; max-width: 46rem; border-top: 1.5px solid var(--fio); }
+.pauta-lista li { display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--fio); }
+.pauta-lista a { flex: 1; min-width: 0; display: block; padding: 0.85rem 0; text-decoration: none; color: var(--tinta); }
+.pauta-lista .nome { font: 750 1.4rem/1.1 var(--exibe); font-stretch: 80%; color: var(--acento); }
+.pauta-lista .nome small { font: 500 0.92rem/1 var(--texto); color: var(--suave); margin-left: 0.3rem; }
+.pauta-lista .onde { display: block; color: var(--suave); font-size: 0.94rem; margin-top: 0.15rem; }
+.vazia { color: var(--suave); max-width: 34rem; margin: 0 0 1.2rem; }
+
+/* ---------- aviso (toast) ---------- */
+#aviso {
+  position: fixed; z-index: 20; left: 50%; bottom: calc(5.9rem + env(safe-area-inset-bottom)); translate: -50% 1rem;
+  opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 0.9rem; width: max-content;
+  max-width: calc(100vw - 2rem); padding: 0.7rem 1.1rem; border-radius: 99px; background: var(--tinta); color: var(--fundo);
+  font: 600 0.9rem/1.3 var(--texto); box-shadow: 0 14px 34px -10px var(--sombra);
+  transition: opacity 0.25s, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#aviso.vis { opacity: 1; translate: -50% 0; pointer-events: auto; }
+#aviso button { border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; padding: 0; }
+@media (min-width: 48rem) { #aviso { bottom: 2rem; } }
+
+/* ---------- troca de tela com direção e troca de aparência ---------- */
+::view-transition-group(doca) { z-index: 11; animation-duration: 0.2s; }
+:root[data-dir] .apelido .nome { view-transition-name: none; }
+:root[data-dir="frente"]::view-transition-old(root) { animation: 0.18s ease-in both vai-esq; }
+:root[data-dir="frente"]::view-transition-new(root) { animation: 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both vem-dir; }
+:root[data-dir="tras"]::view-transition-old(root) { animation: 0.18s ease-in both vai-dir; }
+:root[data-dir="tras"]::view-transition-new(root) { animation: 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both vem-esq; }
+@keyframes vai-esq { to { opacity: 0; translate: -2.6rem 0; } }
+@keyframes vem-dir { from { opacity: 0; translate: 2.6rem 0; } }
+@keyframes vai-dir { to { opacity: 0; translate: 2.6rem 0; } }
+@keyframes vem-esq { from { opacity: 0; translate: -2.6rem 0; } }
+/* Claro e escuro: a aparência nova se abre em círculo a partir do botão. */
+:root.troca-esquema .topo, :root.troca-esquema .doca, :root.troca-esquema .apelido .nome { view-transition-name: none; }
+:root.troca-esquema::view-transition-old(root), :root.troca-esquema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root.troca-esquema::view-transition-new(root) { z-index: 2; }
+
 /* ---------- troca de tela ---------- */
 ::view-transition-old(root) { animation: 0.14s ease-in both sai; }
 ::view-transition-new(root) { animation: 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both chega; }
@@ -379,17 +560,57 @@ td:first-child { font-weight: 650; }
   <div class="coluna">
     <div class="faixa">
       <a class="marca" href="#/">Estudos da emergência</a>
-      <label class="busca">
-        <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-               placeholder="Buscar estudo" aria-label="Buscar estudo ou decisão">
-        <kbd aria-hidden="true">/</kbd>
-      </label>
+      <button class="busca" id="abre-busca" type="button" aria-haspopup="dialog">
+        <i data-ic="lupa"></i><span>Buscar estudo, droga ou tema</span><kbd id="tecla-busca" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <a class="botao-icone" id="vai-pauta" href="#/p" aria-label="Minha pauta"><i data-ic="estrela"></i><span class="conta-pauta" hidden></span></a>
+      <button class="botao-icone" id="esquema" type="button"></button>
     </div>
     <nav class="temas" id="nav" aria-label="Temas"></nav>
   </div>
 </header>
 <main class="coluna" id="tela" tabindex="-1"></main>
 <footer class="coluna rodape" id="rodape"></footer>
+
+<nav class="doca" id="doca" aria-label="Atalhos">
+  <a href="#/" data-doca="inicio"><i data-ic="casa"></i>Início</a>
+  <button type="button" class="destaque" data-doca="busca"><i data-ic="lupa"></i>Buscar</button>
+  <a href="#/p" data-doca="pauta"><i data-ic="estrela"></i>Pauta<span class="conta-pauta" hidden></span></a>
+  <button type="button" data-doca="decisoes" hidden><i data-ic="lista"></i>Decisões</button>
+</nav>
+
+<dialog class="painel" id="paleta" aria-label="Buscar estudo, decisão ou tema">
+  <div class="paleta-topo">
+    <i data-ic="lupa"></i>
+    <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
+           placeholder="Estudo, droga, tema ou comando" aria-label="Buscar" role="combobox" aria-expanded="true"
+           aria-controls="achados" aria-autocomplete="list">
+    <button class="fecha" type="button" data-acao="fecha-paleta">Fechar</button>
+  </div>
+  <ul class="achados" id="achados" role="listbox" aria-label="Resultados" tabindex="-1"></ul>
+  <p class="paleta-pe" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> escolher</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span>
+  </p>
+</dialog>
+
+<dialog class="painel" id="ajuda" aria-labelledby="ajuda-t">
+  <h2 id="ajuda-t">Atalhos do teclado</h2>
+  <dl>
+    <div><dt><kbd>/</kbd><kbd>Ctrl K</kbd></dt><dd>Buscar estudo, decisão, tema ou comando</dd></div>
+    <div><dt><kbd>J</kbd><kbd>K</kbd></dt><dd>Próximo e anterior na linha do tempo</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Abrir a ficha do estudo marcado</dd></div>
+    <div><dt><kbd>X</kbd></dt><dd>Abrir ou fechar o resumo do estudo marcado</dd></div>
+    <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Estudo anterior e próximo, dentro da ficha</dd></div>
+    <div><dt><kbd>S</kbd></dt><dd>Pôr o estudo na pauta ou tirar</dd></div>
+    <div><dt><kbd>D</kbd></dt><dd>Ligar ou desligar o modo discussão</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>Revelar a próxima parte coberta</dd></div>
+    <div><dt><kbd>T</kbd></dt><dd>Mudar a aparência: automática, clara, escura</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>Mostrar esta lista</dd></div>
+  </dl>
+  <button class="acao-b" type="button" data-acao="fecha-ajuda">Fechar</button>
+</dialog>
+
+<div id="aviso" role="status" aria-live="polite"></div>
 
 <script type="application/json" id="dados">/*__DADOS__*/</script>
 <script>
@@ -398,13 +619,32 @@ td:first-child { font-weight: 650; }
   var D = JSON.parse(document.getElementById("dados").textContent);
   var raiz = document.documentElement;
   var tela = document.getElementById("tela");
-  var campo = document.getElementById("q");
   var nav = document.getElementById("nav");
+  var paleta = document.getElementById("paleta");
+  var campo = document.getElementById("q");
+  var lista = document.getElementById("achados");
+  var ajuda = document.getElementById("ajuda");
   var OCULTAVEIS = ["Frase de plantão", "Resumo", "Resultados", "Segurança"];
   var TIPOS = { ecr: "Ensaio randomizado", metanalise: "Metanálise", observacional: "Observacional",
                 "regra-de-decisao": "Regra de decisão", diretriz: "Diretriz" };
-  var semMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-  var comMouse = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  var semMovimento = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var comMouse = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
+  var IC = {
+    lupa: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    casa: '<path d="m4 11 8-7 8 7"/><path d="M6 10v9h12v-9"/>',
+    estrela: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>',
+    lista: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    lua: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+    meio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
+    envia: '<path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/>',
+    copia: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    dado: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/>',
+    olho: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>',
+    teclado: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>"; }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -414,25 +654,35 @@ td:first-child { font-weight: 650; }
   function norm(s) {
     return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
   }
+  function cada(l, fn) { Array.prototype.forEach.call(l, fn); }
   function pref(chave, valor) {
     try {
       if (valor === undefined) return localStorage.getItem(chave);
       localStorage.setItem(chave, valor);
     } catch (e) { return null; }
   }
-  function cada(lista, fn) { Array.prototype.forEach.call(lista, fn); }
+  // Listas guardadas só neste aparelho (pauta e vistos há pouco): ids de ficha.
+  function lerLista(chave) {
+    try {
+      var v = JSON.parse(localStorage.getItem(chave) || "[]");
+      return Array.isArray(v) ? v.filter(function (id) { return D.fichas[id]; }) : [];
+    } catch (e) { return []; }
+  }
+  function gravaLista(chave, v) { try { localStorage.setItem(chave, JSON.stringify(v)); } catch (e) {} }
+  var PAUTA = lerLista("pauta"), RECENTES = lerLista("recentes");
 
-  // Índice de busca: um registro por estudo e um por decisão. PONTOS: um por estudo, para a faixa dos anos.
-  var indice = [], vistos = {}, decisaoDaFicha = {}, temaDaDecisao = {}, temaPorId = {}, PONTOS = [];
+  // ---------- índices ----------
+  var indice = [], vistos = {}, decisaoDaFicha = {}, temaDaDecisao = {}, temaPorId = {}, decisaoPorId = {}, estudoDaFicha = {}, PONTOS = [];
   D.temas.forEach(function (t, i) {
     temaPorId[t.id] = t;
     if (typeof t.matiz !== "number") t.matiz = (25 + i * 47) % 360;
     t.decisoes.forEach(function (d) {
       temaDaDecisao[d.id] = t;
+      decisaoPorId[d.id] = d;
       var nomes = [];
       d.estudos.forEach(function (e) {
         nomes.push(e.apelido);
-        if (!decisaoDaFicha[e.ficha]) decisaoDaFicha[e.ficha] = d;
+        if (!decisaoDaFicha[e.ficha]) { decisaoDaFicha[e.ficha] = d; estudoDaFicha[e.ficha] = e; }
         if (vistos[e.pmid]) return;
         vistos[e.pmid] = true;
         var chaves = [norm(e.apelido)];
@@ -476,7 +726,7 @@ td:first-child { font-weight: 650; }
   }
   function buscar(texto) {
     var tks = texto.split(/\s+/).map(norm).filter(Boolean);
-    if (!tks.length) return null;
+    if (!tks.length) return [];
     var achados = [];
     function notaToken(reg, tk) {
       if (reg.tipo === "decisao") return reg.palheiro.indexOf(tk) >= 0 ? 20 : 0;
@@ -497,6 +747,92 @@ td:first-child { font-weight: 650; }
     });
     achados.sort(function (a, b) { return b.nota - a.nota || (a.reg.tipo === "estudo" ? -1 : 1); });
     return achados.slice(0, 30).map(function (a) { return a.reg; });
+  }
+
+  // ---------- aviso (toast), copiar e compartilhar ----------
+  var avisoEl = document.getElementById("aviso"), avisoT = 0;
+  function aviso(texto, rotulo, fn) {
+    clearTimeout(avisoT);
+    avisoEl.textContent = texto;
+    if (rotulo) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = rotulo;
+      b.addEventListener("click", function () { avisoEl.classList.remove("vis"); fn(); });
+      avisoEl.appendChild(b);
+    }
+    avisoEl.classList.add("vis");
+    avisoT = setTimeout(function () { avisoEl.classList.remove("vis"); }, rotulo ? 6000 : 2600);
+  }
+  function copia(texto, dito) {
+    function pronto() { aviso(dito); }
+    function antigo() {
+      var t = document.createElement("textarea");
+      t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); pronto(); } catch (e) { aviso("Não consegui copiar neste navegador."); }
+      t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(pronto, antigo);
+    else antigo();
+  }
+  function endereco(hash) { return location.href.split("#")[0] + hash; }
+  function compartilha(titulo, hash) {
+    var url = endereco(hash);
+    if (navigator.share && !comMouse) navigator.share({ title: titulo, url: url }).catch(function () {});
+    else copia(url, "Link copiado.");
+  }
+
+  // ---------- pauta: estudos separados para a discussão ----------
+  function naPauta(id) { return PAUTA.indexOf(id) >= 0; }
+  function mostraPauta() {
+    cada(document.querySelectorAll(".conta-pauta"), function (el) { el.textContent = PAUTA.length; el.hidden = !PAUTA.length; });
+    cada(document.querySelectorAll("[data-acao='pauta']"), function (b) {
+      var dentro = naPauta(b.getAttribute("data-f")), nome = D.fichas[b.getAttribute("data-f")].apelido;
+      b.setAttribute("aria-pressed", dentro ? "true" : "false");
+      if (b.classList.contains("estrela")) b.setAttribute("aria-label", (dentro ? "Tirar " : "Pôr ") + nome + (dentro ? " da pauta" : " na pauta"));
+      else b.lastChild.textContent = dentro ? "Na pauta" : "Pôr na pauta";
+    });
+  }
+  function alternaPauta(id) {
+    var i = PAUTA.indexOf(id);
+    if (i >= 0) PAUTA.splice(i, 1); else PAUTA.push(id);
+    gravaLista("pauta", PAUTA);
+    mostraPauta();
+    aviso(D.fichas[id].apelido + (i >= 0 ? " saiu da pauta." : " entrou na pauta."));
+  }
+
+  // ---------- aparência: automática, clara, escura ----------
+  var ESQUEMAS = ["auto", "claro", "escuro"], NOME_ESQUEMA = { auto: "automática", claro: "clara", escuro: "escura" };
+  var ICONE_ESQUEMA = { auto: "meio", claro: "sol", escuro: "lua" };
+  var esquema = ESQUEMAS.indexOf(pref("esquema")) >= 0 ? pref("esquema") : "auto";
+  var botaoEsquema = document.getElementById("esquema");
+  function aplicaEsquema(v) {
+    esquema = v;
+    if (v === "auto") raiz.removeAttribute("data-esquema"); else raiz.setAttribute("data-esquema", v);
+    pref("esquema", v);
+    botaoEsquema.innerHTML = ic(ICONE_ESQUEMA[v]);
+    botaoEsquema.setAttribute("aria-label", "Aparência " + NOME_ESQUEMA[v] + ". Mudar.");
+    botaoEsquema.title = "Aparência " + NOME_ESQUEMA[v];
+    var escuro = v === "escuro" || (v === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.getElementById("cor-tema").setAttribute("content", escuro ? "#0D1119" : "#F9FAFC");
+  }
+  function alternaEsquema() {
+    var prox = ESQUEMAS[(ESQUEMAS.indexOf(esquema) + 1) % ESQUEMAS.length];
+    function muda() { aplicaEsquema(prox); }
+    if (!document.startViewTransition || semMovimento.matches) { muda(); aviso("Aparência " + NOME_ESQUEMA[prox] + "."); return; }
+    // a aparência nova se abre em círculo a partir do botão
+    var r = botaoEsquema.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var raio = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    raiz.classList.add("troca-esquema");
+    var vt = document.startViewTransition(muda);
+    vt.ready.then(function () {
+      raiz.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + raio + "px at " + x + "px " + y + "px)"] },
+        { duration: 520, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" });
+    }).catch(function () {});
+    function fim() { raiz.classList.remove("troca-esquema"); }
+    vt.finished.then(fim, fim);
+    aviso("Aparência " + NOME_ESQUEMA[prox] + ".");
   }
 
   // ---------- a faixa dos anos ----------
@@ -563,7 +899,7 @@ td:first-child { font-weight: 650; }
     // Com mouse, clicar no ponto já abre a ficha; no dedo, o toque mostra o nome e o nome é o link.
     svg.addEventListener("click", function (ev) {
       var i = perto(ev);
-      if (i >= 0 && comMouse) location.hash = "#/f/" + PONTOS[i].e.ficha;
+      if (i >= 0 && comMouse) { fixaContexto(null); location.hash = "#/f/" + PONTOS[i].e.ficha; }
     });
   }
   function focaFaixa(temaId) {
@@ -574,10 +910,37 @@ td:first-child { font-weight: 650; }
     cada(svg.querySelectorAll("circle"), function (c, i) { c.classList.toggle("foco", PONTOS[i].t.id === temaId); });
   }
 
+  // ---------- de onde a ficha foi aberta: define o anterior e o próximo ----------
+  var contexto = null;
+  try { contexto = JSON.parse(sessionStorage.getItem("contexto") || "null"); } catch (e) {}
+  function fixaContexto(c) {
+    contexto = c;
+    try { sessionStorage.setItem("contexto", JSON.stringify(c)); } catch (e) {}
+  }
+  function sequencia(id) {
+    if (contexto && contexto.tipo === "pauta" && Array.isArray(contexto.ids) && contexto.ids.indexOf(id) >= 0) {
+      return { ids: contexto.ids.filter(function (x) { return D.fichas[x]; }),
+               volta: /^#\/p(\/[a-z0-9,-]*)?$/.test(contexto.href || "") ? contexto.href : "#/p",
+               destino: "a pauta", rotulo: "Estudos da pauta" };
+    }
+    var d = contexto && contexto.tipo === "decisao" && decisaoPorId[contexto.id];
+    if (!d || !d.estudos.some(function (e) { return e.ficha === id; })) d = decisaoDaFicha[id];
+    if (!d) return null;
+    return { ids: d.estudos.map(function (e) { return e.ficha; }), volta: "#/t/" + temaDaDecisao[d.id].id + "/" + d.id,
+             destino: "“" + d.pergunta + "”", rotulo: "Estudos desta decisão", d: d };
+  }
+
   // ---------- telas ----------
   function pinta(t) {
     raiz.style.setProperty("--matiz", t ? t.matiz : 258);
     raiz.style.setProperty("--croma", t ? 0.15 : 0.05);
+  }
+  function marcaDoca(qual, comDecisoes) {
+    cada(document.querySelectorAll("#doca [data-doca]"), function (el) {
+      var q = el.getAttribute("data-doca");
+      if (q === qual) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+      if (q === "decisoes") el.hidden = !comDecisoes;
+    });
   }
   function fonteResumo(f, comLink) {
     var errata = (f.avisos || []).length ? " Há errata publicada, ainda não conferida." : "";
@@ -587,18 +950,23 @@ td:first-child { font-weight: 650; }
     return '<p class="fonte">' + origem + errata +
       (comLink ? ' <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a>' : "") + "</p>";
   }
+  function htmlEstrela(id) {
+    return '<button class="estrela" type="button" data-acao="pauta" data-f="' + esc(id) + '" aria-pressed="false">' + ic("estrela") + "</button>";
+  }
   function htmlDecisao(d) {
     var itens = d.estudos.map(function (e) {
       var f = D.fichas[e.ficha];
       var tipo = f.tipo_evidencia !== "ecr" && TIPOS[f.tipo_evidencia] ? '<span class="tipo">' + TIPOS[f.tipo_evidencia] + "</span>" : "";
-      return '<li class="' + (f.completa ? "tem" : "sem") + '"><span class="ano">' + e.ano + '</span><div class="item">' +
-        '<a class="estudo" href="#/f/' + esc(e.ficha) + '">' + esc(e.apelido) + "</a>" + tipo +
-        '<span class="papel">' + esc(e.papel) + ".</span>" +
+      return '<li class="' + (f.completa ? "tem" : "sem") + '" data-f="' + esc(e.ficha) + '"><span class="ano">' + e.ano + '</span><div class="item">' +
+        '<div class="cab"><div class="nomes"><a class="estudo" href="#/f/' + esc(e.ficha) + '">' + esc(e.apelido) + "</a>" + tipo +
+        '<span class="papel">' + esc(e.papel) + ".</span></div>" + htmlEstrela(e.ficha) + "</div>" +
         '<details class="mais"><summary>Como o estudo chegou a isso</summary><div class="resumo">' + f.resumo + "</div>" +
         fonteResumo(f, true) + "</details></div></li>";
     }).join("");
+    var ferramentas = d.estudos.length > 1 ?
+      '<p class="ferramentas"><button class="texto-b" type="button" data-acao="abre-todos">Abrir todos os resumos</button></p>' : "";
     return '<article class="decisao" id="d-' + esc(d.id) + '"><h2>' + esc(d.pergunta) + '</h2><p class="conduta">' +
-      esc(d.conduta) + '</p><ol class="linha">' + itens + "</ol></article>";
+      esc(d.conduta) + "</p>" + ferramentas + '<ol class="linha">' + itens + "</ol></article>";
   }
   function nEstudos(t) {
     var n = 0;
@@ -625,12 +993,14 @@ td:first-child { font-weight: 650; }
   function telaInicio() {
     document.title = "Estudos da emergência";
     marcaNav("");
+    marcaDoca("inicio", false);
     pinta(null);
     var nDec = 0, maior = 1;
     D.temas.forEach(function (t) { nDec += t.decisoes.length; maior = Math.max(maior, nEstudos(t)); });
     var abre = '<section class="abre"><h1>Os estudos por trás da conduta</h1><p class="conta">' + PONTOS.length + " estudos em " + nDec +
       " decisões clínicas" + (PONTOS.length ? ", de " + PONTOS[0].e.ano + " a " + A1 : "") + ".</p>" +
-      htmlFaixa(null, "Cada ponto é um estudo, na cor do tema. " + (comMouse ? "Passe o mouse para ver qual." : "Toque num ponto para ver qual.")) + "</section>";
+      htmlFaixa(null, "Cada ponto é um estudo, na cor do tema. " + (comMouse ? "Passe o mouse para ver qual." : "Toque num ponto para ver qual.")) +
+      '<p class="acoes"><button class="acao-b" type="button" data-acao="sorteia">' + ic("dado") + "Sortear um estudo</button></p></section>";
     tela.innerHTML = abre + '<div class="diretorio">' + D.temas.map(function (t) {
       var corpo = t.status === "planejado" ? htmlPlanejado(t) :
         '<p class="conta"><span class="barra" style="--f:' + (nEstudos(t) / maior).toFixed(3) + '"></span>' + contagem(t) +
@@ -643,7 +1013,7 @@ td:first-child { font-weight: 650; }
     ligaFaixa();
     window.scrollTo(0, 0);
   }
-  var espia = null;
+  var espia = null, temaNaTela = null;
   function vigiaDecisoes() {
     if (espia) { espia.disconnect(); espia = null; }
     if (!("IntersectionObserver" in window)) return;
@@ -666,6 +1036,8 @@ td:first-child { font-weight: 650; }
     document.title = t.titulo;
     marcaNav(t.id);
     pinta(t);
+    temaNaTela = t;
+    marcaDoca("", t.decisoes.length > 0);
     if (t.status === "planejado") {
       tela.innerHTML = '<h1 class="tema">' + esc(t.titulo) + "</h1>" + htmlPlanejado(t);
       window.scrollTo(0, 0);
@@ -684,6 +1056,7 @@ td:first-child { font-weight: 650; }
       '<div class="tema-grade">' + sumario + '<div class="decisoes">' + t.decisoes.map(htmlDecisao).join("") + "</div></div>";
     ligaFaixa();
     vigiaDecisoes();
+    mostraPauta();
     var alvo = ancora && document.getElementById("d-" + ancora);
     if (alvo) alvo.scrollIntoView(); else window.scrollTo(0, 0);
     // Voltando de uma ficha: o nome do estudo faz o caminho de volta até a linha do tempo.
@@ -692,137 +1065,378 @@ td:first-child { font-weight: 650; }
       if (elo) elo.style.viewTransitionName = "estudo";
     }
   }
-  var eraBusca = false;
-  function telaBusca(regs) {
-    document.title = "Busca: " + campo.value;
-    marcaNav(null);
-    pinta(null);
-    if (!regs.length) {
-      tela.innerHTML = '<p class="vazio">Nenhum estudo ou decisão com esse nome. Tente o apelido (ninds), a droga (clopidogrel) ou o tema (basilar).</p>';
-      return;
-    }
-    tela.innerHTML = '<ul class="achados' + (eraBusca ? "" : " novo") + '">' + regs.map(function (r, i) {
-      var cor = ' class="tematico" style="--m:' + r.t.matiz + ";--i:" + i + '"';
-      if (r.tipo === "decisao") {
-        return "<li" + cor + '><a href="#/t/' + esc(r.t.id) + "/" + esc(r.d.id) + '"><span class="nome">' + esc(r.d.pergunta) + '</span><span class="onde">Decisão em ' +
-          esc(r.t.titulo) + ", " + r.d.estudos.length + " estudos</span></a></li>";
-      }
-      return "<li" + cor + '><a href="#/f/' + esc(r.e.ficha) + '"><span class="nome">' + esc(r.e.apelido) + " <small>(" + r.e.ano + ')</small></span><span class="onde">' +
-        esc(r.d.pergunta) + " " + esc(r.e.papel) + ".</span></a></li>";
-    }).join("") + "</ul>";
-  }
+  var fichaSeq = null;
   function telaFicha(id) {
     var f = D.fichas[id];
     if (!f) { telaInicio(); return; }
     document.title = f.apelido + " (" + f.ano + ")";
     marcaNav(f.tema);
+    marcaDoca("", false);
     pinta(temaPorId[f.tema]);
+    RECENTES = [id].concat(RECENTES.filter(function (x) { return x !== id; })).slice(0, 8);
+    gravaLista("recentes", RECENTES);
     var discussao = pref("discussao") === "1";
-    var d = decisaoDaFicha[id];
+    var seq = sequencia(id), pos = seq ? seq.ids.indexOf(id) : -1;
+    fichaSeq = seq ? { ids: seq.ids, pos: pos } : null;
     var selo = f.status === "validado"
       ? '<p class="selo validado">Validado contra o artigo</p>'
       : '<p class="selo rascunho">' + (!f.completa ? "Só o resumo por enquanto: a ficha completa ainda não foi escrita" :
           "Rascunho: " + (f.leitura === "integra" ? "aguarda a validação do Caio" : f.leitura === "pendente" ? "sem resumo no PubMed, depende do PDF" : "números só do resumo, falta conferir no PDF")) + "</p>";
     var avisos = (f.avisos || []).length ? '<ul class="avisos">' + f.avisos.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : "";
-    var temOculto = false;
+    var cobertas = 0;
     var secoes = f.secoes.map(function (s) {
-      var ocultavel = OCULTAVEIS.indexOf(s.titulo) >= 0;
-      var esconder = discussao && ocultavel;
-      if (esconder) temOculto = true;
-      var classe = "secao" + (s.titulo === "Frase de plantão" ? " frase" : "") + (ocultavel ? " resultado" : "") + (esconder ? " oculto" : "");
-      return '<section class="' + classe + '"><h2>' + esc(s.titulo) + "</h2>" + s.html +
-        (s.titulo === "Resumo" ? fonteResumo(f, false) : "") + "</section>";
+      var ocultavel = OCULTAVEIS.indexOf(s.titulo) >= 0, cobrir = discussao && ocultavel;
+      if (cobrir) cobertas++;
+      var classe = "secao" + (s.titulo === "Frase de plantão" ? " frase" : "") + (ocultavel ? " resultado" : "") + (cobrir ? " coberta" : "");
+      return '<section class="' + classe + '"><h2>' + esc(s.titulo) + "</h2>" +
+        (cobrir ? '<button class="acao-b revela-um" type="button" data-acao="revela-um">' + ic("olho") + "Revelar</button>" : "") +
+        '<div class="conteudo">' + s.html + (s.titulo === "Resumo" ? fonteResumo(f, false) : "") + "</div></section>";
     }).join("");
+    var trilha = "", vizinhos = "";
+    if (seq && seq.ids.length > 1) {
+      trilha = '<nav class="trilha" aria-label="' + seq.rotulo + '">' + seq.ids.map(function (x, i) {
+        var g = D.fichas[x];
+        return '<a href="#/f/' + esc(x) + '" data-pos="' + i + '"' + (i === pos ? ' aria-current="true"' : "") + ">" + esc(g.apelido) + " <small>" + g.ano + "</small></a>";
+      }).join("") + "</nav>";
+      var ant = pos > 0 ? D.fichas[seq.ids[pos - 1]] : null, prox = pos < seq.ids.length - 1 ? D.fichas[seq.ids[pos + 1]] : null;
+      vizinhos = '<nav class="vizinhos" aria-label="Estudo anterior e próximo">' +
+        (ant ? '<a class="ant" href="#/f/' + esc(ant.id) + '" data-pos="' + (pos - 1) + '">Anterior<b>' + esc(ant.apelido) + "</b></a>" : "") +
+        (prox ? '<a class="prox" href="#/f/' + esc(prox.id) + '" data-pos="' + (pos + 1) + '">Próximo<b>' + esc(prox.apelido) + "</b></a>" : "") + "</nav>";
+    }
     var tipo = TIPOS[f.tipo_evidencia] ? TIPOS[f.tipo_evidencia] + ". " : "";
     tela.innerHTML = '<article class="ficha"><header class="cabeca">' +
-      '<a class="voltar" href="#/' + (d ? "t/" + esc(f.tema) + "/" + esc(d.id) : "") + '">Voltar para ' + (d ? "“" + esc(d.pergunta) + "”" : "o início") + "</a>" +
+      '<a class="voltar" href="' + esc(seq ? seq.volta : "#/") + '">Voltar para ' + (seq ? seq.destino : "o início") + "</a>" + trilha +
       '<h1 class="apelido"><span class="nome">' + esc(f.apelido) + '</span> <span class="ano">' + f.ano + "</span></h1></header>" +
       '<aside class="lado"><p class="ref">' + tipo + esc(f.nome_completo || f.titulo_artigo || "") + ". " + esc(f.referencia || "") + '. <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a></p>' +
       selo + avisos +
-      '<label class="modo"><input type="checkbox" id="modo"' + (discussao ? " checked" : "") + "><span>Modo discussão: esconder o resumo e os resultados até eu revelar</span></label></aside>" +
-      '<div class="corpo">' + (temOculto ? '<button class="revelar" id="revelar" type="button">Revelar resultados</button>' : "") +
-      secoes + "</div></article>";
+      '<p class="acoes"><button class="acao-b" type="button" data-acao="pauta" data-f="' + esc(id) + '" aria-pressed="false">' + ic("estrela") + "Pôr na pauta</button>" +
+      '<button class="acao-b" type="button" data-acao="envia-ficha">' + ic("envia") + "Compartilhar</button>" +
+      '<button class="acao-b" type="button" data-acao="copia-ref">' + ic("copia") + "Copiar referência</button></p>" +
+      '<label class="modo"><input type="checkbox" id="modo"' + (discussao ? " checked" : "") + "><span>Modo discussão: cobrir o resumo e os resultados até eu revelar</span></label></aside>" +
+      '<div class="corpo">' + (cobertas > 1 ? '<button class="revelar" id="revelar" type="button" data-acao="revela-tudo">Revelar tudo</button>' : "") +
+      secoes + vizinhos + "</div></article>";
     document.getElementById("modo").addEventListener("change", function (ev) {
       pref("discussao", ev.target.checked ? "1" : "0");
       telaFicha(id);
     });
-    var botao = document.getElementById("revelar");
-    if (botao) botao.addEventListener("click", function () {
-      cada(tela.querySelectorAll(".resultado"), function (el) { el.classList.remove("oculto"); });
-      botao.remove();
-    });
+    mostraPauta();
+    var atual = tela.querySelector(".trilha [aria-current]");
+    if (atual) { var tr = atual.parentNode; tr.scrollLeft = Math.max(0, atual.offsetLeft - tr.offsetLeft - (tr.clientWidth - atual.offsetWidth) / 2); }
+    window.scrollTo(0, 0);
+  }
+  function telaPauta(recebida) {
+    var ids = recebida || PAUTA, minha = !recebida;
+    document.title = minha ? "Pauta" : "Pauta recebida";
+    marcaNav(null);
+    marcaDoca(minha ? "pauta" : "", false);
+    pinta(null);
+    var topo = '<h1 class="tema">' + (minha ? "Pauta" : "Pauta recebida") + "</h1>";
+    if (!ids.length) {
+      tela.innerHTML = topo + '<p class="vazia">' + (minha ?
+        "Nenhum estudo separado ainda. A estrela ao lado de cada estudo põe ele aqui, para a discussão do plantão. A pauta fica guardada só neste aparelho." :
+        "Este link não trouxe nenhum estudo que exista no acervo.") + "</p>" +
+        '<p class="acoes"><button class="acao-b" type="button" data-acao="sorteia">' + ic("dado") + "Sortear um estudo</button></p>";
+      window.scrollTo(0, 0);
+      return;
+    }
+    var novos = ids.filter(function (x) { return !naPauta(x); }).length;
+    var acoes = minha ?
+      '<button class="acao-b" type="button" data-acao="envia-pauta">' + ic("envia") + "Compartilhar a pauta</button>" +
+      '<button class="acao-b" type="button" data-acao="esvazia-pauta">' + ic("x") + "Esvaziar</button>" :
+      (novos ? '<button class="acao-b" type="button" data-acao="guarda-pauta">' + ic("estrela") + "Guardar na minha pauta</button>" : "");
+    tela.innerHTML = topo + '<p class="conta">' + ids.length + (ids.length === 1 ? " estudo" : " estudos") +
+      (minha ? " separados para a discussão. Guardada só neste aparelho." : " que alguém separou para discutir com você.") + "</p>" +
+      (acoes ? '<p class="acoes">' + acoes + "</p>" : "") +
+      '<ol class="pauta-lista" data-ids="' + esc(JSON.stringify(ids)) + '">' + ids.map(function (x) {
+        var f = D.fichas[x], e = estudoDaFicha[x], d = decisaoDaFicha[x], t = temaPorId[f.tema];
+        return '<li class="tematico" style="--m:' + (t ? t.matiz : 258) + '"><a href="#/f/' + esc(x) + '"><span class="nome">' + esc(f.apelido) + " <small>" + f.ano +
+          '</small></span><span class="onde">' + (d ? esc(d.pergunta) + " " : "") + (e ? esc(e.papel) + "." : "") + "</span></a>" +
+          (minha ? '<button class="botao-icone" type="button" data-acao="tira-pauta" data-f="' + esc(x) + '" aria-label="Tirar ' + esc(f.apelido) + ' da pauta">' + ic("x") + "</button>" : "") + "</li>";
+      }).join("") + "</ol>";
     window.scrollTo(0, 0);
   }
 
-  var fichaAtual = null;
+  // ---------- rota, histórico e troca de tela ----------
+  var fichaAtual = null, cursor = -1;
+  var posicoes = {}, telaNaTela = null, porHistorico = false;
+  // chave da tela: no tema, a decisão da âncora não conta (é a mesma tela)
+  function chaveTela(h) { var m = /^#\/t\/([^/]+)/.exec(h); return m ? "#/t/" + m[1] : h; }
+  if (window.navigation && window.navigation.addEventListener) {
+    window.navigation.addEventListener("navigate", function (ev) { if (ev.navigationType === "traverse") porHistorico = true; });
+  }
+  function guardaPosicao() {
+    if (telaNaTela === null) return;
+    var abertos = [];
+    cada(tela.querySelectorAll("details.mais"), function (d, i) { if (d.open) abertos.push(i); });
+    posicoes[telaNaTela] = { y: window.scrollY, abertos: abertos };
+  }
   function rota() {
     var h = location.hash.replace(/^#\/?/, "");
     var partes = h.split("/");
     var saindoDe = fichaAtual;
-    fichaAtual = null;
+    fichaAtual = null; fichaSeq = null; cursor = -1; temaNaTela = null;
     if (espia) { espia.disconnect(); espia = null; }
-    if (campo.value.trim() && partes[0] !== "f") {
-      var regs = buscar(campo.value);
-      if (regs) { telaBusca(regs); eraBusca = true; return; }
-    }
-    eraBusca = false;
     if (partes[0] === "f" && partes[1]) { fichaAtual = decodeURIComponent(partes[1]); telaFicha(fichaAtual); }
     else if (partes[0] === "t" && partes[1]) telaTema(decodeURIComponent(partes[1]), partes[2] && decodeURIComponent(partes[2]), saindoDe);
     else if (partes[0] === "d" && partes[1] && temaDaDecisao[partes[1]]) telaTema(temaDaDecisao[partes[1]].id, partes[1], saindoDe);
+    else if (partes[0] === "p") telaPauta(partes[1] ? decodeURIComponent(partes[1]).split(",").filter(function (x) { return D.fichas[x]; }) : null);
     else telaInicio();
+    // Voltou para uma tela já vista (botão voltar do navegador ou o link "Voltar"): mesma rolagem, mesmos resumos abertos.
+    var chave = chaveTela(location.hash), p = porHistorico && posicoes[chave];
+    if (p) {
+      var ds = tela.querySelectorAll("details.mais");
+      p.abertos.forEach(function (i) { if (ds[i]) ds[i].open = true; });
+      window.scrollTo(0, p.y);
+    }
+    telaNaTela = chave;
+    porHistorico = false;
   }
   function soltaNomes() {
     cada(document.querySelectorAll('[style*="view-transition-name"]'), function (el) { el.style.viewTransitionName = ""; });
   }
   // Troca de tela com transição, onde o navegador tem; senão, troca seca.
   function troca() {
-    if (!document.startViewTransition || (semMovimento && semMovimento.matches)) { soltaNomes(); rota(); return; }
+    guardaPosicao();
+    if (!document.startViewTransition || semMovimento.matches) { soltaNomes(); rota(); raiz.removeAttribute("data-dir"); return; }
     var vt = document.startViewTransition(function () {
       // o nome posto no clique vale só para a foto da tela antiga
       var velhos = document.querySelectorAll('[style*="view-transition-name"]');
       rota();
       cada(velhos, function (el) { el.style.viewTransitionName = ""; });
     });
+    function fim() { soltaNomes(); raiz.removeAttribute("data-dir"); }
     vt.ready.catch(function () {});  // transição atropelada por outra: a tela já foi trocada
-    vt.finished.then(soltaNomes, soltaNomes);
+    vt.finished.then(fim, fim);
+  }
+  function vai(hash) { if (location.hash === hash) troca(); else location.hash = hash; }
+  function vizinho(delta) {
+    if (!fichaSeq) return;
+    var alvo = fichaSeq.ids[fichaSeq.pos + delta];
+    if (!alvo) { aviso(delta > 0 ? "Este é o último estudo da sequência." : "Este é o primeiro estudo da sequência."); return; }
+    raiz.setAttribute("data-dir", delta > 0 ? "frente" : "tras");
+    location.hash = "#/f/" + alvo;
+  }
+  function sorteia() {
+    if (!PONTOS.length) return;
+    fixaContexto(null);
+    vai("#/f/" + PONTOS[Math.floor(Math.random() * PONTOS.length)].e.ficha);
+  }
+  function alternaDiscussao() {
+    var liga = pref("discussao") !== "1";
+    pref("discussao", liga ? "1" : "0");
+    aviso(liga ? "Modo discussão ligado: as fichas abrem com resumo e resultados cobertos." : "Modo discussão desligado.");
+    if (fichaAtual) telaFicha(fichaAtual);
+  }
+  function revelaProxima() {
+    var b = tela.querySelector(".coberta .revela-um");
+    if (!b) return;
+    b.click();
   }
 
-  campo.addEventListener("input", function () {
-    if (location.hash.indexOf("#/f/") === 0) history.replaceState(null, "", "#/");
-    rota();
-    window.scrollTo(0, 0);
-  });
+  // ---------- paleta: busca e comandos ----------
+  var opcoes = [], ativoP = 0, paletaTema = null;
+  function comandos() {
+    var disc = pref("discussao") === "1";
+    return [
+      { rot: "Sortear um estudo", ic: "dado", fn: sorteia },
+      { rot: "Abrir a pauta" + (PAUTA.length ? " (" + PAUTA.length + ")" : ""), ic: "estrela", href: "#/p" },
+      { rot: (disc ? "Desligar" : "Ligar") + " o modo discussão", ic: "olho", fn: alternaDiscussao },
+      { rot: "Mudar a aparência (agora: " + NOME_ESQUEMA[esquema] + ")", ic: ICONE_ESQUEMA[esquema], fn: alternaEsquema },
+      { rot: "Ver os atalhos do teclado", ic: "teclado", fn: function () { ajuda.showModal(); }, soTeclado: true }
+    ].filter(function (c) { return comMouse || !c.soTeclado; });
+  }
+  function opEstudo(e, t, onde) {
+    return { href: "#/f/" + e.ficha, matiz: t.matiz, html: '<span class="nome">' + esc(e.apelido) + " <small>" + e.ano + '</small></span><span class="onde">' + esc(onde) + "</span>" };
+  }
+  function opDecisao(d, t, onde, atual) {
+    return { href: "#/t/" + t.id + "/" + d.id, matiz: t.matiz, atual: atual, html: '<span class="nome">' + esc(d.pergunta) + '</span><span class="onde">' + esc(onde) + "</span>" };
+  }
+  function opTema(t) {
+    return { href: "#/t/" + t.id, matiz: t.matiz, simples: true,
+             html: '<span class="nome"><i class="ponto"></i>' + esc(t.titulo) + '</span><span class="onde">' + (t.status === "planejado" ? "Em preparo" : contagem(t)) + "</span>" };
+  }
+  function opComando(c) {
+    return { href: c.href, fn: c.fn, simples: true, html: '<span class="nome">' + ic(c.ic) + esc(c.rot) + "</span>" };
+  }
+  function montaPaleta() {
+    var texto = campo.value.trim(), grupos = [];
+    if (!texto) {
+      if (paletaTema) {
+        var marcada = tela.querySelector(".indice a[aria-current]"), idAtual = marcada ? marcada.getAttribute("data-d").slice(2) : "";
+        grupos.push({ titulo: "Decisões de " + paletaTema.titulo, ops: paletaTema.decisoes.map(function (d) {
+          return opDecisao(d, paletaTema, d.estudos.length + (d.estudos.length === 1 ? " estudo" : " estudos"), d.id === idAtual);
+        }) });
+      }
+      if (RECENTES.length) {
+        grupos.push({ titulo: "Vistos há pouco", ops: RECENTES.slice(0, 5).map(function (id) {
+          var e = estudoDaFicha[id], d = decisaoDaFicha[id];
+          return e ? opEstudo(e, temaDaDecisao[d.id], d.pergunta) : null;
+        }).filter(Boolean) });
+      }
+      grupos.push({ titulo: "Comandos", ops: comandos().map(opComando) });
+      grupos.push({ titulo: "Temas", ops: D.temas.map(opTema) });
+    } else {
+      var tks = texto.split(/\s+/).map(norm).filter(Boolean);
+      function bate(rotulo) { var r = norm(rotulo); return tks.every(function (tk) { return r.indexOf(tk) >= 0; }); }
+      var estudos = [], decisoes = [];
+      buscar(texto).forEach(function (r) {
+        if (r.tipo === "decisao") decisoes.push(opDecisao(r.d, r.t, r.t.titulo + ", " + r.d.estudos.length + " estudos"));
+        else estudos.push(opEstudo(r.e, r.t, r.d.pergunta + " " + r.e.papel + "."));
+      });
+      var temas = D.temas.filter(function (t) { return bate(t.titulo + " " + t.curto); }).map(opTema);
+      var cmds = comandos().filter(function (c) { return bate(c.rot); }).map(opComando);
+      if (estudos.length) grupos.push({ titulo: "Estudos", ops: estudos });
+      if (temas.length) grupos.push({ titulo: "Temas", ops: temas });
+      if (decisoes.length) grupos.push({ titulo: "Decisões", ops: decisoes });
+      if (cmds.length) grupos.push({ titulo: "Comandos", ops: cmds });
+    }
+    opcoes = [];
+    var html = "";
+    grupos.forEach(function (g) {
+      if (!g.ops.length) return;
+      html += '<li class="grupo" role="presentation">' + esc(g.titulo) + "</li>";
+      g.ops.forEach(function (o) {
+        var i = opcoes.push(o) - 1;
+        html += '<li role="option" id="op-' + i + '" aria-selected="false" class="tematico' + (o.simples ? " simples" : "") + '" style="--m:' + (o.matiz === undefined ? 258 : o.matiz) + '">' +
+          (o.href ? '<a href="' + esc(o.href) + '" data-op="' + i + '" tabindex="-1">' : '<button type="button" data-op="' + i + '" tabindex="-1">') + o.html + (o.href ? "</a>" : "</button>") + "</li>";
+      });
+    });
+    lista.innerHTML = html || '<li class="vazio" role="presentation">Nada com esse nome. Tente o apelido (ninds), a droga (clopidogrel) ou o tema (basilar).</li>';
+    var comeca = 0;
+    opcoes.forEach(function (o, i) { if (o.atual) comeca = i; });
+    marcaOpcao(comeca, !!paletaTema);
+    if (!paletaTema) lista.scrollTop = 0;
+  }
+  function marcaOpcao(i, rola) {
+    if (!opcoes.length) { campo.removeAttribute("aria-activedescendant"); return; }
+    ativoP = (i + opcoes.length) % opcoes.length;
+    cada(lista.querySelectorAll('[role="option"]'), function (li, n) { li.setAttribute("aria-selected", n === ativoP ? "true" : "false"); });
+    campo.setAttribute("aria-activedescendant", "op-" + ativoP);
+    if (rola) { var li = document.getElementById("op-" + ativoP); if (li) li.scrollIntoView({ block: "nearest" }); }
+  }
+  function abrePaleta(tema) {
+    if (paleta.open) return;
+    if (ajuda.open) ajuda.close();
+    paletaTema = tema || null;
+    campo.value = "";
+    // No celular, a folha de decisões abre sem chamar o teclado: o foco vai para a lista, não para o campo.
+    var semTeclado = !!tema && !comMouse;
+    if (semTeclado) lista.setAttribute("autofocus", ""); else lista.removeAttribute("autofocus");
+    paleta.showModal();
+    montaPaleta();
+    if (!semTeclado) campo.focus();
+  }
+  function escolhe(i) {
+    var o = opcoes[i];
+    if (!o) return;
+    paleta.close();
+    if (o.fn) { o.fn(); return; }
+    fixaContexto(null);
+    vai(o.href);
+  }
+  campo.addEventListener("input", function () { paletaTema = null; montaPaleta(); });
   campo.addEventListener("keydown", function (ev) {
-    if (ev.key === "Enter") {
-      var primeiro = tela.querySelector(".achados a");
-      if (primeiro) { campo.value = ""; location.hash = primeiro.getAttribute("href"); campo.blur(); }
-    } else if (ev.key === "Escape") { campo.value = ""; rota(); campo.blur(); }
+    if (ev.key === "ArrowDown") { ev.preventDefault(); marcaOpcao(ativoP + 1, true); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); marcaOpcao(ativoP - 1, true); }
+    else if (ev.key === "Enter") { ev.preventDefault(); escolhe(ativoP); }
   });
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    var alvo = ev.target;
-    if (alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable)) return;
+  lista.addEventListener("click", function (ev) {
+    var el = ev.target.closest && ev.target.closest("[data-op]");
+    if (!el) return;
     ev.preventDefault();
-    campo.focus();
-    campo.select();
+    escolhe(+el.getAttribute("data-op"));
   });
+  lista.addEventListener("mousemove", function (ev) {
+    var el = ev.target.closest && ev.target.closest("[data-op]");
+    if (el && +el.getAttribute("data-op") !== ativoP) marcaOpcao(+el.getAttribute("data-op"), false);
+  });
+  cada([paleta, ajuda], function (d) {
+    d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });  // clique fora fecha
+  });
+
+  // ---------- cliques ----------
+  var ACOES = {
+    "fecha-paleta": function () { paleta.close(); },
+    "fecha-ajuda": function () { ajuda.close(); },
+    sorteia: sorteia,
+    pauta: function (b) { alternaPauta(b.getAttribute("data-f")); },
+    "tira-pauta": function (b) {
+      var id = b.getAttribute("data-f"), i = PAUTA.indexOf(id);
+      if (i < 0) return;
+      PAUTA.splice(i, 1); gravaLista("pauta", PAUTA); mostraPauta(); telaPauta(null);
+      aviso(D.fichas[id].apelido + " saiu da pauta.", "Desfazer", function () {
+        PAUTA.splice(i, 0, id); gravaLista("pauta", PAUTA); mostraPauta();
+        if (location.hash === "#/p") telaPauta(null);
+      });
+    },
+    "esvazia-pauta": function () {
+      var antes = PAUTA.slice();
+      PAUTA = []; gravaLista("pauta", PAUTA); mostraPauta(); telaPauta(null);
+      aviso("Pauta esvaziada.", "Desfazer", function () {
+        PAUTA = antes; gravaLista("pauta", PAUTA); mostraPauta();
+        if (location.hash === "#/p") telaPauta(null);
+      });
+    },
+    "guarda-pauta": function () {
+      var ol = tela.querySelector(".pauta-lista"), ids = ol ? JSON.parse(ol.getAttribute("data-ids")) : [], n = 0;
+      ids.forEach(function (x) { if (D.fichas[x] && !naPauta(x)) { PAUTA.push(x); n++; } });
+      gravaLista("pauta", PAUTA); mostraPauta();
+      aviso(n + (n === 1 ? " estudo guardado" : " estudos guardados") + " na sua pauta.");
+      vai("#/p");
+    },
+    "envia-pauta": function () { compartilha("Pauta de estudos da emergência", "#/p/" + PAUTA.join(",")); },
+    "envia-ficha": function () {
+      var f = D.fichas[fichaAtual];
+      if (f) compartilha(f.apelido + " (" + f.ano + ")", "#/f/" + f.id);
+    },
+    "copia-ref": function () {
+      var f = D.fichas[fichaAtual];
+      if (f) copia(f.apelido + ". " + (f.nome_completo || f.titulo_artigo || "") + ". " + (f.referencia || "") + ". " + f.link, "Referência copiada.");
+    },
+    "abre-todos": function (b) {
+      var ds = b.closest(".decisao").querySelectorAll("details.mais"), abrir = false;
+      cada(ds, function (d) { if (!d.open) abrir = true; });
+      cada(ds, function (d) { d.open = abrir; });
+      b.textContent = abrir ? "Fechar todos os resumos" : "Abrir todos os resumos";
+    },
+    "revela-um": function (b) {
+      b.parentNode.classList.remove("coberta");
+      b.remove();
+      var todos = document.getElementById("revelar");
+      if (todos && !tela.querySelector(".coberta")) todos.remove();
+    },
+    "revela-tudo": function (b) {
+      cada(tela.querySelectorAll(".coberta"), function (s) { s.classList.remove("coberta"); var r = s.querySelector(".revela-um"); if (r) r.remove(); });
+      b.remove();
+    }
+  };
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-acao]");
+    if (b && ACOES[b.getAttribute("data-acao")]) { ACOES[b.getAttribute("data-acao")](b); return; }
+    var doca = ev.target.closest && ev.target.closest("button[data-doca]");
+    if (doca) abrePaleta(doca.getAttribute("data-doca") === "decisoes" ? temaNaTela : null);
+  });
+  document.getElementById("abre-busca").addEventListener("click", function () { abrePaleta(null); });
+  botaoEsquema.addEventListener("click", alternaEsquema);
   tela.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest("a.voltar")) { porHistorico = true; return; }
     var a = ev.target.closest && ev.target.closest('a[href^="#/f/"]');
     if (!a) return;
-    if (a.closest(".achados")) campo.value = "";
+    if (a.closest(".ficha")) {
+      // dentro da ficha (sequência e vizinhos): mesma sequência, a tela desliza no sentido certo
+      var p = +a.getAttribute("data-pos");
+      if (fichaSeq && !isNaN(p) && p !== fichaSeq.pos) raiz.setAttribute("data-dir", p > fichaSeq.pos ? "frente" : "tras");
+      return;
+    }
+    var dec = a.closest(".decisao"), pl = a.closest(".pauta-lista");
+    fixaContexto(dec ? { tipo: "decisao", id: dec.id.slice(2) } :
+                 pl ? { tipo: "pauta", ids: JSON.parse(pl.getAttribute("data-ids")), href: location.hash } : null);
     // marca o nome clicado para ele viajar até o título da ficha
     var nome = a.classList.contains("estudo") ? a : a.querySelector(".nome");
     soltaNomes();
     if (nome) nome.style.viewTransitionName = "estudo";
   });
-  // Clicar na marca ou numa aba de tema sai da busca, mesmo que o endereço não mude.
-  document.querySelector(".topo").addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest("a");
-    if (!a || !campo.value) return;
-    campo.value = "";
-    setTimeout(rota, 0);
-  });
-  // No início, passar o mouse numa aba de tema acende os pontos daquele tema na faixa.
+  // No início, passar o mouse numa aba ou num bloco de tema acende os pontos daquele tema na faixa.
   nav.addEventListener("mouseover", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[data-t]");
     focaFaixa(a ? a.getAttribute("data-t") : null);
@@ -832,7 +1446,64 @@ td:first-child { font-weight: 650; }
     var c = ev.target.closest && ev.target.closest(".capa[data-t]");
     focaFaixa(c ? c.getAttribute("data-t") : null);
   });
+
+  // ---------- teclado ----------
+  function moveCursor(delta) {
+    var itens = tela.querySelectorAll(".linha > li");
+    if (!itens.length) return;
+    if (cursor < 0) {
+      // começa no primeiro estudo que está na tela
+      var meio = window.innerHeight * 0.3;
+      cursor = 0;
+      for (var i = 0; i < itens.length; i++) { if (itens[i].getBoundingClientRect().top >= meio - 80) { cursor = i; break; } }
+    } else cursor = Math.max(0, Math.min(itens.length - 1, cursor + delta));
+    cada(itens, function (li, n) { li.classList.toggle("cursor", n === cursor); });
+    itens[cursor].scrollIntoView({ block: "center", behavior: semMovimento.matches ? "auto" : "smooth" });
+    // o foco vai junto, para o Enter abrir a ficha marcada
+    itens[cursor].querySelector("a.estudo").focus({ preventScroll: true });
+  }
+  function noCursor() { return cursor >= 0 ? tela.querySelectorAll(".linha > li")[cursor] : null; }
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && (ev.key === "k" || ev.key === "K")) { ev.preventDefault(); abrePaleta(null); return; }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || paleta.open || ajuda.open) return;
+    var alvo = ev.target;
+    if (alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.tagName === "SELECT" || alvo.isContentEditable)) return;
+    var k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key, li;
+    if (k === "/") { ev.preventDefault(); abrePaleta(null); }
+    else if (k === "?") { ev.preventDefault(); ajuda.showModal(); }
+    else if (k === "t") alternaEsquema();
+    else if (k === "d") alternaDiscussao();
+    else if (fichaAtual) {
+      if (k === "ArrowRight") vizinho(1);
+      else if (k === "ArrowLeft") vizinho(-1);
+      else if (k === "s") alternaPauta(fichaAtual);
+      else if (k === "r") revelaProxima();
+    } else if (temaNaTela) {
+      if (k === "j") moveCursor(1);
+      else if (k === "k") moveCursor(-1);
+      else if ((li = noCursor())) {
+        if (k === "x") { var d = li.querySelector("details.mais"); d.open = !d.open; }
+        else if (k === "s") alternaPauta(li.getAttribute("data-f"));
+      }
+    }
+  });
+
+  // ---------- dedo: arrastar para o lado troca de estudo dentro da ficha ----------
+  var toque = null;
+  tela.addEventListener("touchstart", function (ev) {
+    toque = null;
+    if (!fichaSeq || ev.touches.length !== 1 || (ev.target.closest && ev.target.closest(".tabela, .trilha"))) return;
+    toque = { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+  }, { passive: true });
+  tela.addEventListener("touchend", function (ev) {
+    if (!toque) return;
+    var t = ev.changedTouches[0], dx = t.clientX - toque.x, dy = t.clientY - toque.y;
+    toque = null;
+    if (Math.abs(dx) > 64 && Math.abs(dy) < 50 && Math.abs(dx) > 2.2 * Math.abs(dy)) vizinho(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   window.addEventListener("hashchange", troca);
+  window.addEventListener("offline", function () { aviso("Sem rede: você está na cópia guardada neste aparelho."); });
 
   // A altura do cabeçalho muda com a largura da tela; âncoras e colunas fixas dependem dela.
   var topo = document.querySelector(".topo");
@@ -840,13 +1511,19 @@ td:first-child { font-weight: 650; }
   if ("ResizeObserver" in window) new ResizeObserver(medeTopo).observe(topo);
   window.addEventListener("resize", medeTopo);
 
-  if (window.matchMedia && window.matchMedia("(min-width: 48rem)").matches) campo.placeholder = "Buscar estudo, droga ou tema";
+  cada(document.querySelectorAll("i[data-ic]"), function (el) { el.outerHTML = ic(el.getAttribute("data-ic")); });
+  if (/Mac|iPhone|iPad/.test(navigator.platform || "")) {
+    document.getElementById("tecla-busca").textContent = "⌘K";
+    cada(ajuda.querySelectorAll("kbd"), function (k) { if (k.textContent === "Ctrl K") k.textContent = "⌘K"; });
+  }
   document.getElementById("rodape").textContent =
     "Acervo pessoal para ensino no plantão. Não substitui a leitura dos artigos nem os protocolos do serviço. Gerado em " +
     D.gerado_em.split("-").reverse().join("/") + ".";
+  aplicaEsquema(esquema);
   marcaNav("");
   medeTopo();
   rota();
+  mostraPauta();
 
   if (location.protocol === "https:" && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js").catch(function () {});

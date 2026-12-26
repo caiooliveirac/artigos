@@ -28,6 +28,7 @@ fichas/<tema>/<id>.md         uma ficha por estudo (todo estudo do tema tem a su
 scripts/build.py              gera o site a partir de temas/ e fichas/
 scripts/modelo.html           página (HTML, CSS e JS) onde o build embute os dados
 scripts/fontes/               as duas fontes do site (licença OFL), embutidas pelo build
+scripts/icones/               ícones do aplicativo (o build copia para site/ e escreve o manifesto)
 scripts/sw.js                 guarda a página para abrir sem rede
 site/                         saída do build — NUNCA editar à mão
 infra/worker.js               Worker do Cloudflare que serve o site
@@ -140,6 +141,28 @@ Regras do desenho, para qualquer mudança visual continuar parecendo o mesmo sit
   comportamento seco nos navegadores que não os suportam.
 - O cabeçalho de segurança do Worker precisa de `font-src data:` para as fontes
   embutidas carregarem; sem isso o site cai nas fontes do sistema.
+
+## Interação
+
+Tudo em JavaScript puro dentro de `scripts/modelo.html`, sem biblioteca e sem servidor.
+
+- **Paleta** (`Ctrl K`, `/`, o campo do cabeçalho ou "Buscar" na doca do celular):
+  uma busca só para estudo, decisão, tema e comando, com setas e Enter. Não há
+  mais resultado de busca dentro da página.
+- **Sequência na ficha**: a ficha sabe de onde foi aberta (uma decisão ou a pauta)
+  e oferece anterior e próximo por botão, setas do teclado e arrastar o dedo.
+- **Pauta**: estudos marcados com a estrela para a discussão do plantão. Fica só
+  no aparelho (localStorage) e vira link (`#/p/id1,id2`) para mandar aos internos.
+  Nenhum dado sai do navegador.
+- **Modo discussão**: cobre Frase de plantão, Resumo, Resultados e Segurança, e
+  revela uma parte por vez.
+- **Voltar** (do navegador ou o link da ficha) devolve a rolagem e os resumos abertos.
+- **Aparência** automática, clara ou escura, pelo botão do cabeçalho.
+- **Atalhos de teclado**: a lista está no próprio site, na tecla `?`. Atalho novo
+  entra lá também.
+- **Aplicativo**: `site/app.webmanifest` e os ícones permitem instalar no celular.
+  O Worker só entrega os caminhos listados em `ARQUIVOS`; arquivo novo em `site/`
+  precisa entrar lá e o Worker precisa ser reenviado.
 
 ## Fases do projeto
 

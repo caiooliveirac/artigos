@@ -261,6 +261,19 @@ def main():
     pagina = modelo.replace("/*__FONTES__*/", css_fontes()).replace("/*__DADOS__*/", embutido)
     (SAIDA / "index.html").write_text(pagina, encoding="utf-8")
     (SAIDA / "sw.js").write_text((RAIZ / "scripts" / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
+    # Para o celular instalar o site como aplicativo: manifesto e ícones.
+    icones = sorted((RAIZ / "scripts" / "icones").glob("icone-*.png"))
+    for icone in icones:
+        (SAIDA / icone.name).write_bytes(icone.read_bytes())
+    manifesto = {
+        "name": "Estudos da emergência", "short_name": "Estudos", "lang": "pt-BR",
+        "description": "Os estudos por trás da conduta em medicina de emergência.",
+        "start_url": "/", "scope": "/", "display": "standalone",
+        "background_color": "#F9FAFC", "theme_color": "#141A26",
+        "icons": [{"src": "/" + i.name, "sizes": "{0}x{0}".format(i.stem.split("-")[1]), "type": "image/png",
+                   "purpose": "any maskable"} for i in icones if i.stem.split("-")[1] in ("192", "512")],
+    }
+    (SAIDA / "app.webmanifest").write_text(json.dumps(manifesto, ensure_ascii=False, indent=1), encoding="utf-8")
     n_estudos = len({e["pmid"] for t in temas for d in t["decisoes"] for e in d["estudos"]})
     n_dec = sum(len(t["decisoes"]) for t in temas)
     tamanho = (SAIDA / "index.html").stat().st_size
