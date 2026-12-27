@@ -310,6 +310,11 @@ a.estudo:hover { background-size: 100% 2px; }
 .mais summary:hover { background: oklch(var(--Lt) calc(var(--croma) * var(--Ct) * 1.7) var(--matiz)); }
 .mais .resumo { padding-top: 0.7rem; }
 .mais .resumo p { margin: 0 0 0.55rem; max-width: 36rem; }
+.mais .rotulo { font-weight: 650; margin: 0.8rem 0 0.2rem; }
+.comentarios { list-style: none; padding: 0 !important; margin: 0 0 0.6rem; max-width: 37rem; }
+.comentarios li { margin: 0 0 0.5rem; }
+.comentarios a { font-weight: 650; }
+.comentarios span { color: var(--suave); }
 .mais .fonte, .secao .fonte { color: var(--suave); font-size: 0.88rem; margin: 0 0 0.3rem; max-width: 36rem; }
 /* O resumo abre e fecha com altura animada onde o navegador sabe fazer; nos outros, só aparece. */
 @supports selector(::details-content) {
@@ -626,7 +631,8 @@ td:first-child { font-weight: 650; }
   var ajuda = document.getElementById("ajuda");
   var OCULTAVEIS = ["Frase de plantão", "Resumo", "Resultados", "Segurança"];
   var TIPOS = { ecr: "Ensaio randomizado", metanalise: "Metanálise", observacional: "Observacional",
-                "regra-de-decisao": "Regra de decisão", diretriz: "Diretriz" };
+                "regra-de-decisao": "Regra de decisão", diretriz: "Diretriz",
+                "ensaio-controlado": "Ensaio controlado" };
   var semMovimento = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var comMouse = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
   var IC = {
@@ -950,6 +956,12 @@ td:first-child { font-weight: 650; }
     return '<p class="fonte">' + origem + errata +
       (comLink ? ' <a href="' + esc(f.link) + '" rel="noopener">Abrir o artigo</a>' : "") + "</p>";
   }
+  // Revisões de outros sites sobre o estudo (campo "comentarios" da ficha).
+  function htmlComentarios(f) {
+    return '<ul class="comentarios">' + f.comentarios.map(function (c) {
+      return '<li><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.site) + "</a> <span>" + esc(c.nota) + ".</span></li>";
+    }).join("") + "</ul>";
+  }
   function htmlEstrela(id) {
     return '<button class="estrela" type="button" data-acao="pauta" data-f="' + esc(id) + '" aria-pressed="false">' + ic("estrela") + "</button>";
   }
@@ -961,7 +973,8 @@ td:first-child { font-weight: 650; }
         '<div class="cab"><div class="nomes"><a class="estudo" href="#/f/' + esc(e.ficha) + '">' + esc(e.apelido) + "</a>" + tipo +
         '<span class="papel">' + esc(e.papel) + ".</span></div>" + htmlEstrela(e.ficha) + "</div>" +
         '<details class="mais"><summary>Como o estudo chegou a isso</summary><div class="resumo">' + f.resumo + "</div>" +
-        fonteResumo(f, true) + "</details></div></li>";
+        fonteResumo(f, true) +
+        (f.comentarios.length ? '<p class="rotulo">O que outros dizem</p>' + htmlComentarios(f) : "") + "</details></div></li>";
     }).join("");
     var ferramentas = d.estudos.length > 1 ?
       '<p class="ferramentas"><button class="texto-b" type="button" data-acao="abre-todos">Abrir todos os resumos</button></p>' : "";
@@ -1092,6 +1105,13 @@ td:first-child { font-weight: 650; }
         (cobrir ? '<button class="acao-b revela-um" type="button" data-acao="revela-um">' + ic("olho") + "Revelar</button>" : "") +
         '<div class="conteudo">' + s.html + (s.titulo === "Resumo" ? fonteResumo(f, false) : "") + "</div></section>";
     }).join("");
+    if (f.comentarios.length) {
+      if (discussao) cobertas++;
+      secoes += '<section class="secao resultado' + (discussao ? " coberta" : "") + '"><h2>O que outros dizem</h2>' +
+        (discussao ? '<button class="acao-b revela-um" type="button" data-acao="revela-um">' + ic("olho") + "Revelar</button>" : "") +
+        '<div class="conteudo">' + htmlComentarios(f) +
+        '<p class="fonte">Opinião de cada site, em inglês. Não substitui o artigo. O EM:RAP pode pedir assinatura.</p></div></section>';
+    }
     var trilha = "", vizinhos = "";
     if (seq && seq.ids.length > 1) {
       trilha = '<nav class="trilha" aria-label="' + seq.rotulo + '">' + seq.ids.map(function (x, i) {

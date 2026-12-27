@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [dawn, janela estendida, 24 horas, mismatch clinico]
+comentarios:
+  - REBEL EM | https://rebelem.com/endovascular-therapy-for-acute-ischemic-stroke-the-new-shiny-toy-in-stroke-care/ | A janela estendida, com DAWN e DEFUSE 3
 ---
 
 # DAWN (2018)

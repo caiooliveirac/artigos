@@ -15,6 +15,10 @@ leitura: resumo
 acesso: verificar
 avisos: []
 busca: [consept, levetiracetam, fenitoina, crianca]
+comentarios:
+  - First10EM | https://first10em.com/consept-and-eclipse/ | ConSEPT e EcLiPSE juntos
+  - St Emlyn's | https://www.stemlynsblog.org/jc-enter-sandman-which-agent-as-second-line-in-paediatric-status-epilepticus/ | Journal club dos dois ensaios
+  - REBEL EM | https://rebelem.com/rebel-cast-ep71-2nd-line-therapy-for-pediatric-status-epilepticus-eclipse-consept/ | Podcast sobre os dois ensaios
 ---
 
 # ConSEPT (2019)

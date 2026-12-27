@@ -15,6 +15,10 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [peitho, tenecteplase, risco intermediario]
+comentarios:
+  - EMCrit | https://emcrit.org/emcrit/pulmonary-embolism-treatment-team/ | Opções de tratamento e times de TEP
+  - EMCrit | https://emcrit.org/emnerd/em-nerd-case-shadowy-spector/ | O seguimento de longo prazo do PEITHO
+  - REBEL EM | https://rebelem.com/episode-38-do-all-submassive-pes-require-treatment-with-thrombolysis/ | Podcast: trombolisar todo TEP submaciço?
 ---
 
 # PEITHO (2014)

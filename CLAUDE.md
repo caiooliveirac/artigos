@@ -49,6 +49,13 @@ decisões previstas; aparece na barra de temas como "em preparo". O campo `ordem
 define a posição do tema na barra, `curto` é o nome que aparece nela e `matiz`
 (0 a 359, graus do círculo de cores) é a cor do tema no site.
 
+O campo `comentarios` (opcional) liga a ficha a revisões de outros sites: The Bottom
+Line, EMCrit, First10EM, REBEL EM, St Emlyn's, LITFL, EM:RAP e semelhantes. É uma
+linha `Site | https://... | do que trata` por revisão. Regras: a URL vem de busca
+feita na hora, nunca de memória; a nota é texto próprio, curta e sem número; e
+comentário nunca é fonte de número, que continua vindo do artigo. No site aparece
+como "O que outros dizem", coberto no modo discussão.
+
 O build lê os arquivos por formato. Em `temas/<tema>.md`, cada decisão é um
 `## N. Pergunta`, seguido do id entre crases, de uma linha `**Conduta (...):**`
 e de uma tabela de nove colunas (Estudo, Ano, Revista, Papel, Ficha, Acesso,
@@ -79,7 +86,7 @@ A ficha descreve a figura e aponta a página do PDF; o recorte vive só no acerv
 4. **NNT e NNH são calculados por código**, a partir da diferença absoluta de risco,
    arredondados para cima, e só para desfechos com diferença estatisticamente
    significativa. Nunca estimar de cabeça.
-5. **Tipo de evidência é obrigatório**: `ecr`, `metanalise`, `observacional`,
+5. **Tipo de evidência é obrigatório**: `ecr`, `ensaio-controlado` (sem randomização), `metanalise`, `observacional`,
    `regra-de-decisao` ou `diretriz`. Quando não existe ECR sobre a decisão,
    isso é dito no tema, com o porquê.
 6. **Identidade do artigo conferida**: DOI e PMID vêm do PubMed/Crossref, nunca
@@ -173,8 +180,8 @@ Tudo em JavaScript puro dentro de `scripts/modelo.html`, sem biblioteca e sem se
       apelido, resumo que abre sob cada estudo, fichas, modo discussão, abre sem rede
 - [ ] Fase 4 — escala por tema. No ar em rascunho, só com resumo: TEP, sepse,
       edema agudo de pulmão, IAM, dissecção aórtica, hemorragia digestiva,
-      cetoacidose diabética, status epilepticus e intoxicações (102 estudos).
-      Trauma está em preparo. Faltam PCR, via aérea e o que o Caio pedir.
+      cetoacidose diabética, status epilepticus, intoxicações e trauma (129 estudos).
+      Faltam PCR, via aérea e o que o Caio pedir.
       As listas desses temas foram propostas pelo agente e ainda não passaram
       pelo corte do Caio (checkpoint 1).
 

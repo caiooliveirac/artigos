@@ -18,6 +18,9 @@ avisos:
 busca: [mr clean, mrclean, mr-clean, trombectomia, stent retriever, intra-arterial, endovascular, holanda]
 antes: [ims3]
 depois: [escape, extendia, swiftprime, revascat, hermes, dawn, defuse3]
+comentarios:
+  - EMCrit | https://emcrit.org/emnerd/secondary-examination-adventure-cardboard-box/ | Leitura cética, situando o ensaio depois dos negativos
+  - REBEL EM | https://rebelem.com/endovascular-therapy-for-acute-ischemic-stroke/ | Compara o MR CLEAN com ensaios que vieram depois
 ---
 
 # MR CLEAN (2015)

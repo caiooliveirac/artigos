@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [arise, egdt]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/arise/ | Compara os ensaios de EGDT numa tabela
 ---
 
 # ARISE (2014)

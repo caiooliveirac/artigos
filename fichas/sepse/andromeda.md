@@ -16,6 +16,8 @@ acesso: pmc
 pmc: PMC6439620
 avisos: []
 busca: [andromeda, andromeda shock, enchimento capilar, lactato]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/andromeda-shock/ | Avaliação crítica do ensaio
 ---
 
 # ANDROMEDA-SHOCK (2019)

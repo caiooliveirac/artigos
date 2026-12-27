@@ -15,6 +15,9 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [ecass, ecass 3, ecass iii, janela 4.5 horas]
+comentarios:
+  - First10EM | https://first10em.com/thrombolytics-for-stoke/ | Revisão ensaio por ensaio da trombólise no AVC
+  - REBEL EM | https://rebelem.com/thrombolysis-in-acute-ischemic-stroke-now-we-have-no-positive-rcts/ | As reanálises que questionam NINDS e ECASS III
 ---
 
 # ECASS III (2008)

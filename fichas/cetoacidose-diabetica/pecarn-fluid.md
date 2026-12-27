@@ -16,6 +16,8 @@ acesso: pmc
 pmc: PMC6051773
 avisos: []
 busca: [pecarn, fluid, edema cerebral, crianca]
+comentarios:
+  - REBEL EM | https://rebelem.com/pediatric-dka-do-fluids-really-matter/ | Avaliação crítica do ensaio
 ---
 
 # PECARN FLUID (2018)

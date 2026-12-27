@@ -85,6 +85,7 @@ Lista de decisões e de estudos. **Rascunho.**
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | ANDROMEDA-SHOCK | 2019 | JAMA | Enchimento capilar contra lactato | [resumo](../fichas/sepse/andromeda.md) | livre no PubMed Central (PMC6439620) | — | [10.1001/jama.2019.0071](https://doi.org/10.1001/jama.2019.0071) | 30772908 |
+| ANDROMEDA-SHOCK-2 | 2025 | JAMA | Protocolo guiado por enchimento capilar venceu, puxado por menos tempo de suporte | [resumo](../fichas/sepse/andromeda2.md) | livre no PubMed Central (PMC12573117) | — | [10.1001/jama.2025.20402](https://doi.org/10.1001/jama.2025.20402) | 41159835 |
 
 ## 7. Em quanto tempo dar o antibiótico?
 

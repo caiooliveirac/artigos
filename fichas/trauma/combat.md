@@ -1,0 +1,32 @@
+---
+id: combat
+apelido: "COMBAT"
+titulo_artigo: "Plasma-first resuscitation to treat haemorrhagic shock during emergency ground transportation in an urban area: a randomised trial"
+ano: 2018
+revista: Lancet
+referencia: "Lancet 2018;392:283-291"
+doi: 10.1016/S0140-6736(18)31553-8
+pmid: "30032977"
+tema: trauma
+decisoes: [trauma-antes-do-hospital]
+tipo_evidencia: ecr
+status: rascunho
+leitura: resumo
+acesso: pmc
+avisos: []
+busca: [combat, plasma, ambulancia]
+comentarios:
+  - First10EM | https://first10em.com/combat-moore-2018/ | Critica o tamanho de efeito que o estudo esperava achar
+  - REBEL EM | https://rebelem.com/rebel-cast-ep60-combat-and-pamper-prehospital-plasma-in-trauma/ | PAMPer e COMBAT lado a lado
+---
+
+# COMBAT (2018)
+
+## Resumo
+
+144 pacientes em choque hemorrágico atendidos por ambulância terrestre em Denver foram randomizados para plasma ou soro fisiológico; 125 entraram na análise principal (65 e 60). Mediana de transporte: 19 contra 16 minutos. Mortalidade em 28 dias: 15% contra 10% (p = 0,37). Interrompido por futilidade.
+
+## Perguntas para o interno
+
+1. Compare com o PAMPer: mesma intervenção, resultado oposto. O que difere entre os dois?
+2. Com esse número de pacientes, o estudo conseguiria detectar uma diferença realista?

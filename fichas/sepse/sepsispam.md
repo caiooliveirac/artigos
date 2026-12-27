@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [sepsispam, pam alvo, pressao alvo]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/sepsispam/ | Discute o alvo de pressão no hipertenso crônico
 ---
 
 # SEPSISPAM (2014)

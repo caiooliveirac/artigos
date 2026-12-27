@@ -135,6 +135,17 @@ def secoes_html(corpo):
 
 # ---------- leitura do repositório ----------
 
+def ler_comentarios(meta, caminho):
+    """Campo opcional 'comentarios': uma linha 'Site | https://... | do que trata' por revisão externa."""
+    saida = []
+    for linha in meta.get("comentarios", []):
+        partes = [p.strip() for p in str(linha).split("|")]
+        if len(partes) != 3 or not all(partes) or not partes[1].startswith("https://"):
+            sys.exit(f"{caminho}: comentário fora do formato 'Site | https://... | do que trata': {linha!r}")
+        saida.append({"site": partes[0], "url": partes[1], "nota": partes[2]})
+    return saida
+
+
 def ler_fichas():
     fichas = {}
     for caminho in sorted((RAIZ / "fichas").glob("*/*.md")):
@@ -152,6 +163,7 @@ def ler_fichas():
             sys.exit(f"{caminho}: falta a seção '## Resumo'")
         meta["secoes"] = [{"titulo": s["titulo"], "html": s["html"]} for s in secoes]
         meta["resumo"] = next(s["html"] for s in secoes if s["titulo"] == "Resumo")
+        meta["comentarios"] = ler_comentarios(meta, caminho)
         # ficha completa = já tem PICO, resultados etc.; senão é só o parágrafo-resumo
         meta["completa"] = "PICO" in titulos
         # artigo antigo sem DOI no PubMed: o link vai para a página do PubMed

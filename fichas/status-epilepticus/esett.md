@@ -16,6 +16,9 @@ acesso: pmc
 pmc: PMC7098487
 avisos: []
 busca: [esett, levetiracetam, fosfenitoina, valproato]
+comentarios:
+  - First10EM | https://first10em.com/esett/ | Leitura crítica: nenhuma das opções de segunda linha é boa
+  - EMCrit | https://emcrit.org/pulmcrit/esett/ | PulmCrit: igualmente boas ou igualmente ruins?
 ---
 
 # ESETT (2019)

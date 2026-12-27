@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [promise, egdt]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/promise/ | Avaliação crítica do ensaio
 ---
 
 # ProMISe (2015)

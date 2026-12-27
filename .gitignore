@@ -4,3 +4,4 @@ acervo/
 
 # Sistema
 .DS_Store
+__pycache__/

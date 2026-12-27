@@ -16,6 +16,8 @@ acesso: verificar
 avisos:
   - "Errata publicada: Lancet. 2017 Jul 15;390(10091):230. doi: 10.1016/S0140-6736(17)31749-X. Conferir se altera algum número."
 busca: [years, dimero]
+comentarios:
+  - REBEL EM | https://rebelem.com/the-years-study-simplified-diagnostic-approach-to-pe/ | Avaliação crítica do algoritmo
 ---
 
 # YEARS (2017)

@@ -16,6 +16,11 @@ acesso: pmc
 pmc: PMC7306161
 avisos: []
 busca: [halt it, haltit, tranexamico, transamin]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/halt-it/ | Nota a mistura de sangramento alto e baixo
+  - First10EM | https://first10em.com/halt-it-trial/ | Mudou a prática do autor, que antes usava
+  - REBEL EM | https://rebelem.com/rebel-cast-ep85-the-halt-it-trial-txa-in-acute-gi-bleeds/ | Podcast e texto sobre o ensaio
+  - St Emlyn's | https://www.stemlynsblog.org/halt-it-st-emlyns/ | Discute a mudança do desfecho durante o estudo
 ---
 
 # HALT-IT (2020)

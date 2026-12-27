@@ -15,6 +15,8 @@ leitura: resumo
 acesso: verificar
 avisos: []
 busca: [avoid, oxigenio]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/avoid/ | Avaliação crítica do ensaio
 ---
 
 # AVOID (2015)

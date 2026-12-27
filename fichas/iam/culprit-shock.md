@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [culprit, culprit shock, choque cardiogenico]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/culprit-shock-one-year-follow-up/ | Avaliação do seguimento de um ano
 ---
 
 # CULPRIT-SHOCK (2017)

@@ -16,6 +16,8 @@ acesso: revista-livre
 avisos:
   - "Errata publicada: N Engl J Med. 2013 Jun 13;368(24):2341. Conferir se altera algum número."
 busca: [villanueva, transfusao restritiva, hemoglobina 7]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/villanueva/ | Alerta: todos fizeram endoscopia cedo, o que limita a generalização
 ---
 
 # Villanueva (2013)

@@ -36,6 +36,7 @@ Lista de decisões e de estudos. **Rascunho.**
 |---|---|---|---|---|---|---|---|---|
 | Cotter | 1998 | Lancet | Nitrato em bolos repetidos reduziu a intubação | [resumo](../fichas/eap/cotter.md) | verificar | — | [10.1016/S0140-6736(97)08417-1](https://doi.org/10.1016/S0140-6736%2897%2908417-1) | 9482291 |
 | GALACTIC | 2019 | JAMA | Vasodilatação intensiva na enfermaria não ajudou | [resumo](../fichas/eap/galactic.md) | livre no PubMed Central (PMC6990838) | — | [10.1001/jama.2019.18598](https://doi.org/10.1001/jama.2019.18598) | 31846016 |
+| Siddiqua (nitrato em dose alta) | 2024 | Emerg Med J | Nitroglicerina em dose alta resolveu os sintomas mais cedo; estudo pequeno e aberto | [resumo](../fichas/eap/scape-gtn.md) | verificar | — | [10.1136/emermed-2023-213285](https://doi.org/10.1136/emermed-2023-213285) | 38050078 |
 
 ## 3. Furosemida em bolo ou infusão, dose baixa ou alta?
 

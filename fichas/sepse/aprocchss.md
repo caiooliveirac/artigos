@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [aprocchss, fludrocortisona, corticoide]
+comentarios:
+  - REBEL EM | https://rebelem.com/aprocchss-more-on-steroids-in-septic-shock/ | Discute a fragilidade do resultado e compara com o ADRENAL
 ---
 
 # APROCCHSS (2018)

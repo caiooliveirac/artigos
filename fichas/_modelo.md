@@ -9,12 +9,14 @@ doi: 10.xxxx/xxxxx
 pmid: "00000000"
 tema: id-do-tema
 decisoes: [id-da-decisao]
-tipo_evidencia: ecr            # ecr | metanalise | observacional | regra-de-decisao | diretriz
+tipo_evidencia: ecr            # ecr | ensaio-controlado (sem randomização) | metanalise | observacional | regra-de-decisao | diretriz
 status: rascunho               # rascunho | validado (só o Caio muda para validado)
 leitura: resumo                # resumo | integra
 acesso: verificar              # pmc | revista-livre | pago | verificar
 avisos: []                     # erratas, retratação, expressão de preocupação
 busca: [apelido, variações, palavras que o Caio digitaria no plantão]
+comentarios:                   # opcional; revisões de outros sites: Site | https://... | do que trata
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/exemplo/ | Avaliação crítica do ensaio
 antes: []                      # ids dos estudos que este sucede
 depois: []                     # ids dos estudos que ampliaram ou contradisseram este
 ---

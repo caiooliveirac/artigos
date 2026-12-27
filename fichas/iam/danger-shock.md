@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [danger, impella, choque cardiogenico]
+comentarios:
+  - REBEL EM | https://rebelem.com/danger-shock-trial-microaxial-flow-pump-or-standard-care-in-infarct-related-cardiogenic-shock/ | Pesa a mortalidade menor contra mais eventos adversos
 ---
 
 # DanGer Shock (2024)

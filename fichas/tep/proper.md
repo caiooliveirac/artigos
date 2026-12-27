@@ -16,6 +16,8 @@ acesso: pmc
 pmc: PMC5838786
 avisos: []
 busca: [proper, perc]
+comentarios:
+  - EMCrit | https://emcrit.org/emnerd/em-nerd-case-diagnostic-absurdity/ | Usa o ensaio para criticar o excesso de investigação de TEP
 ---
 
 # PROPER (2018)

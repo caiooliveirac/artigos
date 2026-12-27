@@ -17,6 +17,9 @@ avisos: []
 busca: [ninds, rtpa, rt-pa, tpa, t-pa, alteplase, trombolise 3h, tres horas]
 antes: []
 depois: [ecass3, ist3, emberson, wakeup, extend]
+comentarios:
+  - First10EM | https://first10em.com/thrombolytics-for-stoke/ | Revisão ensaio por ensaio da trombólise no AVC
+  - REBEL EM | https://rebelem.com/thrombolysis-in-acute-ischemic-stroke-now-we-have-no-positive-rcts/ | As reanálises que questionam NINDS e ECASS III
 ---
 
 # NINDS (1995)
