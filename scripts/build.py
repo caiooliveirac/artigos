@@ -179,6 +179,20 @@ def ler_critica(meta, caminho):
     return vieses, contas, efeito
 
 
+SENTIDOS = ("reforca", "enfraquece", "acrescenta")
+
+
+def ler_releituras(meta, caminho):
+    """Campo opcional 'releituras': o que reanálises, revisões e cartas disseram do estudo."""
+    saida = []
+    for linha in meta.get("releituras", []):
+        sentido, quem, doi, texto = _partes(linha, 4, caminho, "reforca|enfraquece|acrescenta | Autor ano, revista | DOI | texto")
+        if sentido not in SENTIDOS or not doi.startswith("10."):
+            sys.exit(f"{caminho}: releitura com sentido ou DOI inválido: {linha!r}")
+        saida.append({"sentido": sentido, "quem": quem, "doi": doi, "texto": texto})
+    return saida
+
+
 def ler_fichas():
     fichas = {}
     for caminho in sorted((RAIZ / "fichas").glob("*/*.md")):
@@ -198,6 +212,7 @@ def ler_fichas():
         meta["resumo"] = next(s["html"] for s in secoes if s["titulo"] == "Resumo")
         meta["comentarios"] = ler_comentarios(meta, caminho)
         meta["vieses"], meta["contas"], meta["efeito"] = ler_critica(meta, caminho)
+        meta["releituras"] = ler_releituras(meta, caminho)
         meta["lacuna"] = str(meta.get("lacuna") or "")
         # ficha completa = já tem PICO, resultados etc.; senão é só o parágrafo-resumo
         meta["completa"] = "PICO" in titulos

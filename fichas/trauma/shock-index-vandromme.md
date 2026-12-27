@@ -19,6 +19,8 @@ vieses:
   - Definição | nulo | Exigir mais de 10 unidades em 24 horas deixa de fora quem sangrou até morrer antes disso | desenho
   - Quem entrou | incerto | Só trauma contuso com pressão acima de 90; não vale automaticamente para o penetrante | resumo
 lacuna: "Acionar o protocolo pelo índice da cena muda o desfecho, ou só prevê?"
+releituras:
+  - acrescenta | Carsetti 2023, Crit Care | 10.1186/s13054-023-04386-w | Metanálise de 35 estudos: para transfusão maciça, sensibilidade de 0,68 e especificidade de 0,84. Os autores veem papel limitado como critério único
 ---
 
 # Shock index pré-hospitalar (Vandromme) (2011)

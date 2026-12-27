@@ -65,6 +65,10 @@ como "O que outros dizem", coberto no modo discussão.
   fragilidade. Só entra contagem do artigo ou reconstruída sem ambiguidade da
   porcentagem; `perdas` é quem ficou sem o desfecho.
 - `efeito`: medida e intervalo. Dois ou mais na mesma decisão viram gráfico.
+- `releituras`: reanálises, metanálises, revisões e cartas que respondem ao estudo,
+  achadas no PubMed. O sentido (`reforca`, `enfraquece`, `acrescenta`) é em relação à
+  conclusão do estudo. Procurar os dois lados: crítica sem a resposta a ela engana.
+  Todo número tem de constar do resumo do artigo citado, conferido por script.
 - `lacuna`: a pergunta que o estudo deixa aberta. Todas aparecem em `#/l`.
 
 No tema, depois da Conduta, `**Confiança:** alta|moderada|baixa. Por quê` e

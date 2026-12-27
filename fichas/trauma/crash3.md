@@ -28,6 +28,8 @@ lacuna: "Um ensaio só com TCE leve a moderado, tratado na primeira hora, confir
 contas:
   - Morte ligada ao TCE, tratados em até 3 horas | Tranexâmico | 855 | 4613 | Placebo | 892 | 4514 | 75
 efeito: "Morte ligada ao TCE, 28 dias | RR | 0.94 | 0.86 | 1.02"
+releituras:
+  - acrescenta | Osawa 2025, Br J Surg | 10.1093/bjs/znaf079 | Análise conjunta de CRASH-2 e CRASH-3, com 28.448 pacientes: o maior ganho relativo é até 2 horas, e o maior ganho absoluto, em quem tem pressão e Glasgow baixos
 ---
 
 # CRASH-3 (2019)

@@ -72,7 +72,7 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Confiança:** alta. Mais de 20 mil pacientes com efeito pequeno e consistente no sangramento. No TCE isolado, a confiança cai.
 
-**Lacuna:** Os sobreviventes a mais ficam bem? O PATCH sugere que o ganho de vida não virou ganho de função, e nenhum ensaio foi desenhado para isso.
+**Lacuna:** Os sobreviventes a mais ficam bem? O PATCH sugere que o ganho de vida não virou ganho de função, e no CRASH-2 a melhora funcional só apareceu em quem tinha baixo risco.
 
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Pouco cristaloide e transporte rápido; plasma ou sangue na cena fazem mais sentido em trajeto longo. Não tolerar hipotensão se houver TCE.
 
-**Confiança:** baixa. Três ensaios de sangue ou plasma com resultados opostos, e um de volume de 1994 num só centro.
+**Confiança:** baixa. Três ensaios de sangue ou plasma com resultados opostos. Para volume, uma metanálise de ensaios pequenos favorece a hipotensão permissiva.
 
 **Lacuna:** O tempo de transporte parece decidir quem ganha, mas nenhum destes ensaios randomizou por ele.
 

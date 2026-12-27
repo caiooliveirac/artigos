@@ -21,6 +21,12 @@ depois: [escape, extendia, swiftprime, revascat, hermes, dawn, defuse3]
 comentarios:
   - EMCrit | https://emcrit.org/emnerd/secondary-examination-adventure-cardboard-box/ | Leitura cética, situando o ensaio depois dos negativos
   - REBEL EM | https://rebelem.com/endovascular-therapy-for-acute-ischemic-stroke/ | Compara o MR CLEAN com ensaios que vieram depois
+vieses:
+  - Cegamento | favor | Desenho aberto, e o Rankin foi colhido por telefone. A escala varia entre avaliadores | EMCrit
+  - Comparador | incerto | Quase todos receberam alteplase; o estudo mede o que a trombectomia soma, não o que faz sozinha | resumo
+lacuna: "Quem não pode receber alteplase ganha o mesmo com a trombectomia?"
+contas:
+  - Rankin 3 a 6 em 90 dias | Intervenção | 157 | 233 | Usual | 216 | 267 | -
 ---
 
 # MR CLEAN (2015)

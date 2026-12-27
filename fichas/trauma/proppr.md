@@ -29,6 +29,9 @@ lacuna: "O que importa mais: a proporção certa ou o primeiro hemocomponente ch
 contas:
   - Exsanguinação em 24 horas | 1:1:1 | 31 | 338 | 1:1:2 | 50 | 342 | 0
   - Morte em 24 horas | 1:1:1 | 43 | 338 | 1:1:2 | 58 | 342 | 0
+releituras:
+  - reforca | Lammers 2023, JAMA Netw Open | 10.1001/jamanetworkopen.2023.0421 | Reanálise bayesiana: probabilidade de 93% de o 1:1:1 ser superior em 24 horas e de 87% em 30 dias. O mesmo dado que deu p de 0,12
+  - reforca | Lammers 2023, Trauma Surg Acute Care Open | 10.1136/tsaco-2023-001091 | Com desfechos mais precoces, a probabilidade de benefício foi de 96% em 1 hora e 99% em 3 horas. Análise feita depois do resultado conhecido
 ---
 
 # PROPPR (2015)

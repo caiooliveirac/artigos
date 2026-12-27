@@ -18,6 +18,14 @@ busca: [ecass, ecass 3, ecass iii, janela 4.5 horas]
 comentarios:
   - First10EM | https://first10em.com/thrombolytics-for-stoke/ | Revisão ensaio por ensaio da trombólise no AVC
   - REBEL EM | https://rebelem.com/thrombolysis-in-acute-ischemic-stroke-now-we-have-no-positive-rcts/ | As reanálises que questionam NINDS e ECASS III
+vieses:
+  - Desequilíbrio | favor | O grupo placebo tinha mais AVC prévio e maior gravidade inicial. Ajustado, o benefício deixa de ser significativo | Alper 2020
+  - Análise | favor | As análises ajustadas publicadas só se repetiam com métodos que não estavam no protocolo | Alper 2020
+lacuna: "Sem o ECASS III, a janela de 3 a 4,5 horas se sustentaria só pelas metanálises?"
+contas:
+  - Rankin 2 a 6 em 90 dias | Alteplase | 199 | 418 | Placebo | 221 | 403 | -
+releituras:
+  - enfraquece | Alper 2020, BMJ Evid Based Med | 10.1136/bmjebm-2020-111386 | Reanálise com os dados originais, ajustando AVC prévio e gravidade: nenhum desfecho de eficácia ficou significativo, e o aumento de hemorragia sintomática permaneceu
 ---
 
 # ECASS III (2008)

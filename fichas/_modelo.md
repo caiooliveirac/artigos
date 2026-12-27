@@ -22,6 +22,8 @@ vieses:                        # opcional; Nome | favor, contra, nulo ou incerto
 lacuna: "Pergunta que o estudo deixa aberta"
 contas:                        # opcional; rótulo | grupo | eventos | n | grupo | eventos | n | perdas (ou -)
   - Morte em 28 dias | Droga | 10 | 100 | Placebo | 20 | 100 | -
+releituras:                    # opcional; reforca, enfraquece ou acrescenta | Autor ano, revista | DOI | texto
+  - acrescenta | Autor 2020, Revista | 10.1000/exemplo | O que a reanálise ou revisão disse do estudo
 efeito: "Morte em 28 dias | RR | 0.50 | 0.25 | 1.00"   # opcional; com 2 ou mais na decisão, vira gráfico
 antes: []                      # ids dos estudos que este sucede
 depois: []                     # ids dos estudos que ampliaram ou contradisseram este

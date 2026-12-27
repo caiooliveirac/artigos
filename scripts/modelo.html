@@ -361,6 +361,16 @@ a.estudo:hover { background-size: 100% 2px; }
 .regua-p i { position: absolute; left: 43.37%; top: -4px; bottom: -4px; width: 2px; background: var(--tinta); }
 .regua-p u { position: absolute; top: 50%; width: 1.2rem; height: 1.2rem; margin: -0.6rem 0 0 -0.6rem; border-radius: 50%; background: var(--papel); border: 4px solid var(--tinta); transition: left 0.15s; }
 .placar b { font-size: 1.15rem; } .sig .placar b { color: var(--acento); }
+.balanca { display: flex; gap: 3px; margin: 0 0 0.9rem; max-width: 37rem; font-size: 0.86rem; line-height: 1.2; }
+.balanca span { padding: 0.45rem 0.6rem; min-width: 5.9rem; border-radius: 6px; }
+.balanca span:first-child { border-radius: 12px 6px 6px 12px; } .balanca span:last-child { border-radius: 6px 12px 12px 6px; } .balanca span:only-child { border-radius: 12px; }
+.balanca [data-s="reforca"], [data-s="reforca"] .selo-r { background: var(--ok-fundo); color: var(--ok); }
+.balanca [data-s="enfraquece"], [data-s="enfraquece"] .selo-r { background: var(--rasc-fundo); color: var(--rasc); }
+.balanca [data-s="acrescenta"], [data-s="acrescenta"] .selo-r { background: var(--tinge); color: var(--acento); }
+.secao .releituras { list-style: none; padding: 0; margin: 0; }
+.releituras li { border-top: 1px solid var(--fio); padding: 0.7rem 0; margin: 0; }
+.releituras p { margin: 0; } .releituras .rel-topo { margin-bottom: 0.3rem; }
+.selo-r { font-size: 0.8rem; font-weight: 650; padding: 0.15rem 0.5rem; border-radius: 6px; margin-right: 0.3rem; }
 .lac-tema { font: 720 1.7rem/1.05 var(--exibe); font-stretch: 86%; color: var(--acento); margin: 2rem 0 0.4rem; }
 .lac { border-top: 1.5px solid var(--fio); padding: 0.9rem 0; max-width: 40rem; }
 .lac h3 { margin: 0 0 0.3rem; font-size: 1.08rem; } .lac p { margin: 0 0 0.5rem; }
@@ -1134,6 +1144,18 @@ td:first-child { font-weight: 650; }
         ')</span><i style="--um:' + x(1) + '%"><s style="left:' + x(f.lo) + "%;right:" + (100 - x(f.hi)).toFixed(1) + '%"></s><u style="left:' + x(f.v) + '%"></u></i><small>' + esc(f.rotulo) + "</small></a>";
     }).join("") + "<figcaption>Barra que toca a linha vertical não exclui efeito nulo. Os desfechos e as medidas são diferentes: compare direção e largura, não some.</figcaption></figure>";
   }
+  // O que outros artigos responderam ao estudo. A barra resume quantos reforçam, acrescentam e enfraquecem.
+  var SENTIDOS = { reforca: "Reforça", acrescenta: "Acrescenta", enfraquece: "Enfraquece" };
+  function htmlReleituras(f) {
+    var ordem = ["reforca", "acrescenta", "enfraquece"];
+    return '<div class="balanca">' + ordem.map(function (s) {
+      var n = f.releituras.filter(function (r) { return r.sentido === s; }).length;
+      return n ? '<span data-s="' + s + '" style="flex:' + n + '"><b>' + n + "</b> " + SENTIDOS[s].toLowerCase() + (n > 1 ? "m" : "") + "</span>" : "";
+    }).join("") + '</div><ul class="releituras">' + f.releituras.map(function (r) {
+      return '<li data-s="' + r.sentido + '"><p class="rel-topo"><span class="selo-r">' + SENTIDOS[r.sentido] + '</span> <a href="https://doi.org/' +
+        esc(encodeURI(r.doi)) + '" target="_blank" rel="noopener">' + esc(r.quem) + "</a></p><p>" + esc(r.texto) + ".</p></li>";
+    }).join("") + '</ul><p class="fonte">Em relação à conclusão do estudo. Lido no resumo de cada artigo, salvo quando o viés cita o texto completo. A seleção não é revisão sistemática.</p>';
+  }
   function htmlLacunaDecisao(d) {
     var n = { baixa: 1, moderada: 2, alta: 3 };
     return (d.confianca ? '<div class="confia" data-n="' + n[d.confianca.nivel] + '"><span class="medidor" aria-hidden="true"><i></i><i></i><i></i></span><p><b>Confiança ' +
@@ -1312,6 +1334,7 @@ td:first-child { font-weight: 650; }
     }
     if (f.vieses.length) secoes += secaoExtra("Onde este estudo pode enganar", htmlVieses(f, discussao), false);
     if (f.contas.length) secoes += secaoExtra("Quão frágil é o resultado", htmlFragil(f), discussao);
+    if (f.releituras.length) secoes += secaoExtra("A literatura respondeu", htmlReleituras(f), discussao);
     if (f.lacuna) secoes += secaoExtra("A lacuna que fica", '<p class="lacuna-f">' + esc(f.lacuna) + "</p>", false);
     if (f.comentarios.length) {
       if (discussao) cobertas++;

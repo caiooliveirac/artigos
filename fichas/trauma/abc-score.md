@@ -22,6 +22,8 @@ vieses:
   - Validação | favor | Avaliado de forma retrospectiva num só centro; escore costuma render menos fora de onde nasceu | desenho
   - Operador | incerto | Um dos quatro itens é o FAST, que depende de quem faz | desenho
 lacuna: "Como o escore se comporta na nossa população, com mais trauma penetrante?"
+releituras:
+  - acrescenta | Shih 2019, J Trauma Acute Care Surg | 10.1097/TA.0000000000002372 | Revisão de 45 artigos: sem laboratório, o ABC equilibra acerto e facilidade; o TASH discrimina melhor, mas exige exames
 ---
 
 # ABC score (2009)

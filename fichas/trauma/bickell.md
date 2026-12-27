@@ -22,6 +22,8 @@ vieses:
 lacuna: "Até quantos minutos de transporte vale segurar o volume?"
 contas:
   - Morte até a alta | Volume adiado | 86 | 289 | Volume imediato | 116 | 309 | -
+releituras:
+  - reforca | Tran 2018, J Trauma Acute Care Surg | 10.1097/TA.0000000000001816 | Metanálise de cinco ensaios e 1158 pacientes: menos mortes com hipotensão permissiva (OR 0,70; IC 95% 0,53 a 0,92). Qualidade baixa a moderada, e a maioria sem poder
 ---
 
 # Bickell (1994)

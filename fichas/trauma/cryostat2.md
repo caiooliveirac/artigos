@@ -23,6 +23,9 @@ vieses:
   - Quem entrou | nulo | Tratou todos, sem medir o fibrinogênio antes. Quem não tinha falta dilui quem tinha | desenho
   - Seleção | incerto | 888 pacientes ficaram fora porque não havia equipe de pesquisa disponível | First10EM
 lacuna: "E se o crioprecipitado fosse só para quem chega com fibrinogênio baixo?"
+releituras:
+  - reforca | Burt 2025, Crit Care | 10.1186/s13054-025-05269-y | Metanálise de cinco ensaios de reposição precoce de fibrinogênio: mortalidade sem diferença (OR 1,03; IC 95% 0,68 a 1,56). Evidência de baixa qualidade
+  - reforca | Van Gent 2024, J Am Coll Surg | 10.1097/XCS.0000000000000938 | Subanálise do centro americano, com 49 pacientes: sem ganho em transfusão ou mortalidade. Defende crioprecipitado guiado por exame
 ---
 
 # CRYOSTAT-2 (2023)

@@ -21,6 +21,8 @@ vieses:
   - Sobrevivência | favor | Quem vive mais tempo recebe mais plasma. A análise corrigiu pelo tempo, mas os próprios autores dizem que só a randomização elimina isso | artigo
   - Confusão | incerto | Não se registrou por que cada médico pediu plasma ou plaquetas naquele momento | artigo
 lacuna: "O plasma cedo salva, ou só marca o paciente que já ia viver?"
+releituras:
+  - enfraquece | Ho 2012, Anesthesiology | 10.1097/ALN.0b013e318245c47b | Revisão de 26 estudos observacionais: 11 eram propensos ao viés de sobrevivência a favor do plasma. Sem ensaio randomizado, a evidência era inconclusiva
 ---
 
 # PROMMTT (2013)

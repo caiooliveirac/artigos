@@ -20,6 +20,8 @@ vieses:
   - Quem entrou | incerto | Só trauma grave e quase todo contuso; o penetrante ficou pouco representado | artigo
   - Tratamento prévio | incerto | Soro e vasopressor antes do hospital já mudam o índice da chegada | artigo
 lacuna: "As quatro faixas funcionam igual no trauma penetrante?"
+releituras:
+  - acrescenta | Carsetti 2023, Crit Care | 10.1186/s13054-023-04386-w | Metanálise de 35 estudos: índice bom para prever transfusão maciça (área sob a curva de 0,85) e ruim para prever morte (0,553)
 ---
 
 # Shock index (Mutschler) (2013)

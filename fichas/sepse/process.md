@@ -16,6 +16,8 @@ acesso: pmc
 pmc: PMC4101700
 avisos: []
 busca: [process, egdt]
+releituras:
+  - reforca | PRISM 2017, N Engl J Med | 10.1056/NEJMoa1701380 | Somado a ARISE e ProMISe, 3723 pacientes: sem diferença em 90 dias (OR 0,97; IC 95% 0,82 a 1,14), com mais dias de UTI no protocolo
 ---
 
 # ProCESS (2014)

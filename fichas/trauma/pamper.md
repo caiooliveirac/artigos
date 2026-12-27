@@ -23,6 +23,8 @@ vieses:
   - Precisão | favor | O intervalo quase encosta em zero (−18,6 a −1,0 ponto). Efeito grande com intervalo largo costuma encolher quando repetem | resumo
   - Transferências | incerto | 111 pacientes vieram de outro pronto-socorro, já tratados | REBEL EM
 lacuna: "O benefício é do plasma, do soro que deixou de ser dado ou do tempo longo de voo?"
+releituras:
+  - reforca | Pusateri 2020, JAMA Surg | 10.1001/jamasurg.2019.5085 | Análise conjunta com o COMBAT, 626 pacientes: sobrevida maior com plasma (HR 0,65; IC 95% 0,47 a 0,90), associada a transporte acima de 20 minutos. Feita depois dos resultados
 ---
 
 # PAMPer (2018)

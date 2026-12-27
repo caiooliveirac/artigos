@@ -26,6 +26,9 @@ vieses:
 lacuna: "A partir de que tempo de transporte o plasma passa a compensar?"
 contas:
   - Morte em 28 dias | Plasma | 10 | 65 | Soro | 6 | 60 | -
+releituras:
+  - acrescenta | Pusateri 2020, JAMA Surg | 10.1001/jamasurg.2019.5085 | Junto com o PAMPer, o benefício aparece quando o transporte passa de 20 minutos. Isso ajuda a explicar por que o COMBAT, com trajeto curto, deu neutro
+  - acrescenta | Tucker 2021, Transfus Med Rev | 10.1016/j.tmrv.2021.08.004 | Revisão compara os dois ensaios e sugere benefício maior em trauma contuso, coagulopatia e transporte longo. Lembra o custo e a falta de doador universal
 ---
 
 # COMBAT (2018)

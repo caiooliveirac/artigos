@@ -19,11 +19,17 @@ busca: [decra, craniectomia, tce]
 comentarios:
   - EMCrit | https://emcrit.org/emnerd/cc-nerd-the-case-of-the-decompressed-cranium/ | Critica o gatilho do DECRA, baixo e por pouco tempo, e compara com o RESCUEicp
   - LITFL | https://litfl.com/beholders-or-patients-and-families/ | Autores do RESCUEicp listam as diferenças entre os dois ensaios
-vieses:
-  - Quem entrou | contra | Bastavam 15 minutos de pressão intracraniana acima de 20 mmHg. Parte dos operados talvez melhorasse sem cirurgia | EMCrit
-  - Troca do desfecho | incerto | O desfecho primário original era o resultado desfavorável; virou a escala completa durante o estudo | resumo
-  - Cegamento | incerto | A equipe sabia quem foi operado, e isso pode mudar o cuidado depois | desenho
 lacuna: "Quanto tempo, e em que valor, a pressão intracraniana precisa ficar alta para a cirurgia compensar?"
+vieses:
+  - Desequilíbrio | contra | Pupilas sem reação dos dois lados em 27% do grupo cirurgia e 12% do controle. Com ajuste, a piora perde significância | The Bottom Line
+  - Quem entrou | contra | Bastavam 15 minutos de pressão intracraniana acima de 20 mmHg. Parte dos operados talvez melhorasse sem cirurgia | The Bottom Line
+  - Troca de grupo | nulo | Cerca de um quarto dos controles acabou operado, 18% como resgate depois de 72 horas | The Bottom Line
+  - Troca do desfecho | incerto | Depois de uma análise interina, mudaram o desfecho primário e reduziram a amostra de 210 para 150 | The Bottom Line
+  - Seleção | incerto | De 3478 avaliados entraram 155, em oito anos. Pacientes com lesão de massa ficaram fora | The Bottom Line
+releituras:
+  - enfraquece | Sahuquillo 2013, Curr Opin Crit Care | 10.1097/MCC.0b013e32835eba1a | Revisão conclui que dizer que a cirurgia piora o desfecho é exagero: com ajuste pelas diferenças iniciais, a piora deixa de se sustentar
+  - enfraquece | Honeybul 2013, World Neurosurg | 10.1016/j.wneu.2012.08.012 | Aponta grupo cirúrgico mais grave na entrada, gatilho de pressão fora da prática e muita troca de grupo. Ainda assim, vê uma lição: pressão alta leve e passageira não justifica operar
+  - reforca | Cooper 2020, J Neurotrauma | 10.1089/neu.2019.6869 | Seguimento de 12 meses do próprio DECRA: a piora global perdeu significância (OR 1,68; IC 95% 0,96 a 2,93), mas houve mais sobreviventes em estado vegetativo
 ---
 
 # DECRA (2011)

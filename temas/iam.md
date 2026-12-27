@@ -92,6 +92,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Revascularização precoce; balão intra-aórtico de rotina não reduz a mortalidade; bomba microaxial em casos selecionados.
 
+**Confiança:** moderada. Tratar logo a artéria culpada é sólido; a bomba microaxial se apoia num ensaio muito selecionado.
+
+**Lacuna:** Não se sabe se o ganho da bomba chega ao paciente comum, em coma após parada ou longe de um centro de referência.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | SHOCK | 1999 | N Engl J Med | Revascularização de emergência | [resumo](../fichas/iam/shock.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJM199908263410901](https://doi.org/10.1056/NEJM199908263410901) | 10460813 |

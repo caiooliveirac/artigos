@@ -21,6 +21,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Reconhecer cedo, dar antibiótico e fluido e reavaliar; o protocolo com cateter central e saturação venosa não é necessário.
 
+**Confiança:** alta. Um estudo positivo de um só centro foi contrariado por três ensaios multicêntricos e pela metanálise deles.
+
+**Lacuna:** Os ensaios novos compararam com um cuidado usual que já era bom. Não se sabe se um protocolo ajudaria onde o cuidado básico falha.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | Rivers | 2001 | N Engl J Med | Criou a terapia precoce guiada por metas | [resumo](../fichas/sepse/rivers.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJMoa010307](https://doi.org/10.1056/NEJMoa010307) | 11794169 |
@@ -69,6 +73,10 @@ Lista de decisões e de estudos. **Rascunho.**
 `sepse-corticoide`
 
 **Conduta (rascunho):** Hidrocortisona no choque que não responde a fluido e vasopressor: reverte o choque mais rápido, com efeito incerto na mortalidade.
+
+**Confiança:** moderada. Todos aceleram a saída do choque; só parte dos ensaios mostra menos mortes, com resultado frágil.
+
+**Lacuna:** Falta comparar de frente hidrocortisona sozinha e com fludrocortisona.
 
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|

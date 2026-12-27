@@ -17,6 +17,8 @@ avisos: []
 busca: [arise, egdt]
 comentarios:
   - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/arise/ | Compara os ensaios de EGDT numa tabela
+releituras:
+  - reforca | PRISM 2017, N Engl J Med | 10.1056/NEJMoa1701380 | Somado a ProCESS e ProMISe, 3723 pacientes: sem diferença em 90 dias (OR 0,97; IC 95% 0,82 a 1,14), com mais dias de UTI no protocolo
 ---
 
 # ARISE (2014)

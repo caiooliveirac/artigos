@@ -25,6 +25,8 @@ contas:
   - Desfecho composto em 30 dias | Alteplase reduzida | 14 | 399 | Placebo | 20 | 399 | 2
   - Sangramento grave | Alteplase reduzida | 6 | 395 | Placebo | 0 | 400 | -
 efeito: "Morte, descompensação ou recorrência, 30 dias | OR | 0.69 | 0.34 | 1.38"
+releituras:
+  - acrescenta | Moreno-Mirón 2026, Chest | 10.1016/j.chest.2026.12.016 | Metanálise do cateter deixa a pergunta que liga os dois ensaios: o cateter acrescenta algo além da trombólise em dose reduzida?
 ---
 
 # PEITHO-3 (2026)

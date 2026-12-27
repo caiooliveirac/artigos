@@ -17,6 +17,8 @@ avisos: []
 busca: [promise, egdt]
 comentarios:
   - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/promise/ | Avaliação crítica do ensaio
+releituras:
+  - reforca | PRISM 2017, N Engl J Med | 10.1056/NEJMoa1701380 | Somado a ProCESS e ARISE, 3723 pacientes: sem diferença em 90 dias (OR 0,97; IC 95% 0,82 a 1,14), com mais dias de UTI no protocolo
 ---
 
 # ProMISe (2015)

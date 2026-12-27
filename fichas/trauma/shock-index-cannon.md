@@ -21,6 +21,8 @@ vieses:
   - Dados faltantes | incerto | Só 1166 dos 2445 pacientes tinham o índice medido na cena | resumo
   - Confusão | incerto | Idade, dor e betabloqueador mexem no índice sem ter a ver com sangramento | desenho
 lacuna: "Que valor de corte serve para o idoso que usa betabloqueador?"
+releituras:
+  - enfraquece | Carsetti 2023, Crit Care | 10.1186/s13054-023-04386-w | Metanálise de 35 estudos e 670.728 pacientes: para prever morte, o índice quase não discrimina (área sob a curva de 0,553)
 ---
 
 # Shock index (Cannon) (2009)
