@@ -21,6 +21,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Reconhecer cedo, dar antibiótico e fluido e reavaliar; o protocolo com cateter central e saturação venosa não é necessário.
 
+**Confiança:** alta. Um estudo positivo de um só centro foi contrariado por três ensaios multicêntricos e pela metanálise deles.
+
+**Lacuna:** Os ensaios novos compararam com um cuidado usual que já era bom. Não se sabe se um protocolo ajudaria onde o cuidado básico falha.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | Rivers | 2001 | N Engl J Med | Criou a terapia precoce guiada por metas | [resumo](../fichas/sepse/rivers.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJMoa010307](https://doi.org/10.1056/NEJMoa010307) | 11794169 |
@@ -70,6 +74,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Hidrocortisona no choque que não responde a fluido e vasopressor: reverte o choque mais rápido, com efeito incerto na mortalidade.
 
+**Confiança:** moderada. Todos aceleram a saída do choque; só parte dos ensaios mostra menos mortes, com resultado frágil.
+
+**Lacuna:** Falta comparar de frente hidrocortisona sozinha e com fludrocortisona.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | CORTICUS | 2008 | N Engl J Med | Sem benefício de mortalidade | [resumo](../fichas/sepse/corticus.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJMoa071366](https://doi.org/10.1056/NEJMoa071366) | 18184957 |
@@ -82,9 +90,14 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** O tempo de enchimento capilar serve de meta de ressuscitação, ao lado do lactato.
 
+**Confiança:** moderada. Dois ensaios multicêntricos, o segundo positivo por menos dias de suporte, sem ganho em mortalidade.
+
+**Lacuna:** Os protocolos foram testados em UTI. Falta a versão simples, só com enchimento capilar, no pronto-socorro.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | ANDROMEDA-SHOCK | 2019 | JAMA | Enchimento capilar contra lactato | [resumo](../fichas/sepse/andromeda.md) | livre no PubMed Central (PMC6439620) | — | [10.1001/jama.2019.0071](https://doi.org/10.1001/jama.2019.0071) | 30772908 |
+| ANDROMEDA-SHOCK-2 | 2025 | JAMA | Protocolo guiado por enchimento capilar venceu, puxado por menos tempo de suporte | [resumo](../fichas/sepse/andromeda2.md) | livre no PubMed Central (PMC12573117) | — | [10.1001/jama.2025.20402](https://doi.org/10.1001/jama.2025.20402) | 41159835 |
 
 ## 7. Em quanto tempo dar o antibiótico?
 

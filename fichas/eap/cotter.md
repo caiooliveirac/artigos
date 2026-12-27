@@ -15,6 +15,8 @@ leitura: resumo
 acesso: verificar
 avisos: []
 busca: [cotter, nitrato, isossorbida, nitroglicerina]
+comentarios:
+  - EMCrit | https://emcrit.org/ibcc/scape/ | Capítulo do livro on-line sobre SCAPE, atualizado com frequência
 ---
 
 # Cotter (1998)

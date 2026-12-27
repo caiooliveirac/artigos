@@ -15,6 +15,15 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [aprocchss, fludrocortisona, corticoide]
+comentarios:
+  - REBEL EM | https://rebelem.com/aprocchss-more-on-steroids-in-septic-shock/ | Discute a fragilidade do resultado e compara com o ADRENAL
+vieses:
+  - Interrupções | incerto | O estudo parou duas vezes, somando cerca de dois anos, e perdeu um dos remédios testados no caminho | REBEL EM
+  - Precisão | favor | Índice de fragilidade de 3 a 4: um ensaio maior poderia puxar o resultado para o neutro | REBEL EM
+  - Duas drogas | incerto | Hidrocortisona e fludrocortisona vieram juntas; não dá para separar | resumo
+lacuna: "A fludrocortisona é o que separa este resultado do ADRENAL?"
+contas:
+  - Morte em 90 dias | Corticoide | 264 | 614 | Placebo | 308 | 627 | -
 ---
 
 # APROCCHSS (2018)

@@ -54,12 +54,18 @@ Lista de decisões e de estudos. **Rascunho.**
 
 `tep-trombolise`
 
-**Conduta (rascunho):** Trombólise sistêmica no TEP com instabilidade hemodinâmica; no risco intermediário, anticoagular e vigiar, reservando a trombólise para quem piora.
+**Conduta (rascunho):** Trombólise sistêmica no TEP com instabilidade hemodinâmica; no risco intermediário, anticoagular e vigiar, reservando a trombólise para quem piora. A trombólise por cateter reduziu descompensação num ensaio, e o papel dela ainda se discute.
+
+**Confiança:** moderada. Três ensaios concordam que a mortalidade quase não muda; divergem no tamanho do ganho em descompensação.
+
+**Lacuna:** Falta comparar cateter com alteplase venosa em dose reduzida, e um modo confiável de achar quem vai descompensar.
 
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | MAPPET-3 | 2002 | N Engl J Med | Alteplase no TEP submaciço | [resumo](../fichas/tep/mappet3.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJMoa021274](https://doi.org/10.1056/NEJMoa021274) | 12374874 |
 | PEITHO | 2014 | N Engl J Med | Tenecteplase no risco intermediário | [resumo](../fichas/tep/peitho.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJMoa1302097](https://doi.org/10.1056/NEJMoa1302097) | 24716681 |
+| HI-PEITHO | 2026 | N Engl J Med | Trombólise por cateter reduziu o desfecho composto, puxada pela descompensação | [resumo](../fichas/tep/hi-peitho.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJMoa2516567](https://doi.org/10.1056/NEJMoa2516567) | 41910345 |
+| PEITHO-3 | 2026 | Lancet | Alteplase em dose reduzida não superou a anticoagulação | [resumo](../fichas/tep/peitho3.md) | verificar | — | [10.1016/S0140-6736(26)02412-8](https://doi.org/10.1016/S0140-6736%2826%2902412-8) | 43186684 |
 
 ## 5. Qual anticoagulante?
 

@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [rescue japan, limit, core grande, aspects baixo]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/endovascular-therapy-for-large-ischemic-stroke/ | Discute a escolha do desfecho neste ensaio
 ---
 
 # RESCUE-Japan LIMIT (2022)

@@ -15,6 +15,14 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [rivers, egdt, metas]
+vieses:
+  - Cegamento | favor | Um só centro, sem cegamento, com a equipe do estudo à beira do leito | The Bottom Line
+  - Controle pior | favor | A mortalidade do grupo controle foi mais alta que a habitual, o que abre espaço para um efeito maior | The Bottom Line
+  - Pacote | incerto | Volume, sangue, inotrópico e saturação venosa central vieram juntos; não dá para saber o que agiu | The Bottom Line
+  - Conflito de interesse | favor | O autor principal era consultor do fabricante do cateter que mede a saturação venosa central | The Bottom Line
+lacuna: "O que salvou em Detroit: o protocolo, ou alguém olhando o paciente séptico de hora em hora?"
+releituras:
+  - enfraquece | PRISM 2017, N Engl J Med | 10.1056/NEJMoa1701380 | Metanálise com dados individuais de ProCESS, ARISE e ProMISe, 3723 pacientes: mortalidade em 90 dias de 24,9% contra 25,4%. Nem os mais graves se beneficiaram
 ---
 
 # Rivers (2001)

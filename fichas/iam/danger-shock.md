@@ -15,6 +15,16 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [danger, impella, choque cardiogenico]
+comentarios:
+  - REBEL EM | https://rebelem.com/danger-shock-trial-microaxial-flow-pump-or-standard-care-in-infarct-related-cardiogenic-shock/ | Pesa a mortalidade menor contra mais eventos adversos
+vieses:
+  - Seleção | favor | Dez anos para incluir 360 de 1211 triados, sem pacientes em coma após parada. É um grupo muito escolhido | The Bottom Line
+  - Precisão | favor | Na análise pelo tratamento recebido, o intervalo passa a incluir nenhum efeito (HR 0,77; IC 95% 0,57 a 1,03) | The Bottom Line
+  - Cegamento | incerto | Estudo aberto. Morte é desfecho objetivo, mas a decisão de escalar ou retirar suporte não é | The Bottom Line
+  - Financiamento | incerto | Houve apoio do fabricante da bomba | The Bottom Line
+lacuna: "O paciente em coma após parada, o mais comum na emergência, teria o mesmo ganho?"
+contas:
+  - Morte em 180 dias | Bomba | 82 | 179 | Padrão | 103 | 176 | -
 ---
 
 # DanGer Shock (2024)

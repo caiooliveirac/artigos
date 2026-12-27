@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [classic, fluido restrito]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/classic-trial/ | Avaliação crítica do ensaio
 ---
 
 # CLASSIC (2022)

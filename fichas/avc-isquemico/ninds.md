@@ -17,6 +17,17 @@ avisos: []
 busca: [ninds, rtpa, rt-pa, tpa, t-pa, alteplase, trombolise 3h, tres horas]
 antes: []
 depois: [ecass3, ist3, emberson, wakeup, extend]
+comentarios:
+  - First10EM | https://first10em.com/thrombolytics-for-stoke/ | Revisão ensaio por ensaio da trombólise no AVC
+  - REBEL EM | https://rebelem.com/thrombolysis-in-acute-ischemic-stroke-now-we-have-no-positive-rcts/ | As reanálises que questionam NINDS e ECASS III
+vieses:
+  - Desequilíbrio | favor | O grupo placebo começou com AVC mais grave. As reanálises independentes mantiveram o benefício, então o viés existe, mas não explica tudo | EMCrit
+  - Troca de meta | incerto | A parte 1 não mostrou diferença em 24 horas; a parte 2 usou outro desfecho, mais sensível à gravidade inicial | First10EM
+lacuna: "Se o efeito não caiu com o tempo dentro das 3 horas, o que realmente seleciona quem responde?"
+releituras:
+  - reforca | Ingall 2004, Stroke | 10.1161/01.STR.0000140891.70547.56 | Comitê independente reanalisou os dados: havia desequilíbrio na gravidade inicial, mas o benefício se manteve após ajuste (OR 2,1; IC 95% 1,5 a 2,9)
+  - reforca | Saver 2007, Stroke | 10.1161/01.STR.0000254580.39297.3c | Outra reanálise, com meta ajustada à gravidade: bom desfecho em 37,5% contra 26,3% (OR 1,68)
+  - acrescenta | Hertzberg 2008, Clin Trials | 10.1177/1740774508094404 | A reanálise não sustentou que o efeito cai com o tempo dentro das 3 horas, e achou as medidas de pressão pouco confiáveis para analisar
 ---
 
 # NINDS (1995)

@@ -15,6 +15,8 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [iabp, balao intra-aortico, choque cardiogenico]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/iabp-shock-2/ | Avaliação crítica do ensaio
 ---
 
 # IABP-SHOCK II (2012)

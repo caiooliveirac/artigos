@@ -16,6 +16,9 @@ acesso: pmc
 pmc: PMC6590673
 avisos: []
 busca: [defuse, defuse 3, janela estendida, 16 horas, perfusao]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/em/defuse-3/ | Avaliação crítica do ensaio
+  - REBEL EM | https://rebelem.com/endovascular-therapy-for-acute-ischemic-stroke-the-new-shiny-toy-in-stroke-care/ | A janela estendida, com DAWN e DEFUSE 3
 ---
 
 # DEFUSE 3 (2018)

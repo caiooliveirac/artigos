@@ -23,6 +23,10 @@ Lista de decisões e de estudos candidatos. **Rascunho para o checkpoint da fase
 
 **Conduta (rascunho):** Trombólise IV até 4,5 horas do início; depois disso, ou com início desconhecido, só com seleção por imagem avançada (mismatch DWI-FLAIR ou perfusão).
 
+**Confiança:** moderada. As reanálises do NINDS mantiveram o benefício até 3 horas; a do ECASS III derrubou o de 3 a 4,5 horas.
+
+**Lacuna:** Falta um ensaio novo, bem equilibrado, na faixa de 3 a 4,5 horas. Hoje ela depende de um estudo contestado e de metanálises.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | NINDS | 1995 | N Engl J Med | Estabeleceu a trombólise em até 3 h | [completa](../fichas/avc-isquemico/ninds.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJM199512143332401](https://doi.org/10.1056/NEJM199512143332401) | 7477192 |
@@ -48,6 +52,10 @@ Lista de decisões e de estudos candidatos. **Rascunho para o checkpoint da fase
 `trombectomia-indicacao`
 
 **Conduta (rascunho):** Oclusão de grande vaso da circulação anterior confirmada por imagem: trombectomia, sem deixar de trombolisar quem tem indicação.
+
+**Confiança:** alta. Vários ensaios independentes na mesma direção, embora abertos.
+
+**Lacuna:** Falta saber o tamanho do ganho em quem não recebeu trombolítico e onde a transferência demora.
 
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|

@@ -16,6 +16,8 @@ acesso: pmc
 pmc: PMC7064880
 avisos: []
 busca: [65 trial, hipotensao permissiva, idoso]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/65-trial/ | Avaliação crítica do ensaio
 ---
 
 # 65 Trial (2020)

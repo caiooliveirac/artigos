@@ -16,6 +16,11 @@ acesso: pmc
 pmc: PMC10685906
 avisos: []
 busca: [clovers, fluido restrito, vasopressor precoce]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/clovers/ | Avaliação crítica do ensaio
+  - EMCrit | https://emcrit.org/emcrit/clovers/ | Critica a interrupção por futilidade
+  - First10EM | https://first10em.com/the-clovers-trial/ | Pergunta se alguma estratégia de fluido importa
+  - REBEL EM | https://rebelem.com/rebel-cast-ep116-the-clovers-trial-restrictive-vs-liberal-fluids-in-sepsis-induced-hypotension/ | Podcast e texto sobre o ensaio
 ---
 
 # CLOVERS (2023)

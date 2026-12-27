@@ -15,6 +15,9 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [deto2x, oxigenio]
+comentarios:
+  - REBEL EM | https://rebelem.com/deto2x-trial-patients-ami-need-supplemental-o2/ | Avaliação crítica do ensaio
+  - EMCrit | https://emcrit.org/emnerd/em-nerd-case-liberated-radicals/ | DETO2X em contraste com o AVOID
 ---
 
 # DETO2X-AMI (2017)

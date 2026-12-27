@@ -15,6 +15,17 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [adrenal, hidrocortisona, corticoide]
+comentarios:
+  - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/adrenal/ | Avaliação crítica do ensaio
+  - EMCrit | https://emcrit.org/emnerd/cc-nerd-case-relative-insufficiency/ | Prevê pouco efeito na prática
+  - EMCrit | https://emcrit.org/pulmcrit/adrenal/ | PulmCrit, com leitura mais favorável ao corticoide
+  - St Emlyn's | https://www.stemlynsblog.org/the-end-of-the-roid-jc-adrenal/ | Journal club
+  - REBEL EM | https://rebelem.com/the-adrenal-trial-steroids-in-septic-shock/ | Nota a infusão contínua em vez de bolos
+vieses:
+  - Contaminação | nulo | Corticoide aberto em 7,4% do grupo tratado e 8,8% do placebo | The Bottom Line
+  - Perdas | incerto | 3,7% retirados ou perdidos, contra 1% planejado | The Bottom Line
+  - Desfecho | incerto | A fraqueza muscular de longo prazo não foi avaliada | The Bottom Line
+lacuna: "Sair do choque um dia antes, sem viver mais, justifica o corticoide para todos?"
 ---
 
 # ADRENAL (2018)
