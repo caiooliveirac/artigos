@@ -20,6 +20,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Reservar para a hipertensão intracraniana que não cede ao tratamento clínico máximo, combinando antes com a família que sobreviver pode significar dependência.
 
+**Confiança:** moderada. Dois ensaios bons, com gatilhos diferentes. Evitar a morte está claro; a qualidade da vida salva, não.
+
+**Lacuna:** Falta saber quem sobrevive bem. Nenhum ensaio escolheu o paciente pela chance de recuperação, só pela pressão intracraniana.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | DECRA | 2011 | N Engl J Med | Craniectomia precoce baixou a pressão intracraniana e piorou o desfecho | [resumo](../fichas/trauma/decra.md) | NEJM: livre após 6 meses (conferir) | errata | [10.1056/NEJMoa1102077](https://doi.org/10.1056/NEJMoa1102077) | 21434843 |
@@ -31,6 +35,10 @@ Lista de decisões e de estudos. **Rascunho.**
 `trauma-acionar-protocolo`
 
 **Conduta (rascunho):** Índice de choque acima de 0,9, ou ABC de 2 ou mais, já justifica acionar o protocolo sem esperar laboratório.
+
+**Confiança:** baixa. Só coortes retrospectivas, que preveem transfusão mas não testam acionar mais cedo.
+
+**Lacuna:** Ninguém randomizou serviços para acionar pelo índice de choque contra a impressão clínica. Prever não é o mesmo que beneficiar.
 
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
@@ -45,6 +53,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Hemocomponentes em proporção próxima de 1:1:1 desde o início; crioprecipitado e complexo protrombínico guiados por exame, não de rotina.
 
+**Confiança:** moderada. Um ensaio grande, neutro no primário e coerente na exsanguinação; dois ensaios neutros sobre os acréscimos.
+
+**Lacuna:** Os ensaios trataram todos por igual. Falta testar reposição guiada pela coagulação de cada paciente, em serviço sem tromboelastografia.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | PROMMTT | 2013 | JAMA Surg | Mais plasma e plaquetas cedo andaram junto com menos morte | [resumo](../fichas/trauma/prommtt.md) | livre no PubMed Central (PMC3740072) | — | [10.1001/2013.jamasurg.387](https://doi.org/10.1001/2013.jamasurg.387) | 23560283 |
@@ -58,6 +70,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** No sangramento importante, dar o mais cedo possível e até 3 horas do trauma; no TCE isolado, o benefício é incerto.
 
+**Confiança:** alta. Mais de 20 mil pacientes com efeito pequeno e consistente no sangramento. No TCE isolado, a confiança cai.
+
+**Lacuna:** Os sobreviventes a mais ficam bem? O PATCH sugere que o ganho de vida não virou ganho de função, e nenhum ensaio foi desenhado para isso.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | CRASH-2 | 2010 | Lancet | Tranexâmico reduziu a mortalidade no trauma com sangramento | [resumo](../fichas/trauma/crash2.md) | verificar | — | [10.1016/S0140-6736(10)60835-5](https://doi.org/10.1016/S0140-6736%2810%2960835-5) | 20554319 |
@@ -69,6 +85,10 @@ Lista de decisões e de estudos. **Rascunho.**
 `trauma-antes-do-hospital`
 
 **Conduta (rascunho):** Pouco cristaloide e transporte rápido; plasma ou sangue na cena fazem mais sentido em trajeto longo. Não tolerar hipotensão se houver TCE.
+
+**Confiança:** baixa. Três ensaios de sangue ou plasma com resultados opostos, e um de volume de 1994 num só centro.
+
+**Lacuna:** O tempo de transporte parece decidir quem ganha, mas nenhum destes ensaios randomizou por ele.
 
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
@@ -83,6 +103,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Trauma penetrante de tórax com sinais de vida recentes é a melhor indicação; no contuso sem sinais de vida, não fazer. Não há ensaio randomizado: comparar com não abrir seria antiético, e a evidência é de séries de casos.
 
+**Confiança:** baixa. Séries de casos e uma diretriz apoiada nelas, sem grupo de comparação.
+
+**Lacuna:** Os limites de tempo vêm de quem já se escolheu operar. Faltam registros com todos os que chegaram em parada, abertos ou não.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | Rhee | 2000 | J Am Coll Surg | A melhor chance é a facada no tórax que chega com sinais de vida | [resumo](../fichas/trauma/rhee-toracotomia.md) | verificar | — | [10.1016/s1072-7515(99)00233-1](https://doi.org/10.1016/s1072-7515%2899%2900233-1) | 10703853 |
@@ -95,6 +119,10 @@ Lista de decisões e de estudos. **Rascunho.**
 `trauma-reboa`
 
 **Conduta (rascunho):** Não usar de rotina; não pode atrasar o controle cirúrgico do sangramento.
+
+**Confiança:** baixa. Um ensaio pequeno, interrompido cedo e com pouca adesão, mas que aponta dano.
+
+**Lacuna:** Não se sabe se o problema é o balão, a demora em colocá-lo ou o atraso da cirurgia.
 
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|

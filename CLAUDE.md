@@ -56,6 +56,20 @@ feita na hora, nunca de memória; a nota é texto próprio, curta e sem número;
 comentário nunca é fonte de número, que continua vindo do artigo. No site aparece
 como "O que outros dizem", coberto no modo discussão.
 
+**Leitura crítica** (campos opcionais da ficha, formato no `_modelo.md`):
+- `vieses`: cada falha e para que lado empurra o resultado: `favor` (exagera o
+  benefício), `contra`, `nulo` (apaga a diferença) ou `incerto`. A fonte diz de onde
+  veio: `artigo` (limitações lidas no texto completo), `resumo`, `desenho` (dedução)
+  ou o nome do site. Número tirado de site só entra aqui, com o site como fonte.
+- `contas`: eventos e total por grupo. O site calcula Fisher e o índice de
+  fragilidade. Só entra contagem do artigo ou reconstruída sem ambiguidade da
+  porcentagem; `perdas` é quem ficou sem o desfecho.
+- `efeito`: medida e intervalo. Dois ou mais na mesma decisão viram gráfico.
+- `lacuna`: a pergunta que o estudo deixa aberta. Todas aparecem em `#/l`.
+
+No tema, depois da Conduta, `**Confiança:** alta|moderada|baixa. Por quê` e
+`**Lacuna:** ...`. São julgamento em rascunho até o Caio validar.
+
 O build lê os arquivos por formato. Em `temas/<tema>.md`, cada decisão é um
 `## N. Pergunta`, seguido do id entre crases, de uma linha `**Conduta (...):**`
 e de uma tabela de nove colunas (Estudo, Ano, Revista, Papel, Ficha, Acesso,
@@ -161,8 +175,9 @@ Tudo em JavaScript puro dentro de `scripts/modelo.html`, sem biblioteca e sem se
 - **Pauta**: estudos marcados com a estrela para a discussão do plantão. Fica só
   no aparelho (localStorage) e vira link (`#/p/id1,id2`) para mandar aos internos.
   Nenhum dado sai do navegador.
-- **Modo discussão**: cobre Frase de plantão, Resumo, Resultados e Segurança, e
-  revela uma parte por vez.
+- **Modo discussão**: cobre Frase de plantão, Resumo, Resultados, Segurança, Perguntas
+  para o interno, fragilidade e o que outros dizem, e revela uma parte por vez. Os
+  vieses viram um jogo: o interno diz para que lado cada falha puxa antes de ver.
 - **Voltar** (do navegador ou o link da ficha) devolve a rolagem e os resumos abertos.
 - **Aparência** automática, clara ou escura, pelo botão do cabeçalho.
 - **Atalhos de teclado**: a lista está no próprio site, na tecla `?`. Atalho novo

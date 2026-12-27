@@ -18,6 +18,14 @@ busca: [combat, plasma, ambulancia]
 comentarios:
   - First10EM | https://first10em.com/combat-moore-2018/ | Critica o tamanho de efeito que o estudo esperava achar
   - REBEL EM | https://rebelem.com/rebel-cast-ep60-combat-and-pamper-prehospital-plasma-in-trauma/ | PAMPer e COMBAT lado a lado
+vieses:
+  - Poder | nulo | Só conseguiria achar uma queda de 25% para 6% na mortalidade, o que é pouco realista | artigo
+  - Desequilíbrio | contra | O grupo plasma chegou pior: 68% contra 55% com sistólica de 70 mmHg ou menos | artigo
+  - Quem entrou | nulo | Parte da hipotensão talvez não fosse hemorragia | artigo
+  - Tarefa extra | contra | Descongelar plasma ocupou a equipe; no grupo controle ela ficou livre para outras tarefas | artigo
+lacuna: "A partir de que tempo de transporte o plasma passa a compensar?"
+contas:
+  - Morte em 28 dias | Plasma | 10 | 65 | Soro | 6 | 60 | -
 ---
 
 # COMBAT (2018)

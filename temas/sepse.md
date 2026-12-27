@@ -82,6 +82,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** O tempo de enchimento capilar serve de meta de ressuscitação, ao lado do lactato.
 
+**Confiança:** moderada. Dois ensaios multicêntricos, o segundo positivo por menos dias de suporte, sem ganho em mortalidade.
+
+**Lacuna:** Os protocolos foram testados em UTI. Falta a versão simples, só com enchimento capilar, no pronto-socorro.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | ANDROMEDA-SHOCK | 2019 | JAMA | Enchimento capilar contra lactato | [resumo](../fichas/sepse/andromeda.md) | livre no PubMed Central (PMC6439620) | — | [10.1001/jama.2019.0071](https://doi.org/10.1001/jama.2019.0071) | 30772908 |

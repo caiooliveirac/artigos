@@ -20,6 +20,15 @@ comentarios:
   - EMCrit | https://emcrit.org/emcrit/proppr/ | Entrevista com John Holcomb, autor principal
   - First10EM | https://first10em.com/balanced-transfusion-less-evidence-than-you-might-think/ | Defende que há menos evidência para 1:1:1 do que se costuma dizer
   - REBEL EM | https://rebelem.com/proppr-randomized-clinical-trial/ | Avaliação crítica do ensaio
+vieses:
+  - Poder | nulo | Foi desenhado para achar 10 pontos de diferença em 24 horas. Uma diferença menor, ainda importante, passa como neutra | artigo
+  - Quem entrou | nulo | O TCE esteve em 23% das mortes em 24 horas e em 38% das mortes em 30 dias, e sangue não muda esse desfecho | artigo
+  - Intervenção dupla | incerto | Plasma e plaquetas mudaram juntos; não dá para saber qual dos dois agiu | artigo
+  - Cegamento | incerto | Depois de abrir a caixa, a equipe sabia o grupo | artigo
+lacuna: "O que importa mais: a proporção certa ou o primeiro hemocomponente chegar minutos antes?"
+contas:
+  - Exsanguinação em 24 horas | 1:1:1 | 31 | 338 | 1:1:2 | 50 | 342 | 0
+  - Morte em 24 horas | 1:1:1 | 43 | 338 | 1:1:2 | 58 | 342 | 0
 ---
 
 # PROPPR (2015)

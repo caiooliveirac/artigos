@@ -19,6 +19,15 @@ comentarios:
   - First10EM | https://first10em.com/high-dose-nitroglycerin-is-correct-dose-nitroglycerin/amp/ | Defende que a dose alta é a dose certa
   - REBEL EM | https://rebelem.com/sympathetic-crashing-acute-pulmonary-edema-high-dose-vs-low-dose-nitro/ | Avaliação crítica, com as limitações da comparação de doses
   - EMCrit | https://emcrit.org/emcrit/scape/ | O episódio que popularizou a dose alta no SCAPE
+vieses:
+  - Cegamento | favor | Estudo aberto com desfecho de sintoma: quem avalia sabe quem recebeu a dose alta | REBEL EM
+  - Tamanho | favor | 26 por grupo. Estudo pequeno e positivo costuma exagerar o efeito | REBEL EM
+  - Dose | favor | A titulação não foi padronizada e o teto da dose alta não ficou claro | REBEL EM
+  - Quem entrou | incerto | Pacientes jovens, com mediana na casa dos 40 anos; o idoso quase não aparece | REBEL EM
+lacuna: "Qual a menor dose que já resolve, e ela é segura no idoso com estenose aórtica?"
+contas:
+  - Sintomas não resolvidos em 6 horas | Dose alta | 9 | 26 | Dose baixa | 23 | 26 | -
+  - Evento cardíaco maior em 30 dias | Dose alta | 1 | 26 | Dose baixa | 7 | 26 | -
 ---
 
 # Siddiqua (nitrato em dose alta) (2024)

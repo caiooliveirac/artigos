@@ -15,6 +15,10 @@ leitura: resumo
 acesso: verificar
 avisos: []
 busca: [shock index, indice de choque, vandromme, pre-hospitalar]
+vieses:
+  - Definição | nulo | Exigir mais de 10 unidades em 24 horas deixa de fora quem sangrou até morrer antes disso | desenho
+  - Quem entrou | incerto | Só trauma contuso com pressão acima de 90; não vale automaticamente para o penetrante | resumo
+lacuna: "Acionar o protocolo pelo índice da cena muda o desfecho, ou só prevê?"
 ---
 
 # Shock index pré-hospitalar (Vandromme) (2011)

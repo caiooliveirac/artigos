@@ -15,6 +15,11 @@ leitura: resumo
 acesso: pmc
 avisos: []
 busca: [shock index, indice de choque, mutschler, traumaregister]
+vieses:
+  - Medicação | nulo | O registro não informa betabloqueador nem anti-hipertensivo, que escondem o choque | artigo
+  - Quem entrou | incerto | Só trauma grave e quase todo contuso; o penetrante ficou pouco representado | artigo
+  - Tratamento prévio | incerto | Soro e vasopressor antes do hospital já mudam o índice da chegada | artigo
+lacuna: "As quatro faixas funcionam igual no trauma penetrante?"
 ---
 
 # Shock index (Mutschler) (2013)

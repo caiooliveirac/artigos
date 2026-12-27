@@ -17,6 +17,10 @@ avisos: []
 busca: [rhee, toracotomia, reanimacao]
 comentarios:
   - REBEL EM | https://rebelem.com/october-2015-rebelcast-the-all-thoracotomy-episode/ | Episódio inteiro sobre toracotomia, com esta revisão
+vieses:
+  - Publicação | favor | Centros publicam mais as séries com bons resultados | desenho
+  - Sem comparação | incerto | Não há grupo que não foi aberto. A sobrevida descreve quem foi escolhido, não o efeito do procedimento | desenho
+lacuna: "Qual seria a sobrevida em centros que não publicam?"
 ---
 
 # Rhee (2000)

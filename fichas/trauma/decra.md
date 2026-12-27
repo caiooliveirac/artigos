@@ -19,6 +19,11 @@ busca: [decra, craniectomia, tce]
 comentarios:
   - EMCrit | https://emcrit.org/emnerd/cc-nerd-the-case-of-the-decompressed-cranium/ | Critica o gatilho do DECRA, baixo e por pouco tempo, e compara com o RESCUEicp
   - LITFL | https://litfl.com/beholders-or-patients-and-families/ | Autores do RESCUEicp listam as diferenças entre os dois ensaios
+vieses:
+  - Quem entrou | contra | Bastavam 15 minutos de pressão intracraniana acima de 20 mmHg. Parte dos operados talvez melhorasse sem cirurgia | EMCrit
+  - Troca do desfecho | incerto | O desfecho primário original era o resultado desfavorável; virou a escala completa durante o estudo | resumo
+  - Cegamento | incerto | A equipe sabia quem foi operado, e isso pode mudar o cuidado depois | desenho
+lacuna: "Quanto tempo, e em que valor, a pressão intracraniana precisa ficar alta para a cirurgia compensar?"
 ---
 
 # DECRA (2011)

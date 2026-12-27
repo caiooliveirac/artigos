@@ -20,6 +20,14 @@ comentarios:
   - First10EM | https://first10em.com/patch-trauma-another-negative-but-complicated-txa-trial/ | Lê como negativo, porém complicado
   - St Emlyn's | https://www.stemlynsblog.org/the-patch-trial-txa/ | Separa sobrevida de recuperação funcional
   - EMCrit | https://emcrit.org/emnerd/a-study-in-priors-part-3/ | Leitura bayesiana junto com o CRASH-2
+vieses:
+  - Contaminação | nulo | Cerca de 16% nos dois grupos receberam tranexâmico aberto no hospital | The Bottom Line
+  - Desfecho secundário | favor | A queda da mortalidade em 28 dias é desfecho secundário, e em 6 meses o intervalo já inclui nenhuma diferença | resumo
+  - Perdas | incerto | Cerca de 13% sem avaliação funcional em 6 meses | The Bottom Line
+lacuna: "Os sobreviventes a mais ficaram com sequela grave ou só demoram mais a se recuperar?"
+contas:
+  - Morte em 28 dias | Tranexâmico | 113 | 653 | Placebo | 139 | 637 | 20
+efeito: "Morte por qualquer causa, 28 dias | RR | 0.79 | 0.63 | 0.99"
 ---
 
 # PATCH-Trauma (2023)

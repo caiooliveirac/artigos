@@ -19,6 +19,10 @@ comentarios:
   - LITFL | https://litfl.com/to-thoracotomy-or-not-to-thoracotomy/ | Caso em perguntas e respostas, usando este estudo
   - EM:RAP | https://www.emrap.org/episode/crackingthe/traumasurgeons | Quando abrir o tórax
   - EM:RAP | https://www.emrap.org/episode/crackingthe/traumasurgeons1 | Como abrir: a sequência do procedimento
+vieses:
+  - Só sobreviventes | incerto | Relata os 56 que viveram, sem dizer quantos foram operados. Não há como calcular a chance de sobreviver | resumo
+  - Profecia autorrealizável | contra | Se a equipe para aos 10 ou 15 minutos, ninguém sobrevive depois disso para mudar o limite | desenho
+lacuna: "Os limites de tempo medem futilidade ou medem o momento em que se desiste?"
 ---
 
 # WTA (Moore) (2011)

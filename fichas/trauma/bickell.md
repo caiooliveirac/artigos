@@ -15,6 +15,13 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [bickell, hipotensao permissiva, volume]
+vieses:
+  - Alocação | incerto | O resumo não descreve randomização. Se a equipe podia prever o grupo, a escolha dos casos fica em aberto | resumo
+  - Cegamento | incerto | Todos sabiam quem recebia soro | desenho
+  - Contexto | incerto | Uma cidade, um só centro de trauma e só lesão penetrante de tronco | resumo
+lacuna: "Até quantos minutos de transporte vale segurar o volume?"
+contas:
+  - Morte até a alta | Volume adiado | 86 | 289 | Volume imediato | 116 | 309 | -
 ---
 
 # Bickell (1994)

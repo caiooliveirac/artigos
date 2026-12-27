@@ -32,6 +32,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** No edema agudo hipertensivo, priorizar vasodilatador em doses repetidas, com diurético em dose baixa.
 
+**Confiança:** baixa. O ensaio de dose alta tem 26 pacientes por grupo e foi aberto.
+
+**Lacuna:** Falta um ensaio cego, com idosos, comparando doses definidas no paciente que já está em ventilação não invasiva.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | Cotter | 1998 | Lancet | Nitrato em bolos repetidos reduziu a intubação | [resumo](../fichas/eap/cotter.md) | verificar | — | [10.1016/S0140-6736(97)08417-1](https://doi.org/10.1016/S0140-6736%2897%2908417-1) | 9482291 |

@@ -19,6 +19,14 @@ comentarios:
   - First10EM | https://first10em.com/the-uk-reboa-trial/ | Primeiro ensaio randomizado de REBOA; pede menos entusiasmo
   - St Emlyn's | https://www.stemlynsblog.org/uk-reboa-trial/ | Discute o atraso até o controle definitivo da hemorragia
   - REBEL EM | https://rebelem.com/uk-reboa-on-trial-innovative-or-over-inflated/ | Avaliação crítica do ensaio
+vieses:
+  - Adesão | nulo | Só 19 dos 46 do grupo REBOA receberam o balão | St Emlyn's
+  - Desequilíbrio | contra | O grupo REBOA tinha lesão de cabeça mais grave e mais pacientes com sistólica de 70 mmHg ou menos | St Emlyn's
+  - Interrupção precoce | contra | Parou por regra de dano, com 90 dos 120 previstos. Parar cedo tende a exagerar o efeito visto | St Emlyn's
+  - Atraso | incerto | O controle definitivo do sangramento demorou mais no grupo REBOA. Pode ser o próprio mecanismo do dano, não um viés | St Emlyn's
+lacuna: "O balão faria diferença nas mãos de quem coloca toda semana, ou ainda na cena?"
+contas:
+  - Morte em 90 dias | REBOA | 25 | 46 | Padrão | 18 | 43 | 1
 ---
 
 # UK-REBOA (2023)

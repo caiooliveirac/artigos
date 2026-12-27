@@ -19,6 +19,14 @@ comentarios:
   - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/rescue-icp/ | Avaliação crítica do ensaio
   - LITFL | https://litfl.com/rescueicp-and-the-eye-of-the-beholder/ | Discute o que conta como desfecho favorável
   - EMCrit | https://emcrit.org/emnerd/cc-nerd-the-case-of-the-decompressed-cranium/ | Vê só um sinal pequeno de benefício num estudo no geral negativo
+vieses:
+  - Troca de grupo | nulo | 37,2% do grupo clínico acabaram operados mais tarde, o que aproxima os dois grupos | The Bottom Line
+  - Definição do desfecho | favor | Contar quem é independente só em casa como bom resultado melhora a leitura. No corte usado pelo DECRA, 27,4% contra 27,0% | EMCrit
+  - Recrutamento | incerto | Levou dez anos, e cerca de metade dos centros incluiu três pacientes ou menos | The Bottom Line
+  - Perdas | incerto | De 408 randomizados, 389 tinham avaliação em 6 meses | The Bottom Line
+lacuna: "Entre os que sobreviveram por causa da cirurgia, quantos achariam que valeu a pena anos depois?"
+contas:
+  - Morte em 6 meses | Cirurgia | 54 | 201 | Clínico | 92 | 188 | 19
 ---
 
 # RESCUEicp (2016)

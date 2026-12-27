@@ -19,6 +19,10 @@ comentarios:
   - REBEL EM | https://rebelem.com/traumatic-cardiac-arrest-can-we-find-prognostic-factors-that-predict-survival/ | Revisão dos fatores de prognóstico na parada traumática
   - First10EM | https://first10em.com/articles-of-the-month-october-2015/ | Comenta o ultrassom antes da toracotomia
   - EM:RAP | https://www.emrap.org/episode/thoracotomy/thoracotomy | O ultrassom prevê quem sobrevive?
+vieses:
+  - Precisão | favor | A sensibilidade de 100% se apoia em cerca de nove pacientes, somando sobreviventes e doadores. O intervalo real é largo | resumo
+  - Cegamento | favor | O FAST era feito antes ou durante. Se a equipe via o resultado, podia insistir menos em quem não tinha movimento | desenho
+lacuna: "O FAST prevê a morte ou ajuda a causá-la, ao encerrar o esforço mais cedo?"
 ---
 
 # Inaba (FAST) (2015)

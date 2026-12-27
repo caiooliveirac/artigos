@@ -18,6 +18,10 @@ busca: [abc, assessment of blood consumption, transfusao macica]
 comentarios:
   - EMCrit | https://emcrit.org/emcrit/massive-hemorrhage-protocol-2/ | Episódio sobre protocolo de hemorragia maciça, com os gatilhos para acionar
   - EM:RAP | https://www.emrap.org/episode/littletubes/theabcdof | Episódio sobre transfusão maciça
+vieses:
+  - Validação | favor | Avaliado de forma retrospectiva num só centro; escore costuma render menos fora de onde nasceu | desenho
+  - Operador | incerto | Um dos quatro itens é o FAST, que depende de quem faz | desenho
+lacuna: "Como o escore se comporta na nossa população, com mais trauma penetrante?"
 ---
 
 # ABC score (2009)

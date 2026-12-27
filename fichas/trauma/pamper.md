@@ -18,6 +18,11 @@ busca: [pamper, plasma, pre-hospitalar, helicoptero]
 comentarios:
   - REBEL EM | https://rebelem.com/rebel-cast-ep60-combat-and-pamper-prehospital-plasma-in-trauma/ | PAMPer e COMBAT lado a lado
   - First10EM | https://first10em.com/massive-hemorrhage-a-very-deep-dive/ | Situa o PAMPer entre os ensaios de plasma
+vieses:
+  - Cointervenção | favor | O grupo plasma recebeu menos cristaloide (cerca de 500 contra 900 mL). Parte do ganho pode ser do soro a menos | REBEL EM
+  - Precisão | favor | O intervalo quase encosta em zero (−18,6 a −1,0 ponto). Efeito grande com intervalo largo costuma encolher quando repetem | resumo
+  - Transferências | incerto | 111 pacientes vieram de outro pronto-socorro, já tratados | REBEL EM
+lacuna: "O benefício é do plasma, do soro que deixou de ser dado ou do tempo longo de voo?"
 ---
 
 # PAMPer (2018)

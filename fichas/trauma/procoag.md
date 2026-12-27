@@ -18,6 +18,10 @@ busca: [procoag, complexo protrombinico, ccp]
 comentarios:
   - First10EM | https://first10em.com/massive-hemorrhage-a-very-deep-dive/ | Revisão longa sobre hemorragia maciça, com o papel do complexo protrombínico
   - St Emlyn's | https://www.stemlynsblog.org/factors-in-the-initial-resuscitation-of-patients-with-severe-trauma-the-fiirst-2-trial/ | Relaciona PROCOAG, CRYOSTAT-2 e o FiiRST-2, mais novo
+vieses:
+  - Desfecho | incerto | O primário foi unidades transfundidas, não morte. Poupar sangue não é o que o paciente sente | resumo
+  - Poder | nulo | Com 324 pacientes, o estudo não esclarece efeito sobre a mortalidade | desenho
+lacuna: "Existe um subgrupo, com coagulopatia comprovada, em que o benefício supera a trombose?"
 ---
 
 # PROCOAG (2023)

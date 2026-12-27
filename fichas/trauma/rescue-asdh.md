@@ -15,6 +15,10 @@ leitura: resumo
 acesso: revista-livre
 avisos: []
 busca: [rescue asdh, hematoma subdural, craniotomia]
+vieses:
+  - Precisão | nulo | O intervalo vai de 0,60 a 1,18: cabe tanto um prejuízo relevante quanto nenhuma diferença | resumo
+  - Quem entrou | incerto | Só entrou quem teve retalho ósseo de 11 cm ou mais; não responde para aberturas menores | resumo
+lacuna: "Que achado no campo cirúrgico deveria obrigar a deixar o osso fora?"
 ---
 
 # RESCUE-ASDH (2023)

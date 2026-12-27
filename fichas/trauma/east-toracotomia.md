@@ -18,6 +18,10 @@ busca: [east, seamon, toracotomia, diretriz]
 comentarios:
   - St Emlyn's | https://www.stemlynsblog.org/jc-east-lets-be-blunt-about-ed-thoracotomy/ | Journal club da diretriz
   - First10EM | https://first10em.com/articles-of-the-month-october-2015/ | Resumo comentado da diretriz
+vieses:
+  - Sem comparação | incerto | Nenhum dos 72 estudos tinha grupo sem toracotomia; por isso não houve metanálise | resumo
+  - Publicação | favor | Séries com bons resultados chegam mais à literatura | desenho
+lacuna: "Quais sinais de vida pesam mais na decisão, já que os estudos os juntam?"
 ---
 
 # EAST (2015)

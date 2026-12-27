@@ -19,6 +19,14 @@ comentarios:
   - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/crash-2/ | Ressalta que a redução absoluta é pequena
   - First10EM | https://first10em.com/the-crash-2-trial/ | Elogia o ensaio e discute as limitações
   - REBEL EM | https://rebelem.com/tranexamic-acid-txa-for-everything-that-bleeds/ | Revisão do tranexâmico por tipo de sangramento
+vieses:
+  - Quem entrou | nulo | Entrava quem deixava o médico em dúvida, com critério subjetivo. Só cerca de 5% morreram de hemorragia, o que dilui o efeito | The Bottom Line
+  - Mecanismo | incerto | A mortalidade caiu sem que a transfusão caísse. O remédio age mesmo no sangramento? | The Bottom Line
+  - Cointervenções | incerto | Volume e hemocomponentes não foram padronizados | The Bottom Line
+lacuna: "O ganho se mantém onde há transfusão maciça e cirurgia em minutos?"
+contas:
+  - Morte em 4 semanas | Tranexâmico | 1463 | 10060 | Placebo | 1613 | 10067 | 84
+efeito: "Morte por qualquer causa, 4 semanas | RR | 0.91 | 0.85 | 0.97"
 ---
 
 # CRASH-2 (2010)

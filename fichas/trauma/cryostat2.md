@@ -18,6 +18,11 @@ busca: [cryostat, crioprecipitado, fibrinogenio]
 comentarios:
   - First10EM | https://first10em.com/cryostat-2/ | Lembra que boa parte do grupo tratado não recebeu a intervenção, o que puxa o resultado para o neutro
   - St Emlyn's | https://www.stemlynsblog.org/top-10-trauma-resus-papers-for-ifem-2025/ | Considera o estudo bem desenhado e a resposta definitiva
+vieses:
+  - Adesão | nulo | Em 24 horas, 85% do grupo tratado e 32% do controle tinham recebido crioprecipitado | First10EM
+  - Quem entrou | nulo | Tratou todos, sem medir o fibrinogênio antes. Quem não tinha falta dilui quem tinha | desenho
+  - Seleção | incerto | 888 pacientes ficaram fora porque não havia equipe de pesquisa disponível | First10EM
+lacuna: "E se o crioprecipitado fosse só para quem chega com fibrinogênio baixo?"
 ---
 
 # CRYOSTAT-2 (2023)

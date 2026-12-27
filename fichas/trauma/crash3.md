@@ -20,6 +20,14 @@ comentarios:
   - EMCrit | https://emcrit.org/pulmcrit/crash3/ | Análise do PulmCrit sobre tranexâmico no TCE
   - First10EM | https://first10em.com/crash-3/ | Leitura cética do resultado
   - St Emlyn's | https://www.stemlynsblog.org/jc-txa-in-severe-head-injury-st-emlyns/ | Outro ensaio, pré-hospitalar, comparado com o CRASH-3
+vieses:
+  - Quem entrou | nulo | Incluiu pacientes com dano provavelmente irreversível. Sem eles, o efeito aparece um pouco maior | artigo
+  - Subgrupo | favor | O benefício no TCE leve a moderado vem de subgrupo, com o desfecho principal sem diferença clara | resumo
+  - Causa da morte | incerto | O próprio médico atribuía a morte ao TCE. Estava cego para o grupo, o que reduz o problema | artigo
+lacuna: "Um ensaio só com TCE leve a moderado, tratado na primeira hora, confirmaria o efeito?"
+contas:
+  - Morte ligada ao TCE, tratados em até 3 horas | Tranexâmico | 855 | 4613 | Placebo | 892 | 4514 | 75
+efeito: "Morte ligada ao TCE, 28 dias | RR | 0.94 | 0.86 | 1.02"
 ---
 
 # CRASH-3 (2019)

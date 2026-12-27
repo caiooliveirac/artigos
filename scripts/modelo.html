@@ -310,6 +310,61 @@ a.estudo:hover { background-size: 100% 2px; }
 .mais summary:hover { background: oklch(var(--Lt) calc(var(--croma) * var(--Ct) * 1.7) var(--matiz)); }
 .mais .resumo { padding-top: 0.7rem; }
 .mais .resumo p { margin: 0 0 0.55rem; max-width: 36rem; }
+/* ---------- leitura crítica ---------- */
+.confia { display: flex; gap: 0.8rem; align-items: flex-start; margin: 0 0 0.9rem; max-width: 38rem; }
+.confia p { margin: 0; font-size: 0.97rem; }
+.medidor { flex: none; display: flex; gap: 3px; align-items: flex-end; height: 1.25rem; margin-top: 0.1rem; }
+.medidor i { width: 0.42rem; height: 45%; border-radius: 2px; background: var(--fio); }
+.medidor i:nth-child(2) { height: 72%; } .medidor i:nth-child(3) { height: 100%; }
+.confia[data-n="1"] i:nth-child(-n+1), .confia[data-n="2"] i:nth-child(-n+2), .confia[data-n="3"] i { background: var(--forte); }
+.lacuna { max-width: 38rem; margin: 0 0 1.2rem; padding: 0.8rem 1rem; border-radius: 12px; border: 1.5px dashed var(--forte); }
+.lacuna b { color: var(--acento); } .lacuna p { margin: 0.2rem 0 0; }
+.lacuna-f { font: 560 1.3rem/1.25 var(--exibe); font-stretch: 90%; }
+.floresta { margin: 0 0 1.4rem; max-width: 38rem; }
+.fl-topo { display: flex; justify-content: space-between; color: var(--suave); font-size: 0.82rem; }
+.fl { display: grid; grid-template-columns: 1fr auto; gap: 0 0.8rem; padding: 0.55rem 0; border-top: 1px solid var(--fio); color: inherit; text-decoration: none; }
+.fl b { color: var(--acento); } .fl-num { font-size: 0.9rem; }
+.fl i { grid-column: 1 / -1; position: relative; height: 1.3rem; }
+.fl i::before { content: ""; position: absolute; left: var(--um); top: 0; bottom: 0; width: 1.5px; background: var(--tinta); }
+.fl s { position: absolute; top: calc(50% - 2px); height: 4px; border-radius: 4px; background: var(--forte); }
+.fl u { position: absolute; top: calc(50% - 6px); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--forte); }
+.fl.cruza s { opacity: 0.45; } .fl.cruza u { background: var(--fundo); border: 3px solid var(--forte); }
+.fl small, .floresta figcaption { grid-column: 1 / -1; color: var(--suave); font-size: 0.84rem; }
+.explica { color: var(--suave); }
+.mapa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0 0 1rem; max-width: 37rem; }
+.raia { background: var(--tinge); border-radius: 10px; padding: 0.55rem; min-height: 5.4rem; }
+.raia[data-lado="incerto"] { grid-column: 1 / -1; min-height: 0; background: none; border: 1.5px dashed var(--fio); }
+.raia b { display: block; font-size: 0.8rem; line-height: 1.2; font-weight: 650; color: var(--suave); }
+.fichas-v { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+.chip-v { background: var(--forte); color: var(--fundo); font-size: 0.79rem; font-weight: 650; line-height: 1.2; padding: 0.28rem 0.5rem; border-radius: 7px; overflow-wrap: anywhere; animation: cai 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.raia[data-lado="incerto"] .chip-v { background: none; color: var(--tinta); border: 1.5px solid var(--fio); }
+@keyframes cai { from { transform: translateY(-14px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chip-v { animation: none; } }
+.secao .lista-v { padding-left: 0; list-style: none; }
+.lista-v > li { padding: 0.7rem 0; border-top: 1px solid var(--fio); margin: 0; }
+.lista-v p { margin: 0 0 0.35rem; }
+.palpite { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0 0.5rem; }
+.palpite button { font: 600 0.88rem/1.2 var(--texto); color: var(--tinta); background: var(--papel); border: 1.5px solid var(--fio); border-radius: 99px; padding: 0.55rem 0.8rem; min-height: 2.6rem; cursor: pointer; }
+.palpite button:hover { border-color: var(--forte); }
+.palpite button[aria-pressed="true"] { background: var(--tinta); color: var(--fundo); border-color: var(--tinta); }
+.dito .palpite, .lista-v > li:not(.dito) .veredito { display: none; }
+.lado-v { color: var(--acento); font-weight: 650; } .veredito small { color: var(--suave); }
+.rotulo-c { font-weight: 650; margin: 0 0 0.2rem !important; }
+.frase-f { font: 560 1.25rem/1.3 var(--exibe); font-stretch: 90%; }
+.frase-f b { color: var(--acento); }
+.barra-f { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.8rem; margin: 0 0 0.6rem; font-size: 0.93rem; max-width: 37rem; }
+.barra-f i { grid-column: 1 / -1; height: 0.8rem; background: var(--fio); border-radius: 99px; overflow: hidden; }
+.barra-f u { display: block; height: 100%; background: var(--forte); border-radius: 99px; transition: width 0.15s; }
+.desliza { display: block; margin: 1rem 0 0.6rem; max-width: 37rem; font-size: 0.95rem; }
+.desliza input { display: block; width: 100%; height: 2.4rem; accent-color: var(--forte); margin: 0; }
+.regua-p { position: relative; height: 0.7rem; border-radius: 99px; max-width: 37rem; margin: 0.2rem 0 0.4rem; background: linear-gradient(90deg, var(--fio) 43.37%, var(--forte) 43.37%); }
+.regua-p i { position: absolute; left: 43.37%; top: -4px; bottom: -4px; width: 2px; background: var(--tinta); }
+.regua-p u { position: absolute; top: 50%; width: 1.2rem; height: 1.2rem; margin: -0.6rem 0 0 -0.6rem; border-radius: 50%; background: var(--papel); border: 4px solid var(--tinta); transition: left 0.15s; }
+.placar b { font-size: 1.15rem; } .sig .placar b { color: var(--acento); }
+.lac-tema { font: 720 1.7rem/1.05 var(--exibe); font-stretch: 86%; color: var(--acento); margin: 2rem 0 0.4rem; }
+.lac { border-top: 1.5px solid var(--fio); padding: 0.9rem 0; max-width: 40rem; }
+.lac h3 { margin: 0 0 0.3rem; font-size: 1.08rem; } .lac p { margin: 0 0 0.5rem; }
+.lac ul { margin: 0; padding-left: 1.1rem; } .lac li { margin-bottom: 0.4rem; } .lac li a { font-weight: 650; }
 .mais .rotulo { font-weight: 650; margin: 0.8rem 0 0.2rem; }
 .comentarios { list-style: none; padding: 0 !important; margin: 0 0 0.6rem; max-width: 37rem; }
 .comentarios li { margin: 0 0 0.5rem; }
@@ -382,7 +437,7 @@ dialog { color: var(--tinta); }
 #ajuda dd { margin: 0; font-size: 0.95rem; }
 
 /* ---------- ficha ---------- */
-.ficha { display: grid; gap: 0 3.5rem; }
+.ficha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3.5rem; }
 .voltar { display: inline-block; margin-bottom: 1rem; font-size: 0.94rem; text-decoration-color: color-mix(in oklch, currentColor 35%, transparent); }
 .apelido { margin: 0 0 0.6rem; font: 780 clamp(3rem, 15vw, 5.6rem)/0.9 var(--exibe); font-stretch: 78%; letter-spacing: -0.02em; }
 .apelido .nome { display: inline-block; color: var(--acento); view-transition-name: estudo; }
@@ -629,7 +684,7 @@ td:first-child { font-weight: 650; }
   var campo = document.getElementById("q");
   var lista = document.getElementById("achados");
   var ajuda = document.getElementById("ajuda");
-  var OCULTAVEIS = ["Frase de plantão", "Resumo", "Resultados", "Segurança"];
+  var OCULTAVEIS = ["Frase de plantão", "Resumo", "Resultados", "Segurança", "Perguntas para o interno"];
   var TIPOS = { ecr: "Ensaio randomizado", metanalise: "Metanálise", observacional: "Observacional",
                 "regra-de-decisao": "Regra de decisão", diretriz: "Diretriz",
                 "ensaio-controlado": "Ensaio controlado" };
@@ -962,6 +1017,148 @@ td:first-child { font-weight: 650; }
       return '<li><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.site) + "</a> <span>" + esc(c.nota) + ".</span></li>";
     }).join("") + "</ul>";
   }
+  // ---------- leitura crítica: vieses, fragilidade, lacunas ----------
+  var LADOS = { contra: "Contra o tratamento", nulo: "Apaga a diferença", favor: "A favor do tratamento", incerto: "Não dá para saber" };
+  var ORDEM_LADOS = ["contra", "nulo", "favor", "incerto"];
+  // Em estudo de previsão ou descrição não há "tratamento": o viés pende contra ou a favor do achado.
+  function lado(f, l) { return f.tipo_evidencia === "ecr" || f.tipo_evidencia === "ensaio-controlado" ? LADOS[l] : LADOS[l].replace("tratamento", "achado"); }
+  var FONTES_V = { artigo: "Limitação lida no artigo completo", resumo: "A partir do resumo no PubMed", desenho: "Dedução a partir do desenho do estudo" };
+  function num(x, casas) { return x.toFixed(casas).replace(".", ","); }
+  function htmlVieses(f, quiz) {
+    var mapa = '<div class="mapa" aria-hidden="true">' + ORDEM_LADOS.map(function (l) {
+      return '<div class="raia" data-lado="' + l + '"><b>' + lado(f, l) + '</b><div class="fichas-v"></div></div>';
+    }).join("") + "</div>";
+    return '<div class="vieses" data-ficha="' + esc(f.id) + '"><p class="explica">Cada falha empurra o resultado para um lado. ' +
+      (quiz ? "Toque no lado que você acha e veja a resposta." : "O mapa mostra a direção, não o tamanho.") + "</p>" + mapa +
+      '<ol class="lista-v">' + f.vieses.map(function (v, i) {
+        return '<li data-i="' + i + '"><p><strong>' + esc(v.nome) + ".</strong> " + esc(v.texto) + ".</p>" +
+          '<div class="palpite" role="group" aria-label="Para que lado puxa?">' + ORDEM_LADOS.map(function (l) {
+            return '<button type="button" data-acao="palpite" data-lado="' + l + '">' + lado(f, l) + "</button>";
+          }).join("") + '</div><p class="veredito" aria-live="polite"></p></li>';
+      }).join("") + '</ol><p class="acoes"><button class="acao-b" type="button" data-acao="quiz-v">' +
+      (quiz ? "Mostrar todas as respostas" : "Testar com o interno") + "</button></p>" +
+      '<p class="fonte">A direção de cada viés é uma leitura em rascunho, para discutir. Não é avaliação formal de risco de viés.</p></div>';
+  }
+  function mostraVies(li, v, palpite) {
+    var caixa = li.closest(".vieses"), f = D.fichas[caixa.getAttribute("data-ficha")], i = li.getAttribute("data-i");
+    li.classList.add("dito");
+    li.setAttribute("data-lado", v.lado);
+    li.querySelector(".veredito").innerHTML = (palpite ? (palpite === v.lado ? "<b>Isso.</b> " : "<b>Aqui a leitura foi outra.</b> ") : "") +
+      '<span class="lado-v">' + lado(f, v.lado) + '</span> <small>' + esc(FONTES_V[v.fonte] || "Segundo " + v.fonte) + ".</small>";
+    if (!caixa.querySelector('.chip-v[data-i="' + i + '"]')) {
+      var c = document.createElement("span");
+      c.className = "chip-v"; c.setAttribute("data-i", i); c.textContent = v.nome;
+      caixa.querySelector('.raia[data-lado="' + v.lado + '"] .fichas-v').appendChild(c);
+    }
+  }
+  function ligaVieses(quiz) {
+    var caixa = tela.querySelector(".vieses");
+    if (!caixa || quiz) return;
+    var f = D.fichas[caixa.getAttribute("data-ficha")];
+    cada(caixa.querySelectorAll(".lista-v > li"), function (li, i) { mostraVies(li, f.vieses[i], null); });
+  }
+  // Teste exato de Fisher, bicaudal: soma as tabelas tão ou mais improváveis que a observada.
+  var LF = [0, 0];
+  function lfat(n) { for (var i = LF.length; i <= n; i++) LF[i] = LF[i - 1] + Math.log(i); return LF[n]; }
+  function fisher(a, n1, b, n2) {
+    var k = a + b, n = n1 + n2;
+    function lp(x) { return lfat(n1) - lfat(x) - lfat(n1 - x) + lfat(n2) - lfat(k - x) - lfat(n2 - k + x) - lfat(n) + lfat(k) + lfat(n - k); }
+    var p0 = lp(a) + 1e-7, s = 0;
+    for (var x = Math.max(0, k - n2); x <= Math.min(k, n1); x++) { var l = lp(x); if (l <= p0) s += Math.exp(l); }
+    return Math.min(1, s);
+  }
+  // Mexe só no grupo com menor proporção de eventos. Resultado significativo: quantos eventos a mais
+  // até perder p < 0,05. Resultado neutro: quantos a menos até ganhar.
+  function fragilidade(c) {
+    var g = c.e[0] / c.n[0] <= c.e[1] / c.n[1] ? 0 : 1, o = 1 - g;
+    function p(d) { return fisher(c.e[g] + d, c.n[g], c.e[o], c.n[o]); }
+    var sig = p(0) < 0.05, passo = sig ? 1 : -1, d = 0;
+    while (c.e[g] + d >= 0 && c.e[g] + d <= c.n[g] && (p(d) < 0.05) === sig) d += passo;
+    var achou = c.e[g] + d >= 0 && c.e[g] + d <= c.n[g];
+    return { g: g, o: o, p: p, sig: sig, vira: achou ? d : null };
+  }
+  function fmtP(p) { return p < 0.001 ? "p < 0,001" : "p = " + num(p, p < 0.1 ? 3 : 2); }
+  function pacientes(n) { return n + (n === 1 ? " paciente" : " pacientes"); }
+  function htmlFragil(f) {
+    return '<div class="fragil" data-ficha="' + esc(f.id) + '">' + (f.contas.length > 1 ?
+      '<div class="palpite abas" role="group" aria-label="Desfecho">' + f.contas.map(function (c, i) {
+        return '<button type="button" data-acao="conta" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(c.rotulo) + "</button>";
+      }).join("") + "</div>" : "") + '<div class="fragil-corpo"></div></div>';
+  }
+  function montaFragil(i) {
+    var caixa = tela.querySelector(".fragil");
+    if (!caixa) return;
+    var c = D.fichas[caixa.getAttribute("data-ficha")].contas[i], r = fragilidade(c), v = r.vira;
+    var alcance = Math.max(6, Math.ceil(Math.abs(v === null ? 5 : v) * 1.8));
+    var min = -Math.min(c.e[r.g], alcance), max = Math.min(c.n[r.g] - c.e[r.g], alcance);
+    var frase = v === null ? "Nem zerando os eventos de um grupo o resultado chega a p < 0,05." :
+      r.sig ? (v === 1 ? "Basta <b>" : "Bastam <b>") + pacientes(v) + "</b> com desfecho diferente para o resultado perder p < 0,05." :
+      (v === -1 ? "Faltou <b>" : "Faltaram <b>") + pacientes(-v) + "</b> com desfecho diferente para o resultado chegar a p < 0,05.";
+    if (c.perdas !== null && v !== null) frase += " " + (c.perdas === 0 ? "Ninguém ficou sem este desfecho." :
+      "Ficaram sem este desfecho: " + c.perdas + "." + (c.perdas >= Math.abs(v) ? " Se os desfechos deles pendessem para um lado só, isso poderia virar o resultado." : ""));
+    caixa.querySelector(".fragil-corpo").innerHTML =
+      '<p class="rotulo-c">' + esc(c.rotulo) + '</p><p class="frase-f">' + frase + "</p>" +
+      [0, 1].map(function (g) {
+        return '<div class="barra-f"><span>' + esc(c.g[g]) + '</span><i><u data-g="' + g + '"></u></i><output data-g="' + g + '"></output></div>';
+      }).join("") +
+      '<label class="desliza"><span>Mude o desfecho de alguns pacientes do grupo ' + esc(c.g[r.g]) + '</span><input type="range" min="' + min + '" max="' + max + '" value="0" step="1"></label>' +
+      '<div class="regua-p"><i></i><u></u></div><p class="placar" aria-live="polite"></p>' +
+      '<p class="fonte">Teste exato de Fisher feito aqui; pode diferir um pouco do p do artigo, que às vezes usa outro método ou ajuste.</p>';
+    var teto = Math.max(c.e[0] / c.n[0], c.e[1] / c.n[1], (c.e[r.g] + max) / c.n[r.g]) * 1.08;
+    function pinta() {
+      var d = +caixa.querySelector("input").value, e = c.e.slice(), p;
+      e[r.g] += d; p = r.p(d);
+      [0, 1].forEach(function (g) {
+        caixa.querySelector('u[data-g="' + g + '"]').style.width = (100 * e[g] / c.n[g] / teto).toFixed(2) + "%";
+        caixa.querySelector('output[data-g="' + g + '"]').textContent = num(100 * e[g] / c.n[g], 1) + "% (" + e[g] + " de " + c.n[g] + ")";
+      });
+      // régua logarítmica de 1 a 0,001, com a marca em 0,05
+      var x = Math.min(100, -Math.log(Math.max(p, 0.001)) / Math.log(1000) * 100);
+      caixa.querySelector(".regua-p u").style.left = x + "%";
+      caixa.classList.toggle("sig", p < 0.05);
+      caixa.querySelector(".placar").innerHTML = "<b>" + fmtP(p) + "</b> " + (d === 0 ? "como no estudo" : (d > 0 ? "com " + d + (d === 1 ? " evento a mais" : " eventos a mais") :
+        "com " + -d + (d === -1 ? " evento a menos" : " eventos a menos")));
+    }
+    caixa.querySelector("input").addEventListener("input", pinta);
+    pinta();
+  }
+  // Efeitos lado a lado, em escala logarítmica, quando a decisão tem dois ou mais estudos com intervalo.
+  function htmlFloresta(d) {
+    var es = d.estudos.filter(function (e) { return D.fichas[e.ficha].efeito; });
+    if (es.length < 2) return "";
+    var lo = Math.log(0.2), hi = Math.log(2);
+    function x(v) { return Math.max(0, Math.min(100, (Math.log(v) - lo) / (hi - lo) * 100)).toFixed(1); }
+    return '<figure class="floresta"><div class="fl-topo"><span>Menos eventos com o tratamento</span><span>Mais eventos</span></div>' + es.map(function (e) {
+      var f = D.fichas[e.ficha].efeito, cruza = f.hi >= 1;
+      return '<a class="fl' + (cruza ? " cruza" : "") + '" href="#/f/' + esc(e.ficha) + '"><b>' + esc(e.apelido) + '</b><span class="fl-num">' + f.medida + " " + num(f.v, 2) + " (" + num(f.lo, 2) + " a " + num(f.hi, 2) +
+        ')</span><i style="--um:' + x(1) + '%"><s style="left:' + x(f.lo) + "%;right:" + (100 - x(f.hi)).toFixed(1) + '%"></s><u style="left:' + x(f.v) + '%"></u></i><small>' + esc(f.rotulo) + "</small></a>";
+    }).join("") + "<figcaption>Barra que toca a linha vertical não exclui efeito nulo. Os desfechos e as medidas são diferentes: compare direção e largura, não some.</figcaption></figure>";
+  }
+  function htmlLacunaDecisao(d) {
+    var n = { baixa: 1, moderada: 2, alta: 3 };
+    return (d.confianca ? '<div class="confia" data-n="' + n[d.confianca.nivel] + '"><span class="medidor" aria-hidden="true"><i></i><i></i><i></i></span><p><b>Confiança ' +
+      esc(d.confianca.nivel) + ".</b> " + esc(d.confianca.porque) + "</p></div>" : "") +
+      (d.lacuna ? '<div class="lacuna"><b>O que ainda não sabemos</b><p>' + esc(d.lacuna) + "</p></div>" : "") + htmlFloresta(d);
+  }
+  function telaLacunas() {
+    document.title = "Lacunas";
+    marcaNav(null); marcaDoca("", false); pinta(null);
+    var n = 0, corpo = D.temas.map(function (t) {
+      var ds = t.decisoes.filter(function (d) { return d.lacuna || d.estudos.some(function (e) { return D.fichas[e.ficha].lacuna; }); });
+      if (!ds.length) return "";
+      return '<section class="tematico" style="--m:' + t.matiz + '"><h2 class="lac-tema">' + esc(t.titulo) + "</h2>" + ds.map(function (d) {
+        var qs = d.estudos.filter(function (e) { return D.fichas[e.ficha].lacuna; });
+        n += qs.length + (d.lacuna ? 1 : 0);
+        return '<article class="lac"><h3><a href="#/t/' + esc(t.id) + "/" + esc(d.id) + '">' + esc(d.pergunta) + "</a></h3>" +
+          (d.lacuna ? "<p>" + esc(d.lacuna) + "</p>" : "") + (qs.length ? "<ul>" + qs.map(function (e) {
+            return '<li><a href="#/f/' + esc(e.ficha) + '">' + esc(e.apelido) + "</a> " + esc(D.fichas[e.ficha].lacuna) + "</li>";
+          }).join("") + "</ul>" : "") + "</article>";
+      }).join("") + "</section>";
+    }).join("");
+    tela.innerHTML = '<h1 class="tema">Lacunas</h1><p class="conta">' + n + " perguntas que os estudos deixaram abertas. Boas para provocar o plantão ou começar um projeto de pesquisa.</p>" +
+      '<p class="nota">Rascunho. Antes de virar projeto, vale buscar se alguém já respondeu.</p>' + corpo;
+    window.scrollTo(0, 0);
+  }
   function htmlEstrela(id) {
     return '<button class="estrela" type="button" data-acao="pauta" data-f="' + esc(id) + '" aria-pressed="false">' + ic("estrela") + "</button>";
   }
@@ -979,7 +1176,7 @@ td:first-child { font-weight: 650; }
     var ferramentas = d.estudos.length > 1 ?
       '<p class="ferramentas"><button class="texto-b" type="button" data-acao="abre-todos">Abrir todos os resumos</button></p>' : "";
     return '<article class="decisao" id="d-' + esc(d.id) + '"><h2>' + esc(d.pergunta) + '</h2><p class="conduta">' +
-      esc(d.conduta) + "</p>" + ferramentas + '<ol class="linha">' + itens + "</ol></article>";
+      esc(d.conduta) + "</p>" + htmlLacunaDecisao(d) + ferramentas + '<ol class="linha">' + itens + "</ol></article>";
   }
   function nEstudos(t) {
     var n = 0;
@@ -1013,7 +1210,8 @@ td:first-child { font-weight: 650; }
     var abre = '<section class="abre"><h1>Os estudos por trás da conduta</h1><p class="conta">' + PONTOS.length + " estudos em " + nDec +
       " decisões clínicas" + (PONTOS.length ? ", de " + PONTOS[0].e.ano + " a " + A1 : "") + ".</p>" +
       htmlFaixa(null, "Cada ponto é um estudo, na cor do tema. " + (comMouse ? "Passe o mouse para ver qual." : "Toque num ponto para ver qual.")) +
-      '<p class="acoes"><button class="acao-b" type="button" data-acao="sorteia">' + ic("dado") + "Sortear um estudo</button></p></section>";
+      '<p class="acoes"><button class="acao-b" type="button" data-acao="sorteia">' + ic("dado") + "Sortear um estudo</button>" +
+      '<a class="acao-b" href="#/l">Ver as lacunas</a></p></section>';
     tela.innerHTML = abre + '<div class="diretorio">' + D.temas.map(function (t) {
       var corpo = t.status === "planejado" ? htmlPlanejado(t) :
         '<p class="conta"><span class="barra" style="--f:' + (nEstudos(t) / maior).toFixed(3) + '"></span>' + contagem(t) +
@@ -1105,6 +1303,16 @@ td:first-child { font-weight: 650; }
         (cobrir ? '<button class="acao-b revela-um" type="button" data-acao="revela-um">' + ic("olho") + "Revelar</button>" : "") +
         '<div class="conteudo">' + s.html + (s.titulo === "Resumo" ? fonteResumo(f, false) : "") + "</div></section>";
     }).join("");
+    // Leitura crítica: entra depois do resumo e dos resultados. No modo discussão, o interno responde antes de ver.
+    function secaoExtra(titulo, conteudo, cobre) {
+      if (cobre) cobertas++;
+      return '<section class="secao resultado' + (cobre ? " coberta" : "") + '"><h2>' + titulo + "</h2>" +
+        (cobre ? '<button class="acao-b revela-um" type="button" data-acao="revela-um">' + ic("olho") + "Revelar</button>" : "") +
+        '<div class="conteudo">' + conteudo + "</div></section>";
+    }
+    if (f.vieses.length) secoes += secaoExtra("Onde este estudo pode enganar", htmlVieses(f, discussao), false);
+    if (f.contas.length) secoes += secaoExtra("Quão frágil é o resultado", htmlFragil(f), discussao);
+    if (f.lacuna) secoes += secaoExtra("A lacuna que fica", '<p class="lacuna-f">' + esc(f.lacuna) + "</p>", false);
     if (f.comentarios.length) {
       if (discussao) cobertas++;
       secoes += '<section class="secao resultado' + (discussao ? " coberta" : "") + '"><h2>O que outros dizem</h2>' +
@@ -1139,6 +1347,8 @@ td:first-child { font-weight: 650; }
       pref("discussao", ev.target.checked ? "1" : "0");
       telaFicha(id);
     });
+    ligaVieses(discussao);
+    montaFragil(0);
     mostraPauta();
     var atual = tela.querySelector(".trilha [aria-current]");
     if (atual) { var tr = atual.parentNode; tr.scrollLeft = Math.max(0, atual.offsetLeft - tr.offsetLeft - (tr.clientWidth - atual.offsetWidth) / 2); }
@@ -1197,6 +1407,7 @@ td:first-child { font-weight: 650; }
     fichaAtual = null; fichaSeq = null; cursor = -1; temaNaTela = null;
     if (espia) { espia.disconnect(); espia = null; }
     if (partes[0] === "f" && partes[1]) { fichaAtual = decodeURIComponent(partes[1]); telaFicha(fichaAtual); }
+    else if (partes[0] === "l") telaLacunas();
     else if (partes[0] === "t" && partes[1]) telaTema(decodeURIComponent(partes[1]), partes[2] && decodeURIComponent(partes[2]), saindoDe);
     else if (partes[0] === "d" && partes[1] && temaDaDecisao[partes[1]]) telaTema(temaDaDecisao[partes[1]].id, partes[1], saindoDe);
     else if (partes[0] === "p") telaPauta(partes[1] ? decodeURIComponent(partes[1]).split(",").filter(function (x) { return D.fichas[x]; }) : null);
@@ -1418,6 +1629,25 @@ td:first-child { font-weight: 650; }
       cada(ds, function (d) { if (!d.open) abrir = true; });
       cada(ds, function (d) { d.open = abrir; });
       b.textContent = abrir ? "Fechar todos os resumos" : "Abrir todos os resumos";
+    },
+    palpite: function (b) {
+      var li = b.closest("li"), f = D.fichas[b.closest(".vieses").getAttribute("data-ficha")];
+      mostraVies(li, f.vieses[+li.getAttribute("data-i")], b.getAttribute("data-lado"));
+    },
+    "quiz-v": function (b) {
+      var caixa = b.closest(".vieses"), f = D.fichas[caixa.getAttribute("data-ficha")], falta = caixa.querySelector(".lista-v > li:not(.dito)");
+      if (falta) {
+        cada(caixa.querySelectorAll(".lista-v > li"), function (li, i) { if (!li.classList.contains("dito")) mostraVies(li, f.vieses[i], null); });
+        b.textContent = "Testar com o interno";
+      } else {
+        var novo = document.createElement("div");
+        novo.innerHTML = htmlVieses(f, true);
+        caixa.replaceWith(novo.firstChild);
+      }
+    },
+    conta: function (b) {
+      cada(b.parentNode.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      montaFragil(+b.getAttribute("data-i"));
     },
     "revela-um": function (b) {
       b.parentNode.classList.remove("coberta");

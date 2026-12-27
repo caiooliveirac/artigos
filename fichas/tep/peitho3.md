@@ -17,6 +17,14 @@ avisos: []
 busca: [peitho 3, peitho-3, alteplase, dose reduzida]
 comentarios:
   - EMCrit | https://emcrit.org/emnerd/the-case-of-the-needless-remedy/ | Compara com o PEITHO original e com o risco basal baixo
+vieses:
+  - Poder | nulo | Houve só 34 desfechos nos dois grupos somados, menos do que se esperava | resumo
+  - Resgate | nulo | Trombólise de resgate era permitida nos dois grupos, o que aproxima os resultados | resumo
+lacuna: "Como achar, entre os estáveis, os poucos que vão descompensar?"
+contas:
+  - Desfecho composto em 30 dias | Alteplase reduzida | 14 | 399 | Placebo | 20 | 399 | 2
+  - Sangramento grave | Alteplase reduzida | 6 | 395 | Placebo | 0 | 400 | -
+efeito: "Morte, descompensação ou recorrência, 30 dias | OR | 0.69 | 0.34 | 1.38"
 ---
 
 # PEITHO-3 (2026)

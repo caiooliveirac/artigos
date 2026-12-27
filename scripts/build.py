@@ -146,6 +146,39 @@ def ler_comentarios(meta, caminho):
     return saida
 
 
+DIRECOES = ("favor", "contra", "nulo", "incerto")
+
+
+def _partes(linha, n, caminho, formato):
+    p = [x.strip() for x in str(linha).split("|")]
+    if len(p) != n or not all(p):
+        sys.exit(f"{caminho}: fora do formato '{formato}': {linha!r}")
+    return p
+
+
+def ler_critica(meta, caminho):
+    """Campos opcionais da leitura crítica: vieses, contas (tabela 2x2) e efeito (com intervalo)."""
+    vieses, contas, efeito = [], [], None
+    for linha in meta.get("vieses", []):
+        nome, lado, texto, fonte = _partes(linha, 4, caminho, "Nome | favor|contra|nulo|incerto | texto | fonte")
+        if lado not in DIRECOES:
+            sys.exit(f"{caminho}: direção de viés inválida '{lado}'")
+        vieses.append({"nome": nome, "lado": lado, "texto": texto, "fonte": fonte})
+    for linha in meta.get("contas", []):
+        r, g1, e1, n1, g2, e2, n2, perdas = _partes(linha, 8, caminho, "rótulo | grupo | eventos | n | grupo | eventos | n | perdas")
+        c = {"rotulo": r, "g": [g1, g2], "e": [int(e1), int(e2)], "n": [int(n1), int(n2)],
+             "perdas": None if perdas == "-" else int(perdas)}
+        if any(not 0 <= e <= n for e, n in zip(c["e"], c["n"])):
+            sys.exit(f"{caminho}: conta com mais eventos do que pacientes: {linha!r}")
+        contas.append(c)
+    if meta.get("efeito"):
+        r, m, v, lo, hi = _partes(meta["efeito"], 5, caminho, "rótulo | RR | valor | mínimo | máximo")
+        efeito = {"rotulo": r, "medida": m, "v": float(v), "lo": float(lo), "hi": float(hi)}
+        if not 0 < efeito["lo"] <= efeito["v"] <= efeito["hi"]:
+            sys.exit(f"{caminho}: efeito fora do próprio intervalo: {meta['efeito']!r}")
+    return vieses, contas, efeito
+
+
 def ler_fichas():
     fichas = {}
     for caminho in sorted((RAIZ / "fichas").glob("*/*.md")):
@@ -164,6 +197,8 @@ def ler_fichas():
         meta["secoes"] = [{"titulo": s["titulo"], "html": s["html"]} for s in secoes]
         meta["resumo"] = next(s["html"] for s in secoes if s["titulo"] == "Resumo")
         meta["comentarios"] = ler_comentarios(meta, caminho)
+        meta["vieses"], meta["contas"], meta["efeito"] = ler_critica(meta, caminho)
+        meta["lacuna"] = str(meta.get("lacuna") or "")
         # ficha completa = já tem PICO, resultados etc.; senão é só o parágrafo-resumo
         meta["completa"] = "PICO" in titulos
         # artigo antigo sem DOI no PubMed: o link vai para a página do PubMed
@@ -195,7 +230,7 @@ def ler_temas(fichas):
                 continue
             m = re.match(r"^## \d+\. (.+)$", linha)
             if m:
-                decisao = {"id": "", "pergunta": m.group(1).strip(), "conduta": "", "estudos": []}
+                decisao = {"id": "", "pergunta": m.group(1).strip(), "conduta": "", "confianca": None, "lacuna": "", "estudos": []}
                 tema["decisoes"].append(decisao)
                 continue
             if linha.startswith("## "):
@@ -210,6 +245,16 @@ def ler_temas(fichas):
             m = re.match(r"^\*\*Conduta[^*]*\*\*\s*(.+)$", linha.strip())
             if m:
                 decisao["conduta"] = m.group(1).strip()
+                continue
+            m = re.match(r"^\*\*Confiança:\*\*\s*(alta|moderada|baixa)\.\s*(.+)$", linha.strip())
+            if m:
+                decisao["confianca"] = {"nivel": m.group(1), "porque": m.group(2).strip()}
+                continue
+            if linha.startswith("**Confiança"):
+                sys.exit(f"{caminho}: use '**Confiança:** alta|moderada|baixa. Por quê': {linha[:60]}")
+            m = re.match(r"^\*\*Lacuna:\*\*\s*(.+)$", linha.strip())
+            if m:
+                decisao["lacuna"] = m.group(1).strip()
                 continue
             if linha.startswith("|") and not linha.startswith("|---") and not linha.startswith("| Estudo"):
                 c = celulas(linha)

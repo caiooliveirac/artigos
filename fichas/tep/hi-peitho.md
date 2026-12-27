@@ -17,6 +17,14 @@ avisos: []
 busca: [hi-peitho, cateter, ekos, risco intermediario]
 comentarios:
   - First10EM | https://first10em.com/hi-peitho/ | Discorda da leitura positiva e contesta o benefício
+vieses:
+  - Cegamento | favor | A adjudicação foi cega, mas quem decidia o resgate sabia o grupo | First10EM
+  - Desfecho composto | favor | Quase todo o ganho veio da descompensação, que inclui piora de escore de sinais vitais | First10EM
+  - Financiamento | incerto | Pago pelo fabricante do cateter | resumo
+lacuna: "O cateter ganha da alteplase venosa em dose reduzida? Ninguém comparou os dois aqui."
+contas:
+  - Desfecho composto em 7 dias | Cateter | 11 | 273 | Anticoagulação | 28 | 271 | -
+efeito: "Morte por TEP, descompensação ou recorrência, 7 dias | RR | 0.39 | 0.20 | 0.77"
 ---
 
 # HI-PEITHO (2026)

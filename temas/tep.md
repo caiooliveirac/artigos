@@ -56,6 +56,10 @@ Lista de decisões e de estudos. **Rascunho.**
 
 **Conduta (rascunho):** Trombólise sistêmica no TEP com instabilidade hemodinâmica; no risco intermediário, anticoagular e vigiar, reservando a trombólise para quem piora. A trombólise por cateter reduziu descompensação num ensaio, e o papel dela ainda se discute.
 
+**Confiança:** moderada. Três ensaios concordam que a mortalidade quase não muda; divergem no tamanho do ganho em descompensação.
+
+**Lacuna:** Falta comparar cateter com alteplase venosa em dose reduzida, e um modo confiável de achar quem vai descompensar.
+
 | Estudo | Ano | Revista | Papel (hipótese) | Ficha | Acesso | Avisos | DOI | PMID |
 |---|---|---|---|---|---|---|---|---|
 | MAPPET-3 | 2002 | N Engl J Med | Alteplase no TEP submaciço | [resumo](../fichas/tep/mappet3.md) | NEJM: livre após 6 meses (conferir) | — | [10.1056/NEJMoa021274](https://doi.org/10.1056/NEJMoa021274) | 12374874 |

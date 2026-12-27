@@ -17,6 +17,10 @@ avisos: []
 busca: [shock index, indice de choque, cannon]
 comentarios:
   - EMCrit | https://emcrit.org/emcrit/massive-hemorrhage-protocol-2/ | O índice de choque entra entre os gatilhos do protocolo
+vieses:
+  - Dados faltantes | incerto | Só 1166 dos 2445 pacientes tinham o índice medido na cena | resumo
+  - Confusão | incerto | Idade, dor e betabloqueador mexem no índice sem ter a ver com sangramento | desenho
+lacuna: "Que valor de corte serve para o idoso que usa betabloqueador?"
 ---
 
 # Shock index (Cannon) (2009)

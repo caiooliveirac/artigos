@@ -19,6 +19,13 @@ comentarios:
   - The Bottom Line | https://www.thebottomline.org.uk/summaries/icm/rephill/ | Avaliação crítica do ensaio
   - REBEL EM | https://rebelem.com/rebel-cast-ep109-the-rephill-trial/ | Podcast e texto sobre o ensaio
   - St Emlyn's | https://www.stemlynsblog.org/rephill-trial/ | Avaliação crítica do ensaio
+vieses:
+  - Desfecho composto | nulo | Morte e lactato, separados, pendiam a favor do sangue; juntos, a diferença sumiu | artigo
+  - Poder | nulo | Parou com 93% da amostra. Os autores acham improvável que isso mudasse a conclusão | artigo
+  - Cegamento | incerto | Estudo aberto, com risco maior em desfechos subjetivos | artigo
+lacuna: "Qual desfecho mede bem o efeito de sangue dado na cena?"
+contas:
+  - Morte ou lactato sem queda | Sangue e plasma | 128 | 199 | Soro | 136 | 210 | 23
 ---
 
 # RePHILL (2022)
