@@ -5,6 +5,7 @@ Uso:  python3 scripts/build.py
 Saída: site/index.html (página única, com os dados embutidos) e site/sw.js.
 Só biblioteca padrão do Python, de propósito: qualquer agente consegue rodar.
 """
+import base64
 import datetime
 import html
 import json
@@ -138,7 +139,7 @@ def ler_fichas():
     fichas = {}
     for caminho in sorted((RAIZ / "fichas").glob("*/*.md")):
         meta, corpo = ler_frontmatter(caminho.read_text(encoding="utf-8"), caminho)
-        for campo in ("id", "apelido", "ano", "tema", "tipo_evidencia", "status", "doi"):
+        for campo in ("id", "apelido", "ano", "tema", "tipo_evidencia", "status", "pmid"):
             if campo not in meta:
                 sys.exit(f"{caminho}: falta o campo obrigatório '{campo}'")
         if meta["id"] != caminho.stem:
@@ -146,9 +147,19 @@ def ler_fichas():
         if meta["status"] not in ("rascunho", "validado"):
             sys.exit(f"{caminho}: status inválido '{meta['status']}'")
         secoes = secoes_html(corpo)
-        frase = next((s["texto"] for s in secoes if s["titulo"] == "Frase de plantão"), "")
+        titulos = [s["titulo"] for s in secoes]
+        if "Resumo" not in titulos:
+            sys.exit(f"{caminho}: falta a seção '## Resumo'")
         meta["secoes"] = [{"titulo": s["titulo"], "html": s["html"]} for s in secoes]
-        meta["frase"] = frase
+        meta["resumo"] = next(s["html"] for s in secoes if s["titulo"] == "Resumo")
+        # ficha completa = já tem PICO, resultados etc.; senão é só o parágrafo-resumo
+        meta["completa"] = "PICO" in titulos
+        # artigo antigo sem DOI no PubMed: o link vai para a página do PubMed
+        doi = str(meta.get("doi") or "")
+        meta["link"] = ("https://doi.org/" + doi.replace("(", "%28").replace(")", "%29").replace("<", "%3C").replace(">", "%3E")
+                        if doi else f"https://pubmed.ncbi.nlm.nih.gov/{meta['pmid']}/")
+        if meta["id"] in fichas:
+            sys.exit(f"{caminho}: id '{meta['id']}' repetido; o id da ficha tem de ser único entre todos os temas")
         fichas[meta["id"]] = meta
     return fichas
 
@@ -157,9 +168,19 @@ def ler_temas(fichas):
     temas = []
     for caminho in sorted((RAIZ / "temas").glob("*.md")):
         meta, corpo = ler_frontmatter(caminho.read_text(encoding="utf-8"), caminho)
-        tema = {"id": meta["id"], "titulo": meta["titulo"], "status": meta.get("status", "rascunho"), "decisoes": []}
+        tema = {"id": meta["id"], "titulo": meta["titulo"], "curto": meta.get("curto", meta["titulo"]),
+                "status": meta.get("status", "rascunho"),
+                "ordem": meta.get("ordem", 99), "decisoes": [], "planejadas": []}
+        # matiz: cor do tema no site, em graus do círculo de cores (0 a 359); sem ele, o site escolhe um
+        if "matiz" in meta:
+            if not isinstance(meta["matiz"], int) or not 0 <= meta["matiz"] < 360:
+                sys.exit(f"{caminho}: matiz tem de ser um inteiro de 0 a 359")
+            tema["matiz"] = meta["matiz"]
         decisao = None
         for linha in corpo.splitlines():
+            if decisao is None and linha.startswith("- "):
+                tema["planejadas"].append(linha[2:].strip())
+                continue
             m = re.match(r"^## \d+\. (.+)$", linha)
             if m:
                 decisao = {"id": "", "pergunta": m.group(1).strip(), "conduta": "", "estudos": []}
@@ -183,11 +204,13 @@ def ler_temas(fichas):
                 if len(c) != 9:
                     sys.exit(f"{caminho}: linha de estudo com {len(c)} colunas, esperava 9: {linha[:60]}")
                 ficha = re.search(r"/([a-z0-9-]+)\.md\)", c[4])
-                doi = re.match(r"^\[([^\]]+)\]\((https://doi\.org/[^)]+)\)$", c[7])
+                doi = re.match(r"^\[([^\]]+)\]\((https://(?:doi\.org|pubmed\.ncbi\.nlm\.nih\.gov)/[^)]+)\)$", c[7])
                 if not doi:
-                    sys.exit(f"{caminho}: DOI fora do formato [doi](https://doi.org/...): {c[7]}")
-                ficha_id = ficha.group(1) if ficha else None
-                if ficha_id and ficha_id not in fichas:
+                    sys.exit(f"{caminho}: coluna DOI fora do formato [doi](https://doi.org/...) ou [PubMed](https://pubmed...): {c[7]}")
+                if not ficha:
+                    sys.exit(f"{caminho}: estudo '{c[0]}' sem link para a ficha")
+                ficha_id = ficha.group(1)
+                if ficha_id not in fichas:
                     sys.exit(f"{caminho}: aponta para a ficha '{ficha_id}', que não existe")
                 decisao["estudos"].append({
                     "apelido": c[0], "ano": int(c[1]), "revista": c[2], "papel": c[3],
@@ -197,8 +220,28 @@ def ler_temas(fichas):
         for d in tema["decisoes"]:
             if not d["id"] or not d["estudos"]:
                 sys.exit(f"{caminho}: decisão '{d['pergunta']}' sem id ou sem estudos")
+        if tema["status"] != "planejado" and not tema["decisoes"]:
+            sys.exit(f"{caminho}: tema sem decisões; se ainda está em preparo, use 'status: planejado'")
         temas.append(tema)
+    temas.sort(key=lambda t: (t["ordem"], t["titulo"]))
     return temas
+
+
+# Fontes embutidas na página (licença OFL, arquivos em scripts/fontes/): assim o site
+# continua sendo um arquivo só e abre sem rede com a tipografia certa.
+FONTES = [
+    ("Bricolage Grotesque Variable", "bricolage-grotesque.woff2", "font-weight: 200 800; font-stretch: 75% 100%;"),
+    ("Instrument Sans Variable", "instrument-sans.woff2", "font-weight: 400 700;"),
+]
+
+
+def css_fontes():
+    regras = []
+    for familia, arquivo, eixos in FONTES:
+        dados = base64.b64encode((RAIZ / "scripts" / "fontes" / arquivo).read_bytes()).decode("ascii")
+        regras.append(f'@font-face {{ font-family: "{familia}"; font-style: normal; font-display: swap; {eixos} '
+                      f'src: url(data:font/woff2;base64,{dados}) format("woff2"); }}')
+    return "\n".join(regras)
 
 
 def main():
@@ -211,15 +254,32 @@ def main():
     }
     embutido = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     modelo = (RAIZ / "scripts" / "modelo.html").read_text(encoding="utf-8")
-    if modelo.count("/*__DADOS__*/") != 1:
-        sys.exit("scripts/modelo.html: esperava exatamente um marcador /*__DADOS__*/")
+    for marcador in ("/*__DADOS__*/", "/*__FONTES__*/"):
+        if modelo.count(marcador) != 1:
+            sys.exit(f"scripts/modelo.html: esperava exatamente um marcador {marcador}")
     SAIDA.mkdir(exist_ok=True)
-    (SAIDA / "index.html").write_text(modelo.replace("/*__DADOS__*/", embutido), encoding="utf-8")
+    pagina = modelo.replace("/*__FONTES__*/", css_fontes()).replace("/*__DADOS__*/", embutido)
+    (SAIDA / "index.html").write_text(pagina, encoding="utf-8")
     (SAIDA / "sw.js").write_text((RAIZ / "scripts" / "sw.js").read_text(encoding="utf-8"), encoding="utf-8")
+    # Para o celular instalar o site como aplicativo: manifesto e ícones.
+    icones = sorted((RAIZ / "scripts" / "icones").glob("icone-*.png"))
+    for icone in icones:
+        (SAIDA / icone.name).write_bytes(icone.read_bytes())
+    manifesto = {
+        "name": "Estudos da emergência", "short_name": "Estudos", "lang": "pt-BR",
+        "description": "Os estudos por trás da conduta em medicina de emergência.",
+        "start_url": "/", "scope": "/", "display": "standalone",
+        "background_color": "#F9FAFC", "theme_color": "#141A26",
+        "icons": [{"src": "/" + i.name, "sizes": "{0}x{0}".format(i.stem.split("-")[1]), "type": "image/png",
+                   "purpose": "any maskable"} for i in icones if i.stem.split("-")[1] in ("192", "512")],
+    }
+    (SAIDA / "app.webmanifest").write_text(json.dumps(manifesto, ensure_ascii=False, indent=1), encoding="utf-8")
     n_estudos = len({e["pmid"] for t in temas for d in t["decisoes"] for e in d["estudos"]})
     n_dec = sum(len(t["decisoes"]) for t in temas)
     tamanho = (SAIDA / "index.html").stat().st_size
-    print(f"temas={len(temas)} decisoes={n_dec} estudos={n_estudos} fichas={len(fichas)} index.html={tamanho} bytes")
+    completas = sum(1 for f in fichas.values() if f["completa"])
+    print(f"temas={len(temas)} decisoes={n_dec} estudos={n_estudos} fichas={len(fichas)} "
+          f"(completas={completas}) index.html={tamanho} bytes")
 
 
 if __name__ == "__main__":

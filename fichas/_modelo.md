@@ -25,6 +25,13 @@ depois: []                     # ids dos estudos que ampliaram ou contradisseram
 
 Uma frase que resume o que o estudo mudou na conduta.
 
+## Resumo
+
+Um parágrafo que conta como o estudo chegou à conclusão: quantos pacientes,
+randomizados para quê, o desfecho de cada grupo com o efeito e o p, e a
+segurança. Todo número tem de constar do resumo do artigo no PubMed (ou do PDF,
+depois da ingestão). Seção obrigatória: sem ela o build para.
+
 ## PICO
 
 - **P** — população, janela, critérios principais, n

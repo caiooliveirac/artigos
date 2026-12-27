@@ -13,6 +13,10 @@ const ARQUIVOS = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/index.html": ["index.html", "text/html; charset=utf-8"],
   "/sw.js": ["sw.js", "text/javascript; charset=utf-8"],
+  "/app.webmanifest": ["app.webmanifest", "application/manifest+json; charset=utf-8"],
+  "/icone-180.png": ["icone-180.png", "image/png"],
+  "/icone-192.png": ["icone-192.png", "image/png"],
+  "/icone-512.png": ["icone-512.png", "image/png"],
 };
 
 const SEGURANCA = {
@@ -21,7 +25,7 @@ const SEGURANCA = {
   "Referrer-Policy": "no-referrer",
   "Content-Security-Policy":
     "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; " +
-    "style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; " +
+    "style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://cloudflareinsights.com; " +
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
 

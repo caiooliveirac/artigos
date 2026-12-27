@@ -27,6 +27,10 @@ No AVC menor ou AIT de alto risco, começar clopidogrel com AAS nas primeiras
 24 horas evita um novo AVC a cada 29 pacientes tratados em 90 dias, sem
 aumentar sangramento.
 
+## Resumo
+
+5170 pacientes em 114 centros da China, até 24 horas de um AVC isquêmico menor ou AIT de alto risco, foram randomizados em duplo-cego para clopidogrel (300 mg de ataque e 75 mg/dia por 90 dias) com AAS nos primeiros 21 dias ou placebo com AAS por 90 dias. Novo AVC em 90 dias: 8,2% contra 11,7% (HR 0,68; IC 95% 0,57 a 0,81; P < 0,001). Hemorragia moderada ou grave em 0,3% dos dois grupos (P = 0,73), e AVC hemorrágico em 0,3% de cada.
+
 ## PICO
 
 - **P** — AVC isquêmico menor ou AIT de alto risco, até 24 horas do início;
